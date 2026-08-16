@@ -1,187 +1,228 @@
 ---
-const focusAreas = [
-  "Google Cloud",
-  "Cloud Architecture",
-  "Data Engineering",
-  "Generative AI",
-  "Agentic AI",
-  "LLMs",
-  "RAG",
-  "AI Search",
-  "GEO",
-  "Machine Learning"
+const systemInfo = {
+  kernel: "Linux 6.6.0-cloud-amd64",
+  uptime: "99.99%",
+  shell: "/bin/zsh",
+  status: "ACTIVE_GDE_CANDIDATE"
+};
+
+const coreStack = [
+  "Google Cloud (GCP)",
+  "Agentic AI Frameworks",
+  "LLM Fine-Tuning & RAG",
+  "Enterprise Data Pipelines",
+  "AWS Solutions Architecture",
+  "GEO (Generative Engine Optimization)"
 ];
 
-const socialLinks = [
-  { label: "LinkedIn", url: "https://linkedin.com" },
-  { label: "Medium", url: "https://medium.com" },
-  { label: "GitHub", url: "https://github.com/hastimal" },
-  { label: "Google Dev", url: "https://g.dev" }
+const terminalCommands = [
+  { cmd: "whoami", output: "Hastimal Jangid — Cloud Architect, AI Researcher & IEEE Senior Member" },
+  { cmd: "uname -a", output: `${systemInfo.kernel} #1 SMP PREEMPT_DYNAMIC x86_64 x86_64 GNU/Linux` },
+  { cmd: "cat /etc/credentials", output: "IEEE Senior Member | AWS Certified Solutions Architect Pro | GCP Specialist | International Speaker" },
+  { cmd: "sysctl -a | grep ai.focus", output: "ai.focus.agentic_llms = enabled\nai.focus.cloud_architecture = production" }
 ];
 ---
 
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/jpeg" href="/avatar.jpg" />
-    <title>hastimal@cloud:~$ whoami</title>
+    <title>root@hastimal-core:~#</title>
     <style>
       :root {
-        --bg: #0d1117;
-        --card-bg: #161b22;
-        --border: #30363d;
-        --green: #00ff66;
-        --cyan: #38bdf8;
-        --text: #c9d1d9;
-        --dim: #8b949e;
-        --comment: #6e7681;
+        --bg: #f4f4f6;
+        --card-bg: #ffffff;
+        --text: #111111;
+        --border: #000000;
+        --header-bg: #000080; /* Classic high-contrast navy header */
+        --header-text: #ffffff;
+        --accent-red: #cc0000;
+        --code-bg: #1e1e1e;
+        --code-text: #00ff66;
       }
 
-      * { box-sizing: border-box; }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
 
       body {
-        font-family: ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, Liberation Mono, monospace;
-        background: var(--bg);
+        font-family: 'Courier New', Courier, monospace, sans-serif;
+        background-color: var(--bg);
         color: var(--text);
-        max-width: 850px;
-        margin: 0 auto;
-        padding: 2rem 1rem;
-        line-height: 1.6;
-      }
-
-      a { color: var(--cyan); text-decoration: none; }
-      a:hover { text-decoration: underline; color: var(--green); }
-
-      .terminal-header {
-        background: #161b22;
-        border: 1px solid var(--border);
-        border-bottom: none;
-        padding: 0.6rem 1rem;
-        border-radius: 8px 8px 0 0;
-        display: flex;
-        align-items: center;
-        gap: 0.5rem;
-      }
-
-      .dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
-      .red { background: #ff5f56; }
-      .yellow { background: #ffbd2e; }
-      .green { background: #27c93f; }
-      .title { color: var(--dim); font-size: 0.85rem; margin-left: auto; margin-right: auto; }
-
-      .terminal-body {
-        background: var(--card-bg);
-        border: 1px solid var(--border);
         padding: 1.5rem;
-        border-radius: 0 0 8px 8px;
-        box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        max-width: 950px;
+        margin: 0 auto;
       }
 
-      .prompt { color: var(--green); font-weight: bold; }
-      .path { color: var(--cyan); }
-      .comment { color: var(--comment); font-style: italic; }
-
-      .section { margin-top: 2rem; }
-
-      .pill-container { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.8rem; }
-      .pill {
-        background: var(--bg);
-        color: var(--green);
-        padding: 0.3rem 0.8rem;
-        border-radius: 4px;
-        font-size: 0.85rem;
-        border: 1px solid var(--border);
-        font-family: inherit;
-      }
-      .pill::before { content: "$ "; color: var(--dim); }
-
-      .social-bar { margin-top: 1rem; display: flex; gap: 1rem; flex-wrap: wrap; }
-      .social-link {
-        background: var(--bg);
-        border: 1px solid var(--border);
+      /* Retro-System Style Header Box */
+      .sys-header-box {
+        background-color: var(--header-bg);
+        color: var(--header-text);
         padding: 0.4rem 0.8rem;
-        border-radius: 4px;
-        font-size: 0.85rem;
+        font-weight: bold;
+        font-size: 1.1rem;
+        border: 2px solid var(--border);
+        display: inline-block;
+        margin-bottom: 1rem;
+        box-shadow: 3px 3px 0px var(--border);
+      }
+
+      .profile-card {
+        background: var(--card-bg);
+        border: 2px solid var(--border);
+        padding: 1.5rem;
+        box-shadow: 4px 4px 0px var(--border);
+        margin-bottom: 1.5rem;
+      }
+
+      .profile-grid {
+        display: flex;
+        gap: 1.5rem;
+        align-items: flex-start;
       }
 
       .avatar {
-        width: 80px;
-        height: 80px;
-        border-radius: 50%;
-        border: 2px solid var(--green);
+        width: 110px;
+        height: 110px;
+        border: 2px solid var(--border);
         object-fit: cover;
+        flex-shrink: 0;
       }
 
-      .cursor {
-        display: inline-block;
-        width: 8px;
-        height: 15px;
-        background: var(--green);
-        margin-left: 5px;
-        animation: blink 1s infinite;
-        vertical-align: middle;
+      .bio-details h1 {
+        font-size: 1.5rem;
+        text-transform: uppercase;
+        border-bottom: 1px solid var(--border);
+        padding-bottom: 0.3rem;
+        margin-bottom: 0.5rem;
       }
 
-      @keyframes blink {
-        0%, 100% { opacity: 1; }
-        50% { opacity: 0; }
+      /* Linux CLI Code Execution Container */
+      .cli-container {
+        background-color: var(--code-bg);
+        color: var(--code-text);
+        border: 2px solid var(--border);
+        padding: 1.2rem;
+        font-family: 'Courier New', Courier, monospace;
+        box-shadow: 4px 4px 0px var(--border);
+      }
+
+      .cli-line {
+        margin-bottom: 0.8rem;
+      }
+
+      .prompt {
+        color: #ff0055;
+        font-weight: bold;
+      }
+
+      .cmd {
+        color: #ffffff;
+        font-weight: bold;
+      }
+
+      .output {
+        color: #00ff66;
+        padding-left: 1rem;
+        margin-top: 0.2rem;
+        white-space: pre-wrap;
+      }
+
+      /* System Field / Form Styling */
+      .field-row {
+        margin-top: 1rem;
+        padding-top: 1rem;
+        border-top: 1px dashed #aaa;
+      }
+
+      .status-badge {
+        color: var(--accent-red);
+        font-weight: bold;
+      }
+
+      .divider {
+        border: none;
+        border-bottom: 2px solid var(--border);
+        margin: 1.5rem 0;
+      }
+
+      .btn-links {
+        display: flex;
+        gap: 0.8rem;
+        flex-wrap: wrap;
+        margin-top: 1rem;
+      }
+
+      .btn {
+        background: #e1e1e1;
+        border: 1px solid var(--border);
+        padding: 0.3rem 0.6rem;
+        color: #000;
+        text-decoration: none;
+        font-weight: bold;
+        font-size: 0.9rem;
+        box-shadow: 2px 2px 0px var(--border);
+      }
+
+      .btn:hover {
+        background: #000;
+        color: #fff;
       }
     </style>
   </head>
   <body>
 
-    <div class="terminal-header">
-      <span class="dot red"></span>
-      <span class="dot yellow"></span>
-      <span class="dot green"></span>
-      <span class="title">bash — 80x24</span>
+    <!-- Top Retro System Header -->
+    <div class="sys-header-box">
+      System Terminal // Hastimal Jangid Core
     </div>
 
-    <div class="terminal-body">
-      <div style="display: flex; align-items: center; gap: 1.5rem; margin-bottom: 1.5rem;">
+    <!-- Main Profile Card -->
+    <div class="profile-card">
+      <div class="profile-grid">
         <img src="/avatar.jpg" alt="Hastimal Jangid" class="avatar" />
+        <div class="bio-details">
+          <h1>Hastimal Jangid</h1>
+          <p><strong>Role:</strong> Google Cloud & GenAI Specialist | AI Researcher</p>
+          <p><strong>Affiliation:</strong> IEEE Senior Member | AWS Certified Solutions Architect Pro</p>
+          <p><strong>Focus:</strong> Enterprise Cloud Architecture, Agentic LLMs, RAG & GEO</p>
+        </div>
+      </div>
+
+      <div class="btn-links">
+        <a href="https://github.com/hastimal" target="_blank" class="btn">[ GitHub ]</a>
+        <a href="https://linkedin.com" target="_blank" class="btn">[ LinkedIn ]</a>
+        <a href="https://medium.com" target="_blank" class="btn">[ Publications ]</a>
+      </div>
+    </div>
+
+    <hr class="divider" />
+
+    <!-- Linux Execution Terminal -->
+    <div class="cli-container">
+      <div style="color: #888; margin-bottom: 1rem;"># Interactive Shell Session — /dev/tty1</div>
+
+      {terminalCommands.map((item) => (
+        <div class="cli-line">
+          <div>
+            <span class="prompt">root@hastimal-node:~#</span> <span class="cmd">{item.cmd}</span>
+          </div>
+          <div class="output">{item.output}</div>
+        </div>
+      ))}
+
+      <div class="cli-line">
         <div>
-          <div><span class="prompt">hastimal@cloud</span>:<span class="path">~</span>$ whoami</div>
-          <h1 style="font-size: 1.8rem; color: #fff; margin: 0.2rem 0;">Hastimal Jangid</h1>
-          <p class="comment" style="margin: 0;">// Google Cloud & GenAI Specialist | AI Researcher & IEEE Sr. Member</p>
+          <span class="prompt">root@hastimal-node:~#</span> <span class="cmd">cat ./core_stack.txt</span>
+        </div>
+        <div class="output">
+          {coreStack.map((tech) => `* ${tech}\n`)}
         </div>
       </div>
 
-      <p>
-        Specializing in enterprise Google Cloud architecture, scalable data pipelines, Generative AI, and production-grade Agentic LLM workflows.
-      </p>
-
-      <div class="social-bar">
-        {socialLinks.map((item) => (
-          <a href={item.url} target="_blank" class="social-link">
-            [ <span style="color: var(--cyan);">{item.label}</span> ]
-          </a>
-        ))}
+      <div class="cli-line">
+        <span class="prompt">root@hastimal-node:~#</span> <span class="cmd">./deploy_agentic_system.sh --target=production</span>
+        <div class="output" style="color: #ffcc00;">[OK] Initializing GDE-aligned architecture...<br />[OK] Status: System Online.</div>
       </div>
-
-      <hr style="border: 0; border-top: 1px solid var(--border); margin: 2rem 0;" />
-
-      <div class="section">
-        <div>
-          <span class="prompt">hastimal@cloud</span>:<span class="path">~</span>$ cat focus_areas.json
-        </div>
-        <div class="pill-container">
-          {focusAreas.map((item) => <span class="pill">{item}</span>)}
-        </div>
-      </div>
-
-      <div class="section">
-        <div>
-          <span class="prompt">hastimal@cloud</span>:<span class="path">~</span>$ ls -la ./publications
-        </div>
-        <p class="comment">// IEEE Papers, Medium Articles & Research coming soon...</p>
-      </div>
-
-      <div style="margin-top: 2.5rem;">
-        <span class="prompt">hastimal@cloud</span>:<span class="path">~</span>$ <span class="cursor"></span>
-      </div>
-
     </div>
 
   </body>
