@@ -1,25 +1,53 @@
 ---
-const systemInfo = {
-  kernel: "Linux 6.6.0-cloud-amd64",
-  uptime: "99.99%",
-  shell: "/bin/zsh",
-  status: "ACTIVE_GDE_CANDIDATE"
-};
-
-const coreStack = [
-  "Google Cloud (GCP)",
-  "Agentic AI Frameworks",
-  "LLM Fine-Tuning & RAG",
-  "Enterprise Data Pipelines",
-  "AWS Solutions Architecture",
-  "GEO (Generative Engine Optimization)"
-];
-
-const terminalCommands = [
-  { cmd: "whoami", output: "Hastimal Jangid — Cloud Architect, AI Researcher & IEEE Senior Member" },
-  { cmd: "uname -a", output: `${systemInfo.kernel} #1 SMP PREEMPT_DYNAMIC x86_64 x86_64 GNU/Linux` },
-  { cmd: "cat /etc/credentials", output: "IEEE Senior Member | AWS Certified Solutions Architect Pro | GCP Specialist | International Speaker" },
-  { cmd: "sysctl -a | grep ai.focus", output: "ai.focus.agentic_llms = enabled\nai.focus.cloud_architecture = production" }
+const categories = [
+  {
+    id: "research",
+    title: "🔬 Research & Academic Papers",
+    items: [
+      { title: "Agentic Workflows in Distributed Cloud Environments", detail: "IEEE Publication / Senior Member Track", link: "#" },
+      { title: "Generative Engine Optimization (GEO) Frameworks", detail: "Peer-Reviewed Study on LLM Retrieval", link: "#" }
+    ]
+  },
+  {
+    id: "cloud",
+    title: "☁️ Google Cloud & Architecture",
+    items: [
+      { title: "Enterprise RAG & Agentic Systems on GCP", detail: "Production Blueprint & Deployment Guide", link: "#" },
+      { title: "Multi-Cloud Strategy: AWS Pro & GCP Integration", detail: "High-Availability Infrastructure Design", link: "#" }
+    ]
+  },
+  {
+    id: "speaking",
+    title: "🎙️ Keynote Talks & Conferences",
+    items: [
+      { title: "Building Open-Source Agentic AI at Scale", detail: "International Keynote Speaker", link: "#" },
+      { title: "Next-Gen Generative AI in the Enterprise", detail: "Global Tech Summit / Invited Speaker", link: "#" }
+    ]
+  },
+  {
+    id: "fdp",
+    title: "🎓 FDP & Faculty Workshops",
+    items: [
+      { title: "Advanced Generative AI & Cloud Engineering FDP", detail: "Lead Instructor & Speaker", link: "#" },
+      { title: "Hands-on Data Pipelines & Agentic Systems", detail: "Technical Workshop Lead", link: "#" }
+    ]
+  },
+  {
+    id: "articles",
+    title: "📝 Medium & External Articles",
+    items: [
+      { title: "Demystifying Agentic LLMs for Enterprise Architects", detail: "Medium Feature / Technical Article", link: "#" },
+      { title: "GEO vs Traditional SEO: Optimization for AI Search", detail: "Deep-Dive Engineering Guide", link: "#" }
+    ]
+  },
+  {
+    id: "community",
+    title: "🌐 Speaking & Community Leadership",
+    items: [
+      { title: "Google Cloud & Open Source Advocacy", detail: "Tech Community Organizer", link: "#" },
+      { title: "Mentoring Next-Gen Cloud & AI Engineers", detail: "IEEE Community Leadership", link: "#" }
+    ]
+  }
 ];
 ---
 
@@ -28,200 +56,240 @@ const terminalCommands = [
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/jpeg" href="/avatar.jpg" />
-    <title>root@hastimal-core:~#</title>
+    <title>hastimal@cloud-core:~#</title>
     <style>
       :root {
-        --bg: #f4f4f6;
-        --card-bg: #ffffff;
-        --text: #111111;
-        --border: #000000;
-        --header-bg: #000080; /* Classic high-contrast navy header */
-        --header-text: #ffffff;
-        --accent-red: #cc0000;
-        --code-bg: #1e1e1e;
-        --code-text: #00ff66;
+        --bg: #0b0e14;
+        --sidebar-bg: #11151c;
+        --card-bg: #1a1f29;
+        --border: #2d3748;
+        --text: #e2e8f0;
+        --dim: #94a3b8;
+        --green: #10b981;
+        --cyan: #38bdf8;
+        --purple: #a855f7;
+        --accent: #f59e0b;
       }
 
       * { box-sizing: border-box; margin: 0; padding: 0; }
 
       body {
-        font-family: 'Courier New', Courier, monospace, sans-serif;
+        font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
         background-color: var(--bg);
         color: var(--text);
-        padding: 1.5rem;
-        max-width: 950px;
+        padding: 2rem 1rem;
+        max-width: 1100px;
         margin: 0 auto;
+        line-height: 1.5;
       }
 
-      /* Retro-System Style Header Box */
-      .sys-header-box {
-        background-color: var(--header-bg);
-        color: var(--header-text);
-        padding: 0.4rem 0.8rem;
-        font-weight: bold;
-        font-size: 1.1rem;
-        border: 2px solid var(--border);
-        display: inline-block;
-        margin-bottom: 1rem;
-        box-shadow: 3px 3px 0px var(--border);
+      /* IDE Window Frame */
+      .window {
+        background: var(--sidebar-bg);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 20px 50px rgba(0,0,0,0.6);
       }
 
-      .profile-card {
-        background: var(--card-bg);
-        border: 2px solid var(--border);
-        padding: 1.5rem;
-        box-shadow: 4px 4px 0px var(--border);
-        margin-bottom: 1.5rem;
-      }
-
-      .profile-grid {
+      .window-bar {
+        background: #0f172a;
+        padding: 0.75rem 1rem;
         display: flex;
+        align-items: center;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .dots { display: flex; gap: 8px; }
+      .dot { width: 12px; height: 12px; border-radius: 50%; }
+      .dot-red { background: #ef4444; }
+      .dot-yellow { background: #f59e0b; }
+      .dot-green { background: #10b981; }
+
+      .window-title {
+        margin-left: 1rem;
+        font-size: 0.85rem;
+        color: var(--dim);
+      }
+
+      /* Header Profile Area */
+      .profile-header {
+        display: grid;
+        grid-template-columns: auto 1fr;
         gap: 1.5rem;
-        align-items: flex-start;
+        padding: 2rem;
+        background: var(--bg);
+        border-bottom: 1px solid var(--border);
+        align-items: center;
       }
 
       .avatar {
         width: 110px;
         height: 110px;
-        border: 2px solid var(--border);
+        border-radius: 50%;
+        border: 2px solid var(--cyan);
         object-fit: cover;
-        flex-shrink: 0;
       }
 
-      .bio-details h1 {
-        font-size: 1.5rem;
-        text-transform: uppercase;
-        border-bottom: 1px solid var(--border);
-        padding-bottom: 0.3rem;
-        margin-bottom: 0.5rem;
+      .profile-info h1 {
+        font-size: 1.8rem;
+        color: #fff;
+        margin-bottom: 0.4rem;
       }
 
-      /* Linux CLI Code Execution Container */
-      .cli-container {
-        background-color: var(--code-bg);
-        color: var(--code-text);
-        border: 2px solid var(--border);
-        padding: 1.2rem;
-        font-family: 'Courier New', Courier, monospace;
-        box-shadow: 4px 4px 0px var(--border);
-      }
-
-      .cli-line {
-        margin-bottom: 0.8rem;
-      }
-
-      .prompt {
-        color: #ff0055;
-        font-weight: bold;
-      }
-
-      .cmd {
-        color: #ffffff;
-        font-weight: bold;
-      }
-
-      .output {
-        color: #00ff66;
-        padding-left: 1rem;
-        margin-top: 0.2rem;
-        white-space: pre-wrap;
-      }
-
-      /* System Field / Form Styling */
-      .field-row {
-        margin-top: 1rem;
-        padding-top: 1rem;
-        border-top: 1px dashed #aaa;
-      }
-
-      .status-badge {
-        color: var(--accent-red);
-        font-weight: bold;
-      }
-
-      .divider {
-        border: none;
-        border-bottom: 2px solid var(--border);
-        margin: 1.5rem 0;
-      }
-
-      .btn-links {
+      .profile-badges {
         display: flex;
-        gap: 0.8rem;
         flex-wrap: wrap;
-        margin-top: 1rem;
+        gap: 0.5rem;
+        margin-top: 0.6rem;
       }
 
-      .btn {
-        background: #e1e1e1;
+      .badge {
+        font-size: 0.75rem;
+        padding: 0.2rem 0.6rem;
+        border-radius: 4px;
         border: 1px solid var(--border);
-        padding: 0.3rem 0.6rem;
-        color: #000;
+        background: var(--card-bg);
+        color: var(--cyan);
+      }
+
+      .badge-green { color: var(--green); border-color: rgba(16, 185, 129, 0.3); }
+      .badge-purple { color: var(--purple); border-color: rgba(168, 85, 247, 0.3); }
+
+      /* Main Content Grid */
+      .content-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 1.25rem;
+        padding: 2rem;
+      }
+
+      .card {
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 1.25rem;
+        transition: transform 0.2s, border-color 0.2s;
+      }
+
+      .card:hover {
+        border-color: var(--cyan);
+        transform: translateY(-2px);
+      }
+
+      .card-title {
+        font-size: 1rem;
+        color: var(--accent);
+        margin-bottom: 1rem;
+        padding-bottom: 0.5rem;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .item-list {
+        list-style: none;
+      }
+
+      .item-node {
+        margin-bottom: 0.85rem;
+      }
+
+      .item-node:last-child { margin-bottom: 0; }
+
+      .item-link {
+        color: var(--text);
         text-decoration: none;
         font-weight: bold;
         font-size: 0.9rem;
-        box-shadow: 2px 2px 0px var(--border);
+        display: block;
       }
 
-      .btn:hover {
-        background: #000;
-        color: #fff;
+      .item-link:hover {
+        color: var(--green);
       }
+
+      .item-detail {
+        font-size: 0.78rem;
+        color: var(--dim);
+        margin-top: 0.15rem;
+      }
+
+      /* Command Line Output Footer */
+      .cli-footer {
+        background: #0f172a;
+        padding: 1rem 2rem;
+        border-top: 1px solid var(--border);
+        font-size: 0.85rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .social-group a {
+        color: var(--cyan);
+        text-decoration: none;
+        margin-left: 1rem;
+        font-size: 0.85rem;
+      }
+
+      .social-group a:hover { color: var(--green); }
     </style>
   </head>
   <body>
 
-    <!-- Top Retro System Header -->
-    <div class="sys-header-box">
-      System Terminal // Hastimal Jangid Core
-    </div>
+    <div class="window">
+      <!-- Window Top Bar -->
+      <div class="window-bar">
+        <div class="dots">
+          <div class="dot dot-red"></div>
+          <div class="dot dot-yellow"></div>
+          <div class="dot dot-green"></div>
+        </div>
+        <span class="window-title">hastimal@cloud-architect: ~/portfolio (zsh)</span>
+      </div>
 
-    <!-- Main Profile Card -->
-    <div class="profile-card">
-      <div class="profile-grid">
+      <!-- Profile Header -->
+      <div class="profile-header">
         <img src="/avatar.jpg" alt="Hastimal Jangid" class="avatar" />
-        <div class="bio-details">
+        <div class="profile-info">
           <h1>Hastimal Jangid</h1>
-          <p><strong>Role:</strong> Google Cloud & GenAI Specialist | AI Researcher</p>
-          <p><strong>Affiliation:</strong> IEEE Senior Member | AWS Certified Solutions Architect Pro</p>
-          <p><strong>Focus:</strong> Enterprise Cloud Architecture, Agentic LLMs, RAG & GEO</p>
-        </div>
-      </div>
-
-      <div class="btn-links">
-        <a href="https://github.com/hastimal" target="_blank" class="btn">[ GitHub ]</a>
-        <a href="https://linkedin.com" target="_blank" class="btn">[ LinkedIn ]</a>
-        <a href="https://medium.com" target="_blank" class="btn">[ Publications ]</a>
-      </div>
-    </div>
-
-    <hr class="divider" />
-
-    <!-- Linux Execution Terminal -->
-    <div class="cli-container">
-      <div style="color: #888; margin-bottom: 1rem;"># Interactive Shell Session — /dev/tty1</div>
-
-      {terminalCommands.map((item) => (
-        <div class="cli-line">
-          <div>
-            <span class="prompt">root@hastimal-node:~#</span> <span class="cmd">{item.cmd}</span>
+          <p style="color: var(--dim); font-size: 0.9rem;">
+            Google Cloud & GenAI Specialist | AI Researcher | IEEE Senior Member
+          </p>
+          <div class="profile-badges">
+            <span class="badge badge-green">AWS Certified Solutions Architect Pro</span>
+            <span class="badge badge-purple">International Keynote Speaker</span>
+            <span class="badge">Technical SEO & Agentic LLMs</span>
           </div>
-          <div class="output">{item.output}</div>
-        </div>
-      ))}
-
-      <div class="cli-line">
-        <div>
-          <span class="prompt">root@hastimal-node:~#</span> <span class="cmd">cat ./core_stack.txt</span>
-        </div>
-        <div class="output">
-          {coreStack.map((tech) => `* ${tech}\n`)}
         </div>
       </div>
 
-      <div class="cli-line">
-        <span class="prompt">root@hastimal-node:~#</span> <span class="cmd">./deploy_agentic_system.sh --target=production</span>
-        <div class="output" style="color: #ffcc00;">[OK] Initializing GDE-aligned architecture...<br />[OK] Status: System Online.</div>
+      <!-- Structured Grid Content -->
+      <div class="content-grid">
+        {categories.map((cat) => (
+          <div class="card">
+            <h2 class="card-title">{cat.title}</h2>
+            <ul class="item-list">
+              {cat.items.map((item) => (
+                <li class="item-node">
+                  <a href={item.link} class="item-link">› {item.title}</a>
+                  <div class="item-detail">{item.detail}</div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+
+      <!-- Interactive Shell Footer -->
+      <div class="cli-footer">
+        <div>
+          <span style="color: var(--green);">● SYSTEM ONLINE</span> | <span style="color: var(--dim);">Target: GDE Cloud Nomination</span>
+        </div>
+        <div class="social-group">
+          <a href="https://github.com/hastimal" target="_blank">[ GitHub ]</a>
+          <a href="https://linkedin.com" target="_blank">[ LinkedIn ]</a>
+          <a href="https://medium.com" target="_blank">[ Medium ]</a>
+        </div>
       </div>
     </div>
 
