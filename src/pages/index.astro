@@ -1,53 +1,137 @@
 ---
-const categories = [
+const bio = {
+  name: "Hastimal Jangid",
+  title: "Cloud Architect & AI Researcher",
+  subtitle: "Google Cloud & GenAI Certified | IEEE Senior Member | Forbes Technology Council",
+  about: "Co-Founder & Head of Cloud Engineering at Coozmoo Digital Solutions Inc. AI researcher and systems architect specializing in Agentic LLM workflows, Gemini models, RAG architectures, enterprise cloud engineering, and peer-reviewed AI governance.",
+  credlyUrl: "https://www.credly.com/users/hastimal-jangid/badges/credly",
+  forbesUrl: "https://councils.forbes.com/profile/Hastimal-Jangid-Head-Cloud-Engineering-Automation-Coozmoo-Digital-Solutions-Inc/a2e359bd-867b-4c57-b530-ec1653847856",
+  ieeeAuthorUrl: "https://ieeexplore.ieee.org/author/847083480198736",
+  orcidUrl: "https://orcid.org/0009-0001-4532-5197",
+  thesisUrl: "https://finding-aids.library.umkc.edu/repositories/4/archival_objects/397479"
+};
+
+const filterTags = ["All", "#google-cloud", "#agentic-ai", "#ieee-senior", "#tech-writing", "#forbes", "#thesis"];
+
+// SECTION 1: Google Cloud & Agentic AI (GDE Track Priority)
+const gcpProjects = [
   {
-    id: "research",
-    title: "🔬 Research & Academic Papers",
-    items: [
-      { title: "Agentic Workflows in Distributed Cloud Environments", detail: "IEEE Publication / Senior Member Track", link: "#" },
-      { title: "Generative Engine Optimization (GEO) Frameworks", detail: "Peer-Reviewed Study on LLM Retrieval", link: "#" }
-    ]
+    title: "Enterprise RAG & Agentic Systems on Google Cloud",
+    venue: "GCP Production Blueprint",
+    date: "Jan 2026",
+    desc: "Reference architecture implementing Google Agent Development Kit (ADK), Gemini LLMs, and Vertex AI for enterprise scale.",
+    link: "https://github.com/hastimal",
+    tags: ["#google-cloud", "#agentic-ai", "#gemini", "#open-source"]
   },
   {
-    id: "cloud",
-    title: "☁️ Google Cloud & Architecture",
-    items: [
-      { title: "Enterprise RAG & Agentic Systems on GCP", detail: "Production Blueprint & Deployment Guide", link: "#" },
-      { title: "Multi-Cloud Strategy: AWS Pro & GCP Integration", detail: "High-Availability Infrastructure Design", link: "#" }
-    ]
-  },
-  {
-    id: "speaking",
-    title: "🎙️ Keynote Talks & Conferences",
-    items: [
-      { title: "Building Open-Source Agentic AI at Scale", detail: "International Keynote Speaker", link: "#" },
-      { title: "Next-Gen Generative AI in the Enterprise", detail: "Global Tech Summit / Invited Speaker", link: "#" }
-    ]
-  },
-  {
-    id: "fdp",
-    title: "🎓 FDP & Faculty Workshops",
-    items: [
-      { title: "Advanced Generative AI & Cloud Engineering FDP", detail: "Lead Instructor & Speaker", link: "#" },
-      { title: "Hands-on Data Pipelines & Agentic Systems", detail: "Technical Workshop Lead", link: "#" }
-    ]
-  },
-  {
-    id: "articles",
-    title: "📝 Medium & External Articles",
-    items: [
-      { title: "Demystifying Agentic LLMs for Enterprise Architects", detail: "Medium Feature / Technical Article", link: "#" },
-      { title: "GEO vs Traditional SEO: Optimization for AI Search", detail: "Deep-Dive Engineering Guide", link: "#" }
-    ]
-  },
-  {
-    id: "community",
-    title: "🌐 Speaking & Community Leadership",
-    items: [
-      { title: "Google Cloud & Open Source Advocacy", detail: "Tech Community Organizer", link: "#" },
-      { title: "Mentoring Next-Gen Cloud & AI Engineers", detail: "IEEE Community Leadership", link: "#" }
-    ]
+    title: "Containerized Agentic AI SDK (FastAPI + Gemini)",
+    venue: "Open Source Repository",
+    date: "Dec 2025",
+    desc: "Open-source framework designed for local execution and seamless Google Cloud Run deployment.",
+    link: "https://github.com/hastimal",
+    tags: ["#google-cloud", "#python", "#gemini", "#open-source"]
   }
+];
+
+// SECTION 2: IEEE Senior & Peer-Reviewed Academic Research
+const ieeeResearch = [
+  {
+    title: "An Agentic AI Framework for Observability-Driven Self-Healing and Auto-Remediation in Cloud Infrastructure",
+    venue: "IEEE ICICDS",
+    date: "Mar 2026",
+    desc: "Peer-reviewed research on autonomous agentic self-healing systems and cloud compute optimization.",
+    link: bio.ieeeAuthorUrl,
+    tags: ["#ieee-senior", "#agentic-ai", "#cloud-automation"]
+  },
+  {
+    title: "MD-MAGAI: Multi-Agent AI Framework for Autonomous Next-Generation Systems",
+    venue: "IEEE ICICDS",
+    date: "Feb 2026",
+    desc: "Scalable multi-agent generative AI framework designed for adaptive autonomous decision execution.",
+    link: bio.ieeeAuthorUrl,
+    tags: ["#ieee-senior", "#agentic-ai", "#multi-agent"]
+  },
+  {
+    title: "Operationalizing Enterprise Data Workflows across AWS, Azure and On-Premises Systems",
+    venue: "IEEE AIEI Conference",
+    date: "Jan 2026",
+    desc: "Framework for enterprise-scale data pipeline orchestration across multi-cloud environments.",
+    link: bio.ieeeAuthorUrl,
+    tags: ["#ieee-senior", "#google-cloud", "#multi-cloud"]
+  },
+  {
+    title: "University of Missouri-Kansas City (UMKC) Master's Thesis",
+    venue: "UMKC Archival Record",
+    date: "Graduate Research",
+    desc: "Official university library archival thesis contribution in computer science and distributed engineering.",
+    link: bio.thesisUrl,
+    tags: ["#thesis", "#umkc", "#academic-research"]
+  }
+];
+
+// SECTION 3: Technical Writing & Engineering Architecture
+const techWriting = [
+  {
+    title: "How We Built an Agentic AI Assistant for Small Businesses",
+    venue: "AWS Community Builders",
+    date: "Oct 2025",
+    desc: "Architectural deep-dive on designing and orchestrating LLM agents for production local workflows.",
+    link: "https://builder.aws.com/content/38ZBGwoXobkJD799qZhJg0w0fbh/how-we-built-an-agentic-ai-assistant-for-small-and-local-businesses-on-aws",
+    tags: ["#tech-writing", "#aws", "#agentic-ai", "#architecture"]
+  },
+  {
+    title: "Algorithmic Brand Reputation & AI Search Perception",
+    venue: "Adgully Feature",
+    date: "Aug 2025",
+    desc: "Analysis on Generative Engine Optimization (GEO), LLM citation accuracy, and brand safety in AI indexing.",
+    link: "https://www.adgully.com/post/18368/when-ai-gets-your-brand-wrong-why-indias-next-reputation-crisis-may-be-algorithmic",
+    tags: ["#tech-writing", "#geo", "#ai-search"]
+  }
+];
+
+// SECTION 4: Forbes Council & Press Coverage
+const forbesAndPress = [
+  {
+    title: "Forbes Technology Council Official Executive Profile & Articles",
+    venue: "Forbes Councils",
+    date: "Official Member",
+    desc: "Executive profile and thought leadership columns covering cloud engineering, automation, and IT strategy.",
+    link: bio.forbesUrl,
+    tags: ["#forbes", "#cloud-engineering", "#executive-leadership"]
+  },
+  {
+    title: "Senior Executive Profile: Co-Founder, Coozmoo Digital Solutions",
+    venue: "Senior Executive Media",
+    date: "Executive Profile",
+    desc: "Profile highlighting corporate leadership, technology strategy, and digital transformation.",
+    link: "https://seniorexecutive.com/profile/Hastimal-Jangid-Co-founder-Coozmoo-Digital-Solutions/a8323891-5664-4290-94e8-8651ab424044",
+    tags: ["#executive-leadership", "#press"]
+  },
+  {
+    title: "Keynote & Technical System Architecture Presentation",
+    venue: "YouTube Keynote",
+    date: "Video Feature",
+    desc: "Recorded presentation covering production AI systems and scalable cloud infrastructure.",
+    link: "https://www.youtube.com/watch?v=VV7SoQNF0LI",
+    tags: ["#talks-media", "#youtube", "#keynote"]
+  },
+  {
+    title: "Coozmoo Digital Solutions Earns Framer Pro Expert Status",
+    venue: "USA Today Press",
+    date: "Press Release",
+    desc: "National press coverage on enterprise web architecture and design-technology capabilities.",
+    link: "https://www.usatoday.com/press-release/story/35542/coozmoo-digital-solutions-earns-framer-pro-expert-status/",
+    tags: ["#press", "#usa-today", "#web-architecture"]
+  }
+];
+
+const certsAndAuthority = [
+  { title: "Google Cloud Professional Cloud Architect", issuer: "Google Cloud Certified", date: "Verified ↗", link: bio.credlyUrl },
+  { title: "Google Cloud Professional Data Engineer", issuer: "Google Cloud Certified", date: "Verified ↗", link: bio.credlyUrl },
+  { title: "Google Cloud Generative AI Specialist", issuer: "Google Cloud Certified", date: "Verified ↗", link: bio.credlyUrl },
+  { title: "IEEE Author Profile & Research Record", issuer: "IEEE Xplore", date: "Author ID ↗", link: bio.ieeeAuthorUrl },
+  { title: "ORCID Academic Researcher Record", issuer: "ORCID iD", date: "Verified ↗", link: bio.orcidUrl },
+  { title: "Forbes Technology Council Official Member", issuer: "Forbes Councils", date: "Verified ↗", link: bio.forbesUrl }
 ];
 ---
 
@@ -56,242 +140,428 @@ const categories = [
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/jpeg" href="/avatar.jpg" />
-    <title>hastimal@cloud-core:~#</title>
+    <title>Hastimal Jangid | Google Cloud Certified, IEEE Senior & Forbes Council</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
       :root {
-        --bg: #0b0e14;
-        --sidebar-bg: #11151c;
-        --card-bg: #1a1f29;
-        --border: #2d3748;
-        --text: #e2e8f0;
-        --dim: #94a3b8;
-        --green: #10b981;
-        --cyan: #38bdf8;
-        --purple: #a855f7;
-        --accent: #f59e0b;
+        --bg: #0b0f17;
+        --card-bg: #111827;
+        --border: #1f2937;
+        --text: #f3f4f6;
+        --text-muted: #9ca3af;
+        --accent-green: #34d399;
+        --accent-cyan: #38bdf8;
+        --accent-yellow: #fbbf24;
+        --tag-bg: #1e293b;
+      }
+
+      [data-theme="light"] {
+        --bg: #ffffff;
+        --card-bg: #f8fafc;
+        --border: #e2e8f0;
+        --text: #0f172a;
+        --text-muted: #475569;
+        --accent-green: #059669;
+        --accent-cyan: #0284c7;
+        --accent-yellow: #d97706;
+        --tag-bg: #f1f5f9;
       }
 
       * { box-sizing: border-box; margin: 0; padding: 0; }
 
       body {
-        font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        font-family: 'Fira Code', monospace;
         background-color: var(--bg);
         color: var(--text);
-        padding: 2rem 1rem;
-        max-width: 1100px;
+        padding: 2.5rem 1.5rem;
+        max-width: 920px;
         margin: 0 auto;
-        line-height: 1.5;
+        line-height: 1.6;
+        transition: background-color 0.3s, color 0.3s;
+        position: relative;
       }
 
-      /* IDE Window Frame */
-      .window {
-        background: var(--sidebar-bg);
-        border: 1px solid var(--border);
-        border-radius: 12px;
+      a { color: var(--text); text-decoration: none; }
+      a:hover { color: var(--accent-cyan); }
+
+      /* GitHub Fork Ribbon in Top Right Corner */
+      .github-fork-ribbon {
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 120px;
+        height: 120px;
         overflow: hidden;
-        box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+        z-index: 99;
       }
 
-      .window-bar {
-        background: #0f172a;
-        padding: 0.75rem 1rem;
+      .github-fork-ribbon a {
+        display: block;
+        width: 180px;
+        padding: 6px 0;
+        background-color: var(--accent-cyan);
+        color: #ffffff;
+        font-size: 0.7rem;
+        font-weight: bold;
+        text-align: center;
+        text-transform: uppercase;
+        transform: rotate(45deg);
+        position: absolute;
+        top: 25px;
+        right: -45px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+      }
+
+      /* Top Bar Nav */
+      .top-nav {
         display: flex;
+        justify-content: space-between;
         align-items: center;
         border-bottom: 1px solid var(--border);
-      }
-
-      .dots { display: flex; gap: 8px; }
-      .dot { width: 12px; height: 12px; border-radius: 50%; }
-      .dot-red { background: #ef4444; }
-      .dot-yellow { background: #f59e0b; }
-      .dot-green { background: #10b981; }
-
-      .window-title {
-        margin-left: 1rem;
+        padding-bottom: 1rem;
+        margin-bottom: 2.5rem;
         font-size: 0.85rem;
-        color: var(--dim);
+        padding-right: 70px; /* Space for GitHub Fork banner */
       }
 
-      /* Header Profile Area */
-      .profile-header {
-        display: grid;
-        grid-template-columns: auto 1fr;
-        gap: 1.5rem;
-        padding: 2rem;
-        background: var(--bg);
-        border-bottom: 1px solid var(--border);
-        align-items: center;
+      .nav-brand { color: var(--accent-cyan); font-weight: 700; }
+      .nav-right { display: flex; align-items: center; gap: 1.2rem; }
+      .nav-links { display: flex; gap: 1rem; flex-wrap: wrap; }
+      .nav-links a { color: var(--text-muted); transition: color 0.2s; }
+      .nav-links a:hover { color: var(--accent-green); }
+
+      /* Theme Toggle Button */
+      .theme-btn {
+        background: transparent;
+        border: none;
+        cursor: pointer;
+        font-size: 1.1rem;
+        padding: 2px 6px;
+        color: var(--text);
+        line-height: 1;
       }
+
+      /* Hero Header */
+      .hero { text-align: center; margin-bottom: 2.5rem; }
 
       .avatar {
         width: 110px;
         height: 110px;
         border-radius: 50%;
-        border: 2px solid var(--cyan);
+        border: 2px solid var(--accent-cyan);
+        box-shadow: 0 0 20px rgba(56, 189, 248, 0.25);
         object-fit: cover;
+        margin-bottom: 1rem;
       }
 
-      .profile-info h1 {
-        font-size: 1.8rem;
-        color: #fff;
-        margin-bottom: 0.4rem;
+      .hero h1 {
+        font-family: 'Inter', sans-serif;
+        font-size: 2rem;
+        font-weight: 700;
+        color: var(--text);
+        margin-bottom: 0.3rem;
       }
 
-      .profile-badges {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.5rem;
-        margin-top: 0.6rem;
+      .hero-subtitle {
+        color: var(--accent-cyan);
+        font-size: 0.9rem;
+        margin-bottom: 1.25rem;
       }
 
-      .badge {
-        font-size: 0.75rem;
-        padding: 0.2rem 0.6rem;
-        border-radius: 4px;
-        border: 1px solid var(--border);
-        background: var(--card-bg);
-        color: var(--cyan);
-      }
-
-      .badge-green { color: var(--green); border-color: rgba(16, 185, 129, 0.3); }
-      .badge-purple { color: var(--purple); border-color: rgba(168, 85, 247, 0.3); }
-
-      /* Main Content Grid */
-      .content-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-        gap: 1.25rem;
-        padding: 2rem;
-      }
-
-      .card {
+      .about-card {
         background: var(--card-bg);
         border: 1px solid var(--border);
         border-radius: 8px;
-        padding: 1.25rem;
-        transition: transform 0.2s, border-color 0.2s;
+        padding: 1.25rem 1.5rem;
+        text-align: left;
+        font-family: 'Inter', sans-serif;
+        font-size: 0.92rem;
+        color: var(--text-muted);
+        max-width: 780px;
+        margin: 0 auto;
       }
 
-      .card:hover {
-        border-color: var(--cyan);
-        transform: translateY(-2px);
+      /* Filter Bar */
+      .filter-bar {
+        display: flex;
+        gap: 0.6rem;
+        flex-wrap: wrap;
+        margin-bottom: 2.5rem;
+        padding-bottom: 1rem;
+        border-bottom: 1px dashed var(--border);
       }
 
-      .card-title {
-        font-size: 1rem;
-        color: var(--accent);
-        margin-bottom: 1rem;
-        padding-bottom: 0.5rem;
-        border-bottom: 1px solid var(--border);
+      .filter-pill {
+        background: var(--tag-bg);
+        border: 1px solid var(--border);
+        color: var(--text-muted);
+        padding: 0.25rem 0.65rem;
+        border-radius: 4px;
+        font-size: 0.78rem;
+        cursor: pointer;
+        transition: all 0.2s;
+      }
+
+      .filter-pill:hover, .filter-pill.active {
+        border-color: var(--accent-cyan);
+        color: var(--accent-cyan);
+      }
+
+      /* Directory Headers */
+      .dir-header {
+        color: var(--accent-green);
+        font-weight: 700;
+        font-size: 1.05rem;
+        margin-top: 2.5rem;
+        margin-bottom: 1.25rem;
       }
 
       .item-list {
         list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 1.25rem;
       }
 
-      .item-node {
-        margin-bottom: 0.85rem;
+      .item-card {
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+        border-left: 3px solid var(--accent-cyan);
+        border-radius: 0 6px 6px 0;
+        padding: 1rem 1.25rem;
+        transition: transform 0.2s, border-color 0.2s;
       }
 
-      .item-node:last-child { margin-bottom: 0; }
+      .item-card:hover {
+        transform: translateX(4px);
+        border-color: var(--accent-green);
+      }
 
-      .item-link {
+      .item-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 1rem;
+      }
+
+      .item-title {
+        font-size: 0.95rem;
+        font-weight: 600;
         color: var(--text);
-        text-decoration: none;
-        font-weight: bold;
-        font-size: 0.9rem;
-        display: block;
       }
 
-      .item-link:hover {
-        color: var(--green);
-      }
-
-      .item-detail {
+      .item-meta {
         font-size: 0.78rem;
-        color: var(--dim);
-        margin-top: 0.15rem;
+        color: var(--accent-yellow);
+        white-space: nowrap;
       }
 
-      /* Command Line Output Footer */
-      .cli-footer {
-        background: #0f172a;
-        padding: 1rem 2rem;
-        border-top: 1px solid var(--border);
+      .item-desc {
+        font-family: 'Inter', sans-serif;
         font-size: 0.85rem;
+        color: var(--text-muted);
+        margin: 0.4rem 0 0.6rem 0;
+      }
+
+      .tag-row { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+
+      .tag {
+        font-size: 0.72rem;
+        color: var(--accent-cyan);
+        background: var(--bg);
+        padding: 0.15rem 0.45rem;
+        border-radius: 4px;
+        border: 1px solid var(--border);
+      }
+
+      /* Certs Grid */
+      .cert-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 1rem;
+      }
+
+      .cert-card {
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+        padding: 1rem;
+        border-radius: 6px;
+        display: block;
+        transition: border-color 0.2s;
+      }
+
+      .cert-card:hover {
+        border-color: var(--accent-cyan);
+      }
+
+      .cert-title { font-size: 0.88rem; font-weight: 600; color: var(--text); }
+      .cert-issuer { font-size: 0.78rem; color: var(--accent-green); margin-top: 0.25rem; }
+
+      /* Footer */
+      footer {
+        margin-top: 4rem;
+        padding-top: 1.5rem;
+        border-top: 1px solid var(--border);
         display: flex;
         justify-content: space-between;
         align-items: center;
+        font-size: 0.8rem;
+        color: var(--text-muted);
       }
-
-      .social-group a {
-        color: var(--cyan);
-        text-decoration: none;
-        margin-left: 1rem;
-        font-size: 0.85rem;
-      }
-
-      .social-group a:hover { color: var(--green); }
     </style>
   </head>
   <body>
 
-    <div class="window">
-      <!-- Window Top Bar -->
-      <div class="window-bar">
-        <div class="dots">
-          <div class="dot dot-red"></div>
-          <div class="dot dot-yellow"></div>
-          <div class="dot dot-green"></div>
-        </div>
-        <span class="window-title">hastimal@cloud-architect: ~/portfolio (zsh)</span>
-      </div>
-
-      <!-- Profile Header -->
-      <div class="profile-header">
-        <img src="/avatar.jpg" alt="Hastimal Jangid" class="avatar" />
-        <div class="profile-info">
-          <h1>Hastimal Jangid</h1>
-          <p style="color: var(--dim); font-size: 0.9rem;">
-            Google Cloud & GenAI Specialist | AI Researcher | IEEE Senior Member
-          </p>
-          <div class="profile-badges">
-            <span class="badge badge-green">AWS Certified Solutions Architect Pro</span>
-            <span class="badge badge-purple">International Keynote Speaker</span>
-            <span class="badge">Technical SEO & Agentic LLMs</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Structured Grid Content -->
-      <div class="content-grid">
-        {categories.map((cat) => (
-          <div class="card">
-            <h2 class="card-title">{cat.title}</h2>
-            <ul class="item-list">
-              {cat.items.map((item) => (
-                <li class="item-node">
-                  <a href={item.link} class="item-link">› {item.title}</a>
-                  <div class="item-detail">{item.detail}</div>
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
-      </div>
-
-      <!-- Interactive Shell Footer -->
-      <div class="cli-footer">
-        <div>
-          <span style="color: var(--green);">● SYSTEM ONLINE</span> | <span style="color: var(--dim);">Target: GDE Cloud Nomination</span>
-        </div>
-        <div class="social-group">
-          <a href="https://github.com/hastimal" target="_blank">[ GitHub ]</a>
-          <a href="https://linkedin.com" target="_blank">[ LinkedIn ]</a>
-          <a href="https://medium.com" target="_blank">[ Medium ]</a>
-        </div>
-      </div>
+    <!-- GitHub Fork Banner in Top Right -->
+    <div class="github-fork-ribbon">
+      <a href="https://github.com/hastimal" target="_blank">Fork me on GitHub</a>
     </div>
 
+    <!-- Top Bar Navigation -->
+    <nav class="top-nav">
+      <span class="nav-brand">hastimal.cloud ~ $</span>
+      <div class="nav-right">
+        <div class="nav-links">
+          <a href={bio.ieeeAuthorUrl} target="_blank">[ IEEE ]</a>
+          <a href={bio.orcidUrl} target="_blank">[ ORCID ]</a>
+          <a href={bio.forbesUrl} target="_blank">[ Forbes ]</a>
+          <a href="https://github.com/hastimal" target="_blank">[ GitHub ↗ ]</a>
+          <a href="https://hastimal.substack.com" target="_blank" style="color: var(--accent-green);">[ Newsletter ✉ ]</a>
+        </div>
+        <button id="theme-toggle" class="theme-btn" aria-label="Toggle theme">🌙</button>
+      </div>
+    </nav>
+
+    <!-- Header / About Section -->
+    <header class="hero">
+      <img src="/avatar.jpg" alt="Hastimal Jangid" class="avatar" />
+      <h1>{bio.name}</h1>
+      <div class="hero-subtitle">{bio.subtitle}</div>
+      <div class="about-card">
+        <span style="color: var(--accent-green); font-weight: bold;">// ABOUT:</span> {bio.about}
+      </div>
+    </header>
+
+    <!-- Filter Tags Bar -->
+    <div class="filter-bar">
+      {filterTags.map((tag, idx) => (
+        <span class={`filter-pill ${idx === 0 ? 'active' : ''}`}>{tag}</span>
+      ))}
+    </div>
+
+    <!-- SECTION 1: Google Cloud & Agentic AI (Top Priority for GDE Track) -->
+    <div class="dir-header">
+      <span>~ / google-cloud-and-agentic-ai</span>
+    </div>
+    <ul class="item-list">
+      {gcpProjects.map((item) => (
+        <li class="item-card">
+          <div class="item-top">
+            <a href={item.link} target="_blank" class="item-title">☁️ {item.title} ↗</a>
+            <span class="item-meta">[{item.venue}] ({item.date})</span>
+          </div>
+          <p class="item-desc">{item.desc}</p>
+          <div class="tag-row">
+            {item.tags.map((t) => <span class="tag">{t}</span>)}
+          </div>
+        </li>
+      ))}
+    </ul>
+
+    <!-- SECTION 2: IEEE Senior & Peer-Reviewed Academic Research -->
+    <div class="dir-header">
+      <span>~ / ieee-senior-and-academic-research</span>
+    </div>
+    <ul class="item-list">
+      {ieeeResearch.map((item) => (
+        <li class="item-card">
+          <div class="item-top">
+            <a href={item.link} target="_blank" class="item-title">🔬 {item.title} ↗</a>
+            <span class="item-meta">[{item.venue}] ({item.date})</span>
+          </div>
+          <p class="item-desc">{item.desc}</p>
+          <div class="tag-row">
+            {item.tags.map((t) => <span class="tag">{t}</span>)}
+          </div>
+        </li>
+      ))}
+    </ul>
+
+    <!-- SECTION 3: Technical Writing & Engineering Architecture -->
+    <div class="dir-header">
+      <span>~ / technical-writing-and-engineering-blogs</span>
+    </div>
+    <ul class="item-list">
+      {techWriting.map((item) => (
+        <li class="item-card">
+          <div class="item-top">
+            <a href={item.link} target="_blank" class="item-title">📝 {item.title} ↗</a>
+            <span class="item-meta">[{item.venue}] ({item.date})</span>
+          </div>
+          <p class="item-desc">{item.desc}</p>
+          <div class="tag-row">
+            {item.tags.map((t) => <span class="tag">{t}</span>)}
+          </div>
+        </li>
+      ))}
+    </ul>
+
+    <!-- SECTION 4: Forbes Council & Press Coverage -->
+    <div class="dir-header">
+      <span>~ / forbes-council-and-press-media</span>
+    </div>
+    <ul class="item-list">
+      {forbesAndPress.map((item) => (
+        <li class="item-card">
+          <div class="item-top">
+            <a href={item.link} target="_blank" class="item-title">📰 {item.title} ↗</a>
+            <span class="item-meta">[{item.venue}] ({item.date})</span>
+          </div>
+          <p class="item-desc">{item.desc}</p>
+          <div class="tag-row">
+            {item.tags.map((t) => <span class="tag">{t}</span>)}
+          </div>
+        </li>
+      ))}
+    </ul>
+
+    <!-- SECTION 5: Certifications & Verified Records -->
+    <div class="dir-header">
+      <span>~ / certifications-and-verifications</span>
+    </div>
+    <div class="cert-grid">
+      {certsAndAuthority.map((cert) => (
+        <a href={cert.link} target="_blank" class="cert-card">
+          <div class="cert-title">📜 {cert.title}</div>
+          <div class="cert-issuer">{cert.issuer} • {cert.date}</div>
+        </a>
+      ))}
+    </div>
+
+    <!-- Footer -->
+    <footer>
+      <div><span style="color: var(--accent-green);">● SYSTEM ONLINE</span> | Google Cloud Certified | IEEE Senior Member</div>
+      <div>© 2026 Hastimal Jangid</div>
+    </footer>
+
+    <!-- Light / Dark Theme Toggle Script -->
+    <script>
+      const themeBtn = document.getElementById('theme-toggle');
+      
+      const savedTheme = localStorage.getItem('theme') || 'dark';
+      document.documentElement.setAttribute('data-theme', savedTheme);
+      themeBtn.textContent = savedTheme === 'dark' ? '🌙' : '☀️';
+
+      themeBtn.addEventListener('click', () => {
+        const currentTheme = document.documentElement.getAttribute('data-theme');
+        const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+        
+        document.documentElement.setAttribute('data-theme', newTheme);
+        localStorage.setItem('theme', newTheme);
+        themeBtn.textContent = newTheme === 'dark' ? '🌙' : '☀️';
+      });
+    </script>
   </body>
 </html>
