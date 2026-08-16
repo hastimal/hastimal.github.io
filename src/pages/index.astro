@@ -1,0 +1,47 @@
+---
+const focusAreas = [
+  "Google Cloud",
+  "Cloud Architecture",
+  "Data Engineering",
+  "Generative AI",
+  "Agentic AI",
+  "LLMs",
+  "RAG",
+  "AI Search",
+  "Machine Learning"
+];
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>Hastimal Jangid | Cloud Architecture & AI Leader</title>
+    <style>
+      body { font-family: system-ui, -apple-system, sans-serif; background: #0f172a; color: #f8fafc; max-width: 800px; margin: 0 auto; padding: 2rem 1rem; line-height: 1.6; }
+      a { color: #38bdf8; text-decoration: none; }
+      .pill-container { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1rem 0; }
+      .pill { background: #1e293b; color: #38bdf8; padding: 0.3rem 0.8rem; border-radius: 9999px; font-size: 0.875rem; border: 1px solid #334155; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Hastimal Jangid</h1>
+      <p style="font-size: 1.2rem; color: #94a3b8;">
+        Cloud Architect | AI Strategist | Community Leader
+      </p>
+      <p>
+        Cloud Architect & Community Leader specializing in enterprise Google Cloud solutions, scalable data engineering pipelines, and production-grade Generative & Agentic AI systems.
+      </p>
+    </header>
+
+    <hr style="border-color: #334155; margin: 2rem 0;" />
+
+    <section>
+      <h2>Technical Focus</h2>
+      <div class="pill-container">
+        {focusAreas.map((item) => <span class="pill">{item}</span>)}
+      </div>
+    </section>
+  </body>
+</html>
