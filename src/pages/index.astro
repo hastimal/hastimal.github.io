@@ -8,7 +8,15 @@ const focusAreas = [
   "LLMs",
   "RAG",
   "AI Search",
+  "GEO",
   "Machine Learning"
+];
+
+const socialLinks = [
+  { label: "LinkedIn", url: "https://linkedin.com" },
+  { label: "Medium", url: "https://medium.com" },
+  { label: "GitHub", url: "https://github.com/hastimal" },
+  { label: "Google Dev", url: "https://g.dev" }
 ];
 ---
 
@@ -16,32 +24,165 @@ const focusAreas = [
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width" />
-    <title>Hastimal Jangid | Cloud Architecture & AI Leader</title>
+    <link rel="icon" type="image/jpeg" href="/avatar.jpg" />
+    <title>hastimal@cloud:~$ whoami</title>
     <style>
-      body { font-family: system-ui, -apple-system, sans-serif; background: #0f172a; color: #f8fafc; max-width: 800px; margin: 0 auto; padding: 2rem 1rem; line-height: 1.6; }
-      a { color: #38bdf8; text-decoration: none; }
-      .pill-container { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1rem 0; }
-      .pill { background: #1e293b; color: #38bdf8; padding: 0.3rem 0.8rem; border-radius: 9999px; font-size: 0.875rem; border: 1px solid #334155; }
+      :root {
+        --bg: #0d1117;
+        --card-bg: #161b22;
+        --border: #30363d;
+        --green: #00ff66;
+        --cyan: #38bdf8;
+        --text: #c9d1d9;
+        --dim: #8b949e;
+        --comment: #6e7681;
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        font-family: ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, Liberation Mono, monospace;
+        background: var(--bg);
+        color: var(--text);
+        max-width: 850px;
+        margin: 0 auto;
+        padding: 2rem 1rem;
+        line-height: 1.6;
+      }
+
+      a { color: var(--cyan); text-decoration: none; }
+      a:hover { text-decoration: underline; color: var(--green); }
+
+      .terminal-header {
+        background: #161b22;
+        border: 1px solid var(--border);
+        border-bottom: none;
+        padding: 0.6rem 1rem;
+        border-radius: 8px 8px 0 0;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+      .red { background: #ff5f56; }
+      .yellow { background: #ffbd2e; }
+      .green { background: #27c93f; }
+      .title { color: var(--dim); font-size: 0.85rem; margin-left: auto; margin-right: auto; }
+
+      .terminal-body {
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+        padding: 1.5rem;
+        border-radius: 0 0 8px 8px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+      }
+
+      .prompt { color: var(--green); font-weight: bold; }
+      .path { color: var(--cyan); }
+      .comment { color: var(--comment); font-style: italic; }
+
+      .section { margin-top: 2rem; }
+
+      .pill-container { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.8rem; }
+      .pill {
+        background: var(--bg);
+        color: var(--green);
+        padding: 0.3rem 0.8rem;
+        border-radius: 4px;
+        font-size: 0.85rem;
+        border: 1px solid var(--border);
+        font-family: inherit;
+      }
+      .pill::before { content: "$ "; color: var(--dim); }
+
+      .social-bar { margin-top: 1rem; display: flex; gap: 1rem; flex-wrap: wrap; }
+      .social-link {
+        background: var(--bg);
+        border: 1px solid var(--border);
+        padding: 0.4rem 0.8rem;
+        border-radius: 4px;
+        font-size: 0.85rem;
+      }
+
+      .avatar {
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        border: 2px solid var(--green);
+        object-fit: cover;
+      }
+
+      .cursor {
+        display: inline-block;
+        width: 8px;
+        height: 15px;
+        background: var(--green);
+        margin-left: 5px;
+        animation: blink 1s infinite;
+        vertical-align: middle;
+      }
+
+      @keyframes blink {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0; }
+      }
     </style>
   </head>
   <body>
-    <header>
-      <h1>Hastimal Jangid</h1>
-      <p style="font-size: 1.2rem; color: #94a3b8;">
-        Cloud Architect | AI Strategist | Community Leader
-      </p>
-      <p>
-        Cloud Architect & Community Leader specializing in enterprise Google Cloud solutions, scalable data engineering pipelines, and production-grade Generative & Agentic AI systems.
-      </p>
-    </header>
 
-    <hr style="border-color: #334155; margin: 2rem 0;" />
+    <div class="terminal-header">
+      <span class="dot red"></span>
+      <span class="dot yellow"></span>
+      <span class="dot green"></span>
+      <span class="title">bash — 80x24</span>
+    </div>
 
-    <section>
-      <h2>Technical Focus</h2>
-      <div class="pill-container">
-        {focusAreas.map((item) => <span class="pill">{item}</span>)}
+    <div class="terminal-body">
+      <div style="display: flex; align-items: center; gap: 1.5rem; margin-bottom: 1.5rem;">
+        <img src="/avatar.jpg" alt="Hastimal Jangid" class="avatar" />
+        <div>
+          <div><span class="prompt">hastimal@cloud</span>:<span class="path">~</span>$ whoami</div>
+          <h1 style="font-size: 1.8rem; color: #fff; margin: 0.2rem 0;">Hastimal Jangid</h1>
+          <p class="comment" style="margin: 0;">// Google Cloud & GenAI Specialist | AI Researcher & IEEE Sr. Member</p>
+        </div>
       </div>
-    </section>
+
+      <p>
+        Specializing in enterprise Google Cloud architecture, scalable data pipelines, Generative AI, and production-grade Agentic LLM workflows.
+      </p>
+
+      <div class="social-bar">
+        {socialLinks.map((item) => (
+          <a href={item.url} target="_blank" class="social-link">
+            [ <span style="color: var(--cyan);">{item.label}</span> ]
+          </a>
+        ))}
+      </div>
+
+      <hr style="border: 0; border-top: 1px solid var(--border); margin: 2rem 0;" />
+
+      <div class="section">
+        <div>
+          <span class="prompt">hastimal@cloud</span>:<span class="path">~</span>$ cat focus_areas.json
+        </div>
+        <div class="pill-container">
+          {focusAreas.map((item) => <span class="pill">{item}</span>)}
+        </div>
+      </div>
+
+      <div class="section">
+        <div>
+          <span class="prompt">hastimal@cloud</span>:<span class="path">~</span>$ ls -la ./publications
+        </div>
+        <p class="comment">// IEEE Papers, Medium Articles & Research coming soon...</p>
+      </div>
+
+      <div style="margin-top: 2.5rem;">
+        <span class="prompt">hastimal@cloud</span>:<span class="path">~</span>$ <span class="cursor"></span>
+      </div>
+
+    </div>
+
   </body>
 </html>
