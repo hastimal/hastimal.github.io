@@ -1,633 +1,71 @@
 ---
-const bio = {
-  name: "Hastimal Jangid",
-  title: "Cloud Architect & AI Researcher",
-  subtitle: "Google Cloud & GenAI Certified | IEEE Senior Member | Forbes Technology Council",
-  about: "Co-Founder & Head of Cloud Engineering at Coozmoo Digital Solutions Inc. AI researcher and systems architect specializing in Agentic LLM workflows, Gemini models, RAG architectures, enterprise cloud engineering, and peer-reviewed AI governance.",
-  credlyUrl: "https://www.credly.com/users/hastimal-jangid/badges/credly",
-  forbesUrl: "https://councils.forbes.com/profile/Hastimal-Jangid-Head-Cloud-Engineering-Automation-Coozmoo-Digital-Solutions-Inc/a2e359bd-867b-4c57-b530-ec1653847856",
-  ieeeAuthorUrl: "https://ieeexplore.ieee.org/author/847083480198736",
-  orcidUrl: "https://orcid.org/0009-0001-4532-5197",
-  thesisUrl: "https://finding-aids.library.umkc.edu/repositories/4/archival_objects/397479"
-};
-
-const filterTabs = [
-  { label: "All", tag: "all" },
-  { label: "#google-cloud", tag: "google-cloud" },
-  { label: "#agentic-ai", tag: "agentic-ai" },
-  { label: "#ieee-senior", tag: "ieee-senior" },
-  { label: "#tech-writing", tag: "tech-writing" },
-  { label: "#forbes", tag: "forbes" },
-  { label: "#thesis", tag: "thesis" }
-];
-
-const gcpProjects = [
-  {
-    title: "Enterprise RAG & Agentic Systems on Google Cloud",
-    venue: "GCP Production Blueprint",
-    date: "Jan 2026",
-    desc: "Reference architecture implementing Google Agent Development Kit (ADK), Gemini LLMs, and Vertex AI for enterprise scale.",
-    link: "https://github.com/hastimal",
-    tags: ["google-cloud", "agentic-ai", "gemini", "open-source"]
-  },
-  {
-    title: "Containerized Agentic AI SDK (FastAPI + Gemini)",
-    venue: "Open Source Repository",
-    date: "Dec 2025",
-    desc: "Open-source framework designed for local execution and seamless Google Cloud Run deployment.",
-    link: "https://github.com/hastimal",
-    tags: ["google-cloud", "python", "gemini", "open-source"]
-  }
-];
-
-const ieeeResearch = [
-  {
-    title: "An Agentic AI Framework for Observability-Driven Self-Healing and Auto-Remediation in Cloud Infrastructure",
-    venue: "IEEE ICICDS",
-    date: "Mar 2026",
-    desc: "Peer-reviewed research on autonomous agentic self-healing systems and cloud compute optimization.",
-    link: bio.ieeeAuthorUrl,
-    tags: ["ieee-senior", "agentic-ai", "cloud-automation"]
-  },
-  {
-    title: "MD-MAGAI: Multi-Agent AI Framework for Autonomous Next-Generation Systems",
-    venue: "IEEE ICICDS",
-    date: "Feb 2026",
-    desc: "Scalable multi-agent generative AI framework designed for adaptive autonomous decision execution.",
-    link: bio.ieeeAuthorUrl,
-    tags: ["ieee-senior", "agentic-ai", "multi-agent"]
-  },
-  {
-    title: "Operationalizing Enterprise Data Workflows across AWS, Azure and On-Premises Systems",
-    venue: "IEEE AIEI Conference",
-    date: "Jan 2026",
-    desc: "Framework for enterprise-scale data pipeline orchestration across multi-cloud environments.",
-    link: bio.ieeeAuthorUrl,
-    tags: ["ieee-senior", "google-cloud", "multi-cloud"]
-  },
-  {
-    title: "University of Missouri-Kansas City (UMKC) Master's Thesis",
-    venue: "UMKC Archival Record",
-    date: "Graduate Research",
-    desc: "Official university library archival thesis contribution in computer science and distributed engineering.",
-    link: bio.thesisUrl,
-    tags: ["thesis", "umkc", "academic-research"]
-  }
-];
-
-const techWriting = [
-  {
-    title: "How We Built an Agentic AI Assistant for Small Businesses",
-    venue: "AWS Community Builders",
-    date: "Oct 2025",
-    desc: "Architectural deep-dive on designing and orchestrating LLM agents for production local workflows.",
-    link: "https://builder.aws.com/content/38ZBGwoXobkJD799qZhJg0w0fbh/how-we-built-an-agentic-ai-assistant-for-small-and-local-businesses-on-aws",
-    tags: ["tech-writing", "aws", "agentic-ai", "architecture"]
-  },
-  {
-    title: "Algorithmic Brand Reputation & AI Search Perception",
-    venue: "Adgully Feature",
-    date: "Aug 2025",
-    desc: "Analysis on Generative Engine Optimization (GEO), LLM citation accuracy, and brand safety in AI indexing.",
-    link: "https://www.adgully.com/post/18368/when-ai-gets-your-brand-wrong-why-indias-next-reputation-crisis-may-be-algorithmic",
-    tags: ["tech-writing", "geo", "ai-search"]
-  }
-];
-
-const forbesAndPress = [
-  {
-    title: "Forbes Technology Council Official Executive Profile & Articles",
-    venue: "Forbes Councils",
-    date: "Official Member",
-    desc: "Executive profile and thought leadership columns covering cloud engineering, automation, and IT strategy.",
-    link: bio.forbesUrl,
-    tags: ["forbes", "cloud-engineering", "executive-leadership"]
-  },
-  {
-    title: "Senior Executive Profile: Co-Founder, Coozmoo Digital Solutions",
-    venue: "Senior Executive Media",
-    date: "Executive Profile",
-    desc: "Profile highlighting corporate leadership, technology strategy, and digital transformation.",
-    link: "https://seniorexecutive.com/profile/Hastimal-Jangid-Co-founder-Coozmoo-Digital-Solutions/a8323891-5664-4290-94e8-8651ab424044",
-    tags: ["executive-leadership", "press"]
-  },
-  {
-    title: "Keynote & Technical System Architecture Presentation",
-    venue: "YouTube Keynote",
-    date: "Video Feature",
-    desc: "Recorded presentation covering production AI systems and scalable cloud infrastructure.",
-    link: "https://www.youtube.com/watch?v=VV7SoQNF0LI",
-    tags: ["talks-media", "youtube", "keynote"]
-  },
-  {
-    title: "Coozmoo Digital Solutions Earns Framer Pro Expert Status",
-    venue: "USA Today Press",
-    date: "Press Release",
-    desc: "National press coverage on enterprise web architecture and design-technology capabilities.",
-    link: "https://www.usatoday.com/press-release/story/35542/coozmoo-digital-solutions-earns-framer-pro-expert-status/",
-    tags: ["press", "usa-today", "web-architecture"]
-  }
-];
-
-const certsAndAuthority = [
-  { title: "Google Cloud Professional Cloud Architect", issuer: "Google Cloud Certified", date: "Verified ↗", link: bio.credlyUrl, tags: ["google-cloud"] },
-  { title: "Google Cloud Professional Data Engineer", issuer: "Google Cloud Certified", date: "Verified ↗", link: bio.credlyUrl, tags: ["google-cloud"] },
-  { title: "Google Cloud Generative AI Specialist", issuer: "Google Cloud Certified", date: "Verified ↗", link: bio.credlyUrl, tags: ["google-cloud", "agentic-ai"] },
-  { title: "IEEE Author Profile & Research Record", issuer: "IEEE Xplore", date: "Author ID ↗", link: bio.ieeeAuthorUrl, tags: ["ieee-senior"] },
-  { title: "ORCID Academic Researcher Record", issuer: "ORCID iD", date: "Verified ↗", link: bio.orcidUrl, tags: ["ieee-senior", "thesis"] },
-  { title: "Forbes Technology Council Official Member", issuer: "Forbes Councils", date: "Verified ↗", link: bio.forbesUrl, tags: ["forbes"] }
-];
+import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" type="image/jpeg" href="/avatar.jpg" />
-    <title>Hastimal Jangid | Google Cloud Certified, IEEE Senior & Forbes Council</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-      :root {
-        --bg: #0b0f17;
-        --card-bg: #111827;
-        --border: #1f2937;
-        --text: #f3f4f6;
-        --text-muted: #9ca3af;
-        --accent-green: #34d399;
-        --accent-cyan: #38bdf8;
-        --accent-yellow: #fbbf24;
-        --tag-bg: #1e293b;
-      }
+<BaseLayout title="Hastimal Jangid — Home">
+  <p><span class="cli-prompt">$</span><span class="cli-command">whoami</span></p>
+  <h1 style="font-size: 1.5rem; color: #fff; margin: 0.5rem 0 0 0;">HASTIMAL JANGID</h1>
+  <p style="color: var(--text-muted); margin-top: 0;">CLOUD × DATA × AI</p>
 
-      [data-theme="light"] {
-        --bg: #ffffff;
-        --card-bg: #f8fafc;
-        --border: #e2e8f0;
-        --text: #0f172a;
-        --text-muted: #475569;
-        --accent-green: #059669;
-        --accent-cyan: #0284c7;
-        --accent-yellow: #d97706;
-        --tag-bg: #f1f5f9;
-      }
+  <p style="max-width: 700px; margin: 1.5rem 0;">
+    Cloud & AI architect, researcher, builder, and speaker working across Google Cloud, Agentic AI, LLMs, data platforms, and production AI systems.
+  </p>
 
-      * { box-sizing: border-box; margin: 0; padding: 0; }
+  <div style="display: flex; gap: 1rem; color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.5rem;">
+    <span>[ <a href="/talks">Talks</a> ]</span>
+    <span>[ <a href="/projects">Google Cloud Work</a> ]</span>
+    <span>[ <a href="/research">Research</a> ]</span>
+    <span>[ <a href="https://github.com/hastimal" target="_blank">GitHub</a> ]</span>
+  </div>
 
-      body {
-        font-family: 'Fira Code', monospace;
-        background-color: var(--bg);
-        color: var(--text);
-        min-height: 100vh;
-        line-height: 1.6;
-        transition: background-color 0.3s, color 0.3s;
-        overflow-x: hidden;
-        position: relative;
-      }
+  <p style="font-size: 0.85rem; color: var(--text-muted);">
+    Google Cloud Certified  ●  IEEE Senior Member  ●  Researcher  ●  Tech Lead
+  </p>
 
-      .container {
-        width: 100%;
-        max-width: 1100px;
-        margin: 0 auto;
-        padding: 2rem 2rem;
-      }
+  <div class="section-divider"></div>
 
-      a { color: var(--text); text-decoration: none; }
-      a:hover { color: var(--accent-cyan); }
-
-      /* Corner Ribbon */
-      .github-fork-ribbon {
-        position: fixed;
-        top: 0;
-        right: 0;
-        width: 140px;
-        height: 140px;
-        overflow: hidden;
-        z-index: 99;
-        pointer-events: none;
-      }
-
-      .github-fork-ribbon a {
-        pointer-events: auto;
-        display: block;
-        width: 200px;
-        padding: 7px 0;
-        background-color: var(--accent-cyan);
-        color: #ffffff;
-        font-size: 0.72rem;
-        font-weight: bold;
-        text-align: center;
-        text-transform: uppercase;
-        transform: rotate(45deg);
-        position: absolute;
-        top: 30px;
-        right: -50px;
-        box-shadow: 0 2px 10px rgba(0,0,0,0.3);
-      }
-
-      /* Top Navigation Bar */
-      .top-nav {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        border-bottom: 1px solid var(--border);
-        padding-bottom: 1.2rem;
-        margin-bottom: 2.5rem;
-        font-size: 0.88rem;
-        padding-right: 80px;
-      }
-
-      .nav-brand { color: var(--accent-cyan); font-weight: 700; }
-      .nav-right { display: flex; align-items: center; gap: 1.2rem; }
-      .nav-links { display: flex; gap: 1rem; flex-wrap: wrap; }
-      .nav-links a { color: var(--text-muted); transition: color 0.2s; }
-      .nav-links a:hover { color: var(--accent-green); }
-
-      .theme-btn {
-        background: transparent;
-        border: none;
-        cursor: pointer;
-        font-size: 1.15rem;
-        padding: 2px 6px;
-        color: var(--text);
-        line-height: 1;
-      }
-
-      /* Hero Section */
-      .hero {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        text-align: center;
-        margin-bottom: 2.5rem;
-      }
-
-      .avatar {
-        width: 120px;
-        height: 120px;
-        border-radius: 50%;
-        border: 2px solid var(--accent-cyan);
-        box-shadow: 0 0 25px rgba(56, 189, 248, 0.25);
-        object-fit: cover;
-        margin-bottom: 1.2rem;
-      }
-
-      .hero h1 {
-        font-family: 'Inter', sans-serif;
-        font-size: 2.2rem;
-        font-weight: 700;
-        color: var(--text);
-        margin-bottom: 0.4rem;
-      }
-
-      .hero-subtitle {
-        color: var(--accent-cyan);
-        font-size: 0.95rem;
-        margin-bottom: 1.5rem;
-      }
-
-      .about-card {
-        background: var(--card-bg);
-        border: 1px solid var(--border);
-        border-radius: 8px;
-        padding: 1.5rem 1.75rem;
-        text-align: left;
-        font-family: 'Inter', sans-serif;
-        font-size: 0.95rem;
-        color: var(--text-muted);
-        width: 100%;
-        max-width: 900px;
-      }
-
-      /* Section Filters */
-      .filter-bar {
-        display: flex;
-        gap: 0.6rem;
-        flex-wrap: wrap;
-        margin-bottom: 2.5rem;
-        padding-bottom: 1rem;
-        border-bottom: 1px dashed var(--border);
-      }
-
-      .filter-pill {
-        background: var(--tag-bg);
-        border: 1px solid var(--border);
-        color: var(--text-muted);
-        padding: 0.35rem 0.8rem;
-        border-radius: 6px;
-        font-size: 0.82rem;
-        cursor: pointer;
-        transition: all 0.2s;
-        user-select: none;
-      }
-
-      .filter-pill:hover, .filter-pill.active {
-        border-color: var(--accent-cyan);
-        color: var(--accent-cyan);
-        background: var(--card-bg);
-      }
-
-      /* Sections & Grid */
-      .section-block {
-        margin-bottom: 2.5rem;
-        transition: opacity 0.3s ease;
-      }
-
-      .dir-header {
-        color: var(--accent-green);
-        font-weight: 700;
-        font-size: 1.1rem;
-        margin-bottom: 1.25rem;
-      }
-
-      .item-list {
-        list-style: none;
-        display: flex;
-        flex-direction: column;
-        gap: 1.25rem;
-      }
-
-      .item-card {
-        background: var(--card-bg);
-        border: 1px solid var(--border);
-        border-left: 4px solid var(--accent-cyan);
-        border-radius: 0 8px 8px 0;
-        padding: 1.2rem 1.5rem;
-        transition: transform 0.2s, border-color 0.2s;
-      }
-
-      .item-card:hover {
-        transform: translateX(4px);
-        border-color: var(--accent-green);
-      }
-
-      .item-top {
-        display: flex;
-        justify-content: space-between;
-        align-items: baseline;
-        gap: 1rem;
-      }
-
-      .item-title {
-        font-size: 1rem;
-        font-weight: 600;
-        color: var(--text);
-      }
-
-      .item-meta {
-        font-size: 0.82rem;
-        color: var(--accent-yellow);
-        white-space: nowrap;
-      }
-
-      .item-desc {
-        font-family: 'Inter', sans-serif;
-        font-size: 0.9rem;
-        color: var(--text-muted);
-        margin: 0.5rem 0 0.75rem 0;
-      }
-
-      .tag-row { display: flex; gap: 0.5rem; flex-wrap: wrap; }
-
-      .tag {
-        font-size: 0.75rem;
-        color: var(--accent-cyan);
-        background: var(--bg);
-        padding: 0.2rem 0.5rem;
-        border-radius: 4px;
-        border: 1px solid var(--border);
-      }
-
-      /* Grid Cards */
-      .cert-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-        gap: 1.25rem;
-      }
-
-      .cert-card {
-        background: var(--card-bg);
-        border: 1px solid var(--border);
-        padding: 1.2rem;
-        border-radius: 8px;
-        display: block;
-        transition: border-color 0.2s, transform 0.2s;
-      }
-
-      .cert-card:hover {
-        border-color: var(--accent-cyan);
-        transform: translateY(-2px);
-      }
-
-      .cert-title { font-size: 0.92rem; font-weight: 600; color: var(--text); }
-      .cert-issuer { font-size: 0.82rem; color: var(--accent-green); margin-top: 0.35rem; }
-
-      /* Footer */
-      footer {
-        margin-top: 4rem;
-        padding-top: 1.5rem;
-        border-top: 1px solid var(--border);
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        font-size: 0.85rem;
-        color: var(--text-muted);
-        flex-wrap: wrap;
-        gap: 1rem;
-      }
-    </style>
-  </head>
-  <body>
-
-    <div class="github-fork-ribbon">
-      <a href="https://github.com/hastimal" target="_blank">Fork me on GitHub</a>
+  <p><span class="cli-prompt">$</span><span class="cli-command">cat ~/what-i-do</span></p>
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; margin: 1rem 0;">
+    <div>
+      <p style="font-weight: bold; color: #fff;">BUILD</p>
+      <ul style="color: var(--text-muted); font-size: 0.9rem; padding-left: 1.2rem;">
+        <li>Google Cloud Architecture</li>
+        <li>Agentic AI Systems</li>
+        <li>Gemini / Vertex AI Solutions</li>
+        <li>Enterprise RAG & Search</li>
+        <li>Open Source AI SDKs</li>
+      </ul>
     </div>
-
-    <div class="container">
-      <nav class="top-nav">
-        <span class="nav-brand">hastimal.cloud ~ $</span>
-        <div class="nav-right">
-          <div class="nav-links">
-            <a href={bio.ieeeAuthorUrl} target="_blank">[ IEEE ]</a>
-            <a href={bio.orcidUrl} target="_blank">[ ORCID ]</a>
-            <a href={bio.forbesUrl} target="_blank">[ Forbes ]</a>
-            <a href="https://github.com/hastimal" target="_blank">[ GitHub ↗ ]</a>
-            <a href="https://hastimal.substack.com" target="_blank" style="color: var(--accent-green);">[ Newsletter ✉ ]</a>
-          </div>
-          <button id="theme-toggle" class="theme-btn" aria-label="Toggle theme">🌙</button>
-        </div>
-      </nav>
-
-      <header class="hero">
-        <img src="/avatar.jpg" alt="Hastimal Jangid" class="avatar" />
-        <h1>{bio.name}</h1>
-        <div class="hero-subtitle">{bio.subtitle}</div>
-        <div class="about-card">
-          <span style="color: var(--accent-green); font-weight: bold;">// ABOUT:</span> {bio.about}
-        </div>
-      </header>
-
-      <!-- Clickable Tags Bar -->
-      <div class="filter-bar">
-        {filterTabs.map((tab) => (
-          <span class={`filter-pill ${tab.tag === 'all' ? 'active' : ''}`} data-tag={tab.tag}>
-            {tab.label}
-          </span>
-        ))}
-      </div>
-
-      <!-- SECTION 1 -->
-      <div class="section-block" id="section-gcp">
-        <div class="dir-header">~ / google-cloud-and-agentic-ai</div>
-        <ul class="item-list">
-          {gcpProjects.map((item) => (
-            <li class="item-card" data-tags={item.tags.join(',')}>
-              <div class="item-top">
-                <a href={item.link} target="_blank" class="item-title">☁️ {item.title} ↗</a>
-                <span class="item-meta">[{item.venue}] ({item.date})</span>
-              </div>
-              <p class="item-desc">{item.desc}</p>
-              <div class="tag-row">
-                {item.tags.map((t) => <span class="tag">#{t}</span>)}
-              </div>
-            </li>
-          ))}
-        </ul>
-      </div>
-
-      <!-- SECTION 2 -->
-      <div class="section-block" id="section-ieee">
-        <div class="dir-header">~ / ieee-senior-and-academic-research</div>
-        <ul class="item-list">
-          {ieeeResearch.map((item) => (
-            <li class="item-card" data-tags={item.tags.join(',')}>
-              <div class="item-top">
-                <a href={item.link} target="_blank" class="item-title">🔬 {item.title} ↗</a>
-                <span class="item-meta">[{item.venue}] ({item.date})</span>
-              </div>
-              <p class="item-desc">{item.desc}</p>
-              <div class="tag-row">
-                {item.tags.map((t) => <span class="tag">#{t}</span>)}
-              </div>
-            </li>
-          ))}
-        </ul>
-      </div>
-
-      <!-- SECTION 3 -->
-      <div class="section-block" id="section-techwriting">
-        <div class="dir-header">~ / technical-writing-and-engineering-blogs</div>
-        <ul class="item-list">
-          {techWriting.map((item) => (
-            <li class="item-card" data-tags={item.tags.join(',')}>
-              <div class="item-top">
-                <a href={item.link} target="_blank" class="item-title">📝 {item.title} ↗</a>
-                <span class="item-meta">[{item.venue}] ({item.date})</span>
-              </div>
-              <p class="item-desc">{item.desc}</p>
-              <div class="tag-row">
-                {item.tags.map((t) => <span class="tag">#{t}</span>)}
-              </div>
-            </li>
-          ))}
-        </ul>
-      </div>
-
-      <!-- SECTION 4 -->
-      <div class="section-block" id="section-forbes">
-        <div class="dir-header">~ / forbes-council-and-press-media</div>
-        <ul class="item-list">
-          {forbesAndPress.map((item) => (
-            <li class="item-card" data-tags={item.tags.join(',')}>
-              <div class="item-top">
-                <a href={item.link} target="_blank" class="item-title">📰 {item.title} ↗</a>
-                <span class="item-meta">[{item.venue}] ({item.date})</span>
-              </div>
-              <p class="item-desc">{item.desc}</p>
-              <div class="tag-row">
-                {item.tags.map((t) => <span class="tag">#{t}</span>)}
-              </div>
-            </li>
-          ))}
-        </ul>
-      </div>
-
-      <!-- SECTION 5 -->
-      <div class="section-block" id="section-certs">
-        <div class="dir-header">~ / certifications-and-verifications</div>
-        <div class="cert-grid">
-          {certsAndAuthority.map((cert) => (
-            <a href={cert.link} target="_blank" class="cert-card" data-tags={cert.tags.join(',')}>
-              <div class="cert-title">📜 {cert.title}</div>
-              <div class="cert-issuer">{cert.issuer} • {cert.date}</div>
-            </a>
-          ))}
-        </div>
-      </div>
-
-      <footer>
-        <div><span style="color: var(--accent-green);">● SYSTEM ONLINE</span> | Google Cloud Certified | IEEE Senior Member</div>
-        <div>© 2026 Hastimal Jangid</div>
-      </footer>
+    <div>
+      <p style="font-weight: bold; color: #fff;">RESEARCH</p>
+      <ul style="color: var(--text-muted); font-size: 0.9rem; padding-left: 1.2rem;">
+        <li>Master's Thesis (UMKC)</li>
+        <li>IEEE / ICICDS Publications</li>
+        <li>Multi-Agent Systems (MD-MAGAI)</li>
+        <li>Observability & Self-Healing AI</li>
+        <li>Biomedical & Healthcare AI</li>
+      </ul>
     </div>
+  </div>
 
-    <!-- Filtering & Theme Script -->
-    <script>
-      // Theme Toggle Logic
-      const themeBtn = document.getElementById('theme-toggle');
-      const savedTheme = localStorage.getItem('theme') || 'dark';
-      document.documentElement.setAttribute('data-theme', savedTheme);
-      themeBtn.textContent = savedTheme === 'dark' ? '🌙' : '☀️';
+  <div class="section-divider"></div>
 
-      themeBtn.addEventListener('click', () => {
-        const currentTheme = document.documentElement.getAttribute('data-theme');
-        const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
-        document.documentElement.setAttribute('data-theme', newTheme);
-        localStorage.setItem('theme', newTheme);
-        themeBtn.textContent = newTheme === 'dark' ? '🌙' : '☀️';
-      });
-
-      // Section Filter Logic
-      const filterPills = document.querySelectorAll('.filter-pill');
-      const cards = document.querySelectorAll('.item-card, .cert-card');
-      const sectionBlocks = document.querySelectorAll('.section-block');
-
-      filterPills.forEach(pill => {
-        pill.addEventListener('click', () => {
-          const selectedTag = pill.getAttribute('data-tag');
-
-          // Update pill UI
-          filterPills.forEach(p => p.classList.remove('active'));
-          pill.classList.add('active');
-
-          if (selectedTag === 'all') {
-            cards.forEach(card => card.style.display = 'block');
-            sectionBlocks.forEach(block => block.style.display = 'block');
-            return;
-          }
-
-          // Filter card visibility
-          cards.forEach(card => {
-            const cardTags = card.getAttribute('data-tags') ? card.getAttribute('data-tags').split(',') : [];
-            if (cardTags.includes(selectedTag)) {
-              card.style.display = 'block';
-            } else {
-              card.style.display = 'none';
-            }
-          });
-
-          // Hide empty section blocks
-          sectionBlocks.forEach(block => {
-            const visibleCards = block.querySelectorAll('.item-card[style*="display: block"], .cert-card[style*="display: block"]');
-            if (visibleCards.length > 0) {
-              block.style.display = 'block';
-            } else {
-              block.style.display = 'none';
-            }
-          });
-        });
-      });
-    </script>
-  </body>
-</html>
+  <p><span class="cli-prompt">$</span><span class="cli-command">ls ~/featured-contributions</span></p>
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; margin-top: 1rem;">
+    <div>
+      <p style="font-weight: bold; color: #fff;">SPEAKING</p>
+      <p style="color: var(--text-muted); font-size: 0.85rem;">AWS Day Tulsa<br/>AI / LLM Search Talks<br/>Agentic AI Workshops</p>
+      <a href="/talks" style="font-size: 0.85rem;">View Talks &rarr;</a>
+    </div>
+    <div>
+      <p style="font-weight: bold; color: #fff;">GOOGLE CLOUD</p>
+      <p style="color: var(--text-muted); font-size: 0.85rem;">Enterprise RAG + ADK<br/>Gemini + Vertex AI<br/>Cloud Run AI SDK</p>
+      <a href="/projects" style="font-size: 0.85rem;">View Projects &rarr;</a>
+    </div>
+    <div>
+      <p style="font-weight: bold; color: #fff;">RESEARCH</p>
+      <p style="color: var(--text-muted); font-size: 0.85rem;">IEEE Agentic AI Papers<br/>Multi-Agent Frameworks<br/>UMKC Thesis</p>
+      <a href="/research" style="font-size: 0.85rem;">View Research &rarr;</a>
+    </div>
+  </div>
+</BaseLayout>

@@ -1,0 +1,52 @@
+---
+import '../styles/global.css';
+
+const { title = "Hastimal Jangid | Cloud × Data × AI" } = Astro.props;
+const pathname = new URL(Astro.request.url).pathname;
+
+const navItems = [
+  { href: '/about', label: '~/about' },
+  { href: '/expertise', label: '~/expertise' },
+  { href: '/talks', label: '~/talks' },
+  { href: '/research', label: '~/research' },
+  { href: '/projects', label: '~/projects' },
+  { href: '/writing', label: '~/writing' },
+  { href: '/community', label: '~/community' },
+  { href: '/credentials', label: '~/credentials' },
+];
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+  </head>
+  <body style="min-height: 100vh; padding: 2rem 1rem;">
+    <div style="max-width: 900px; margin: 0 auto;">
+      <nav style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; border-bottom: 1px solid #222; padding-bottom: 1rem; margin-bottom: 2rem;">
+        <a href="/" style="font-weight: bold; font-size: 1.1rem; color: #fff;">
+          &lt; Hastimal Jangid /&gt;
+        </a>
+        <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+          {navItems.map((item) => (
+            <a 
+              href={item.href} 
+              class={`nav-link ${pathname === item.href ? 'active' : ''}`}
+            >
+              {item.label}
+            </a>
+          ))}
+        </div>
+      </nav>
+
+      <main>
+        <slot />
+      </main>
+
+      <footer style="margin-top: 4rem; color: var(--text-muted);">
+        <p><span class="cli-prompt">$</span><span style="display: inline-block; width: 8px; height: 16px; background: #888; vertical-align: middle;"></span></p>
+      </footer>
+    </div>
+  </body>
+</html>
