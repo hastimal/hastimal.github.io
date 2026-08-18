@@ -1,29 +1,13 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
-
 <BaseLayout title="About — Hastimal Jangid">
-  <div style="display: flex; flex-wrap: wrap; gap: 2rem; align-items: center; margin: 1.5rem 0;">
-    <img 
-      src="/avatar.jpg" 
-      alt="Hastimal Jangid" 
-      style="width: 140px; height: 140px; border-radius: 16px; border: 2px solid var(--accent-blue); object-fit: cover;"
-    />
-    <div>
-      <h1 style="color: #fff; margin: 0; font-size: 2rem;">Hastimal Jangid</h1>
-      <p style="color: var(--text-muted); margin: 0.2rem 0; font-size: 1.1rem;">Cloud × Data × AI Architect</p>
-      <p style="max-width: 600px; font-size: 0.95rem; color: var(--text-main);">
-        I build cloud, data, and AI systems and share what I learn through research, open source, writing, technical talks, and developer communities.
-      </p>
-    </div>
-  </div>
-
-  <div style="margin-top: 3rem;">
-    <h2 style="color: #fff; font-size: 1.3rem;">Background</h2>
-    <ul style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.8;">
-      <li><strong style="color: #fff;">15+ Years Experience:</strong> Cloud Architecture, Data Engineering, Production AI</li>
-      <li><strong style="color: #fff;">Academic Depth:</strong> M.S. from UMKC & IEEE Senior Member</li>
-      <li><strong style="color: #fff;">Community Leader:</strong> Speaker, Open-Source Contributor, Educator</li>
+  <p><span class="cli-prompt">hastimal@cloud-ai:~$</span><span class="cli-command">cat ~/about_me.txt</span></p>
+  <div class="cli-card" style="border-left-color: var(--cli-green); margin-top: 1rem;">
+    <p style="color: #fff; font-size: 1rem;">15+ years building cloud platforms, scalable data architectures, and production AI systems.</p>
+    <ul style="color: var(--text-muted); font-size: 0.9rem;">
+      <li><strong style="color: var(--cli-blue);">Master's Thesis:</strong> Computer Science at University of Missouri–Kansas City (UMKC)</li>
+      <li><strong style="color: var(--cli-purple);">Professional Standing:</strong> IEEE Senior Member & Tech Lead</li>
     </ul>
   </div>
 </BaseLayout>

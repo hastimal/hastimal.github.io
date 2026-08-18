@@ -3,59 +3,69 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
 <BaseLayout title="Hastimal Jangid — Cloud × Data × AI Architect">
-  <div style="display: flex; flex-wrap: wrap; gap: 2.5rem; align-items: center; margin-bottom: 4rem;">
-    <div style="flex: 1; min-width: 300px;">
-      <span class="badge">Google Cloud & AI Expert</span>
-      <h1 style="font-size: 2.75rem; font-weight: 800; line-height: 1.15; margin: 1rem 0 0.5rem 0;" class="gradient-text">
-        Building the future of Cloud, Data & Agentic AI
-      </h1>
-      <p style="font-size: 1.15rem; color: var(--text-muted); margin-bottom: 1.5rem;">
-        Cloud & AI architect, researcher, speaker, and tech lead specializing in Google Cloud, Vertex AI, Gemini, and enterprise multi-agent systems.
-      </p>
-
-      <div>
-        <span class="badge">IEEE Senior Member</span>
-        <span class="badge">Google Cloud Certified</span>
-        <span class="badge">UMKC Researcher</span>
-      </div>
+  <div class="terminal-window">
+    <div class="terminal-header">
+      <span class="dot dot-red"></span>
+      <span class="dot dot-yellow"></span>
+      <span class="dot dot-green"></span>
+      <span style="color: var(--text-muted); font-size: 0.8rem; margin-left: 10px;">bash - 80x24</span>
     </div>
-
-    <div style="position: relative;">
-      <div style="width: 180px; height: 180px; border-radius: 20px; overflow: hidden; border: 2px solid var(--accent-blue); box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5);">
+    
+    <div class="terminal-body">
+      <div style="display: flex; flex-wrap: wrap; gap: 2rem; align-items: center;">
         <img 
           src="/avatar.jpg" 
           alt="Hastimal Jangid" 
-          style="width: 100%; height: 100%; object-fit: cover;"
+          style="width: 130px; height: 130px; border-radius: 10px; border: 2px solid var(--cli-green); object-fit: cover;"
         />
+        <div style="flex: 1; min-width: 260px;">
+          <p style="margin: 0;"><span class="cli-prompt">hastimal@cloud-ai:~$</span><span class="cli-command">whoami</span></p>
+          <h1 style="color: #ffffff; font-size: 2rem; margin: 0.2rem 0;">HASTIMAL JANGID</h1>
+          <p style="color: var(--cli-blue); font-weight: 600; margin: 0 0 1rem 0;">CLOUD × DATA × AI ARCHITECT</p>
+          
+          <div>
+            <span class="badge badge-green">Google Cloud Expert</span>
+            <span class="badge badge-purple">IEEE Senior Member</span>
+            <span class="badge badge-yellow">UMKC Researcher</span>
+          </div>
+        </div>
       </div>
     </div>
   </div>
 
-  <h2 style="font-size: 1.5rem; font-weight: 700; color: #fff; margin-bottom: 1rem;">Core Focus Areas</h2>
+  <!-- Terminal Section 1 -->
+  <p><span class="cli-prompt">hastimal@cloud-ai:~$</span><span class="cli-command">cat ~/core_focus.json</span></p>
   
-  <div class="card-grid">
-    <div class="card">
-      <div style="font-size: 1.5rem; margin-bottom: 0.5rem;">☁️</div>
-      <h3 style="margin: 0 0 0.5rem 0; color: #fff;">Google Cloud & AI</h3>
-      <p style="color: var(--text-muted); font-size: 0.9rem; margin: 0;">
-        Designing resilient cloud platforms with Vertex AI, Gemini engines, and Cloud Run architectures.
+  <div class="cli-grid">
+    <div class="cli-card" style="border-left-color: var(--cli-blue);">
+      <h3 style="color: var(--cli-blue); margin: 0 0 0.5rem 0;">[01] Google Cloud & AI</h3>
+      <p style="color: var(--text-muted); font-size: 0.88rem; margin: 0;">
+        Vertex AI, Gemini models, Cloud Run, and large-scale enterprise data pipelines.
       </p>
     </div>
 
-    <div class="card">
-      <div style="font-size: 1.5rem; margin-bottom: 0.5rem;">🤖</div>
-      <h3 style="margin: 0 0 0.5rem 0; color: #fff;">Agentic Systems & RAG</h3>
-      <p style="color: var(--text-muted); font-size: 0.9rem; margin: 0;">
-        Building self-healing multi-agent orchestration frameworks using Google ADK and vector retrieval.
+    <div class="cli-card" style="border-left-color: var(--cli-green);">
+      <h3 style="color: var(--cli-green); margin: 0 0 0.5rem 0;">[02] Agentic AI & RAG</h3>
+      <p style="color: var(--text-muted); font-size: 0.88rem; margin: 0;">
+        Google ADK multi-agent orchestration, observability-driven self-healing, and vector retrieval.
       </p>
     </div>
 
-    <div class="card">
-      <div style="font-size: 1.5rem; margin-bottom: 0.5rem;">📄</div>
-      <h3 style="margin: 0 0 0.5rem 0; color: #fff;">Academic Research</h3>
-      <p style="color: var(--text-muted); font-size: 0.9rem; margin: 0;">
-        IEEE published research in observability, multi-agent frameworks, and biomedical AI applications.
+    <div class="cli-card" style="border-left-color: var(--cli-purple);">
+      <h3 style="color: var(--cli-purple); margin: 0 0 0.5rem 0;">[03] Research & IEEE</h3>
+      <p style="color: var(--text-muted); font-size: 0.88rem; margin: 0;">
+        Published research on multi-agent frameworks (MD-MAGAI) and healthcare/biomedical LLMs.
       </p>
     </div>
+  </div>
+
+  <!-- Terminal Section 2 -->
+  <p><span class="cli-prompt">hastimal@cloud-ai:~$</span><span class="cli-command">ls -la ~/featured_talks</span></p>
+  <div class="cli-card" style="border-left-color: var(--cli-yellow); margin-top: 1rem;">
+    <h3 style="color: var(--cli-yellow); margin: 0 0 0.5rem 0;">AWS Day Tulsa Keynote</h3>
+    <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1rem;">
+      Topic: "AI Search: How LLMs Find Answers" — Building multi-cloud enterprise search systems.
+    </p>
+    <a href="/talks" style="color: var(--cli-blue); font-weight: 600;">View All Conference Talks &rarr;</a>
   </div>
 </BaseLayout>

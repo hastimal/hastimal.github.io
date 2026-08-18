@@ -2,15 +2,15 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 <BaseLayout title="Expertise — Hastimal Jangid">
-  <h1 style="color: #fff;">Expertise</h1>
-  <div class="card-grid">
-    <div class="card">
-      <h3 style="color: #fff;">Google Cloud Platform</h3>
-      <p style="color: var(--text-muted);">Vertex AI, Gemini, BigQuery, Cloud Run, Data Engineering</p>
+  <p><span class="cli-prompt">hastimal@cloud-ai:~$</span><span class="cli-command">ls -l ~/expertise</span></p>
+  <div class="cli-grid">
+    <div class="cli-card" style="border-left-color: var(--cli-blue);">
+      <h3 style="color: var(--cli-blue);">Google Cloud Platform</h3>
+      <p style="color: var(--text-muted); font-size: 0.88rem;">Vertex AI, Gemini, BigQuery, Cloud Run, Enterprise Architecture</p>
     </div>
-    <div class="card">
-      <h3 style="color: #fff;">Agentic AI & RAG</h3>
-      <p style="color: var(--text-muted);">Google ADK, Vector Search, LLM Evaluation & Observability</p>
+    <div class="cli-card" style="border-left-color: var(--cli-green);">
+      <h3 style="color: var(--cli-green);">Agentic AI & RAG</h3>
+      <p style="color: var(--text-muted); font-size: 0.88rem;">Google ADK, Multi-Agent Systems, Observability, Vector Search</p>
     </div>
   </div>
 </BaseLayout>
