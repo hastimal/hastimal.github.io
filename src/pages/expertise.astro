@@ -1,32 +1,16 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
-
 <BaseLayout title="Expertise — Hastimal Jangid">
-  <p><span class="cli-prompt">$</span><span class="cli-command">ls ~/expertise</span></p>
-
-  <div style="margin-top: 1.5rem;">
-    <h3 style="color: #fff; margin-bottom: 0.2rem;">GOOGLE CLOUD</h3>
-    <div style="color: var(--text-muted);">----------------------------------------</div>
-    <ul style="color: var(--text-muted); font-size: 0.9rem;">
-      <li>Cloud Architecture & Production AI</li>
-      <li>Vertex AI & Gemini Engine</li>
-      <li>Cloud Run, BigQuery, & Enterprise Data Platforms</li>
-    </ul>
-
-    <h3 style="color: #fff; margin-bottom: 0.2rem; margin-top: 2rem;">AGENTIC AI</h3>
-    <div style="color: var(--text-muted);">----------------------------------------</div>
-    <ul style="color: var(--text-muted); font-size: 0.9rem;">
-      <li>Google ADK (Agent Development Kit)</li>
-      <li>Multi-Agent Systems & Orchestration</li>
-      <li>Observability-Driven Self-Healing Frameworks</li>
-    </ul>
-
-    <h3 style="color: #fff; margin-bottom: 0.2rem; margin-top: 2rem;">LLMs & RAG</h3>
-    <div style="color: var(--text-muted);">----------------------------------------</div>
-    <ul style="color: var(--text-muted); font-size: 0.9rem;">
-      <li>Vector Search & Context Retrieval</li>
-      <li>LLM Evaluation, Guardrails & Observability</li>
-    </ul>
+  <h1 style="color: #fff;">Expertise</h1>
+  <div class="card-grid">
+    <div class="card">
+      <h3 style="color: #fff;">Google Cloud Platform</h3>
+      <p style="color: var(--text-muted);">Vertex AI, Gemini, BigQuery, Cloud Run, Data Engineering</p>
+    </div>
+    <div class="card">
+      <h3 style="color: #fff;">Agentic AI & RAG</h3>
+      <p style="color: var(--text-muted);">Google ADK, Vector Search, LLM Evaluation & Observability</p>
+    </div>
   </div>
 </BaseLayout>

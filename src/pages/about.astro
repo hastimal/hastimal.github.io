@@ -3,35 +3,27 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
 <BaseLayout title="About — Hastimal Jangid">
-  <p><span class="cli-prompt">$</span><span class="cli-command">whoami</span></p>
-
   <div style="display: flex; flex-wrap: wrap; gap: 2rem; align-items: center; margin: 1.5rem 0;">
     <img 
       src="/avatar.jpg" 
       alt="Hastimal Jangid" 
-      style="width: 120px; height: 120px; border-radius: 8px; border: 1px solid #444; object-fit: cover;"
+      style="width: 140px; height: 140px; border-radius: 16px; border: 2px solid var(--accent-blue); object-fit: cover;"
     />
     <div>
-      <h2 style="color: #fff; margin: 0;">Hastimal Jangid</h2>
-      <p style="color: var(--text-muted); margin: 0.2rem 0;">Cloud × Data × AI Architect</p>
-      <p style="max-width: 600px; font-size: 0.9rem;">
+      <h1 style="color: #fff; margin: 0; font-size: 2rem;">Hastimal Jangid</h1>
+      <p style="color: var(--text-muted); margin: 0.2rem 0; font-size: 1.1rem;">Cloud × Data × AI Architect</p>
+      <p style="max-width: 600px; font-size: 0.95rem; color: var(--text-main);">
         I build cloud, data, and AI systems and share what I learn through research, open source, writing, technical talks, and developer communities.
       </p>
     </div>
   </div>
 
-  <p><span class="cli-prompt">$</span><span class="cli-command">background</span></p>
-  <div style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 2rem;">
-    <p><strong style="color: #fff;">15+ Years Experience:</strong> Cloud Architecture, Data Engineering, Production AI</p>
-    <p><strong style="color: #fff;">Academic Depth:</strong> M.S. from University of Missouri–Kansas City (UMKC) & IEEE Senior Member</p>
-    <p><strong style="color: #fff;">Community:</strong> Speaker, Open-Source Contributor, Educator</p>
+  <div style="margin-top: 3rem;">
+    <h2 style="color: #fff; font-size: 1.3rem;">Background</h2>
+    <ul style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.8;">
+      <li><strong style="color: #fff;">15+ Years Experience:</strong> Cloud Architecture, Data Engineering, Production AI</li>
+      <li><strong style="color: #fff;">Academic Depth:</strong> M.S. from UMKC & IEEE Senior Member</li>
+      <li><strong style="color: #fff;">Community Leader:</strong> Speaker, Open-Source Contributor, Educator</li>
+    </ul>
   </div>
-
-  <p><span class="cli-prompt">$</span><span class="cli-command">currently</span></p>
-  <ul style="color: var(--text-muted); font-size: 0.9rem;">
-    <li>Google Cloud Architecture (GCP)</li>
-    <li>Agentic AI & Google ADK</li>
-    <li>Gemini & Vertex AI</li>
-    <li>Enterprise LLMs & RAG Pipelines</li>
-  </ul>
 </BaseLayout>

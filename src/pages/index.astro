@@ -2,70 +2,60 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
-<BaseLayout title="Hastimal Jangid — Home">
-  <p><span class="cli-prompt">$</span><span class="cli-command">whoami</span></p>
-  <h1 style="font-size: 1.5rem; color: #fff; margin: 0.5rem 0 0 0;">HASTIMAL JANGID</h1>
-  <p style="color: var(--text-muted); margin-top: 0;">CLOUD × DATA × AI</p>
+<BaseLayout title="Hastimal Jangid — Cloud × Data × AI Architect">
+  <div style="display: flex; flex-wrap: wrap; gap: 2.5rem; align-items: center; margin-bottom: 4rem;">
+    <div style="flex: 1; min-width: 300px;">
+      <span class="badge">Google Cloud & AI Expert</span>
+      <h1 style="font-size: 2.75rem; font-weight: 800; line-height: 1.15; margin: 1rem 0 0.5rem 0;" class="gradient-text">
+        Building the future of Cloud, Data & Agentic AI
+      </h1>
+      <p style="font-size: 1.15rem; color: var(--text-muted); margin-bottom: 1.5rem;">
+        Cloud & AI architect, researcher, speaker, and tech lead specializing in Google Cloud, Vertex AI, Gemini, and enterprise multi-agent systems.
+      </p>
 
-  <p style="max-width: 700px; margin: 1.5rem 0;">
-    Cloud & AI architect, researcher, builder, and speaker working across Google Cloud, Agentic AI, LLMs, data platforms, and production AI systems.
-  </p>
-
-  <div style="display: flex; gap: 1rem; color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.5rem;">
-    <span>[ <a href="/talks">Talks</a> ]</span>
-    <span>[ <a href="/projects">Google Cloud Work</a> ]</span>
-    <span>[ <a href="/research">Research</a> ]</span>
-    <span>[ <a href="https://github.com/hastimal" target="_blank">GitHub</a> ]</span>
-  </div>
-
-  <p style="font-size: 0.85rem; color: var(--text-muted);">
-    Google Cloud Certified  ●  IEEE Senior Member  ●  Researcher  ●  Tech Lead
-  </p>
-
-  <div class="section-divider"></div>
-
-  <p><span class="cli-prompt">$</span><span class="cli-command">cat ~/what-i-do</span></p>
-  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; margin: 1rem 0;">
-    <div>
-      <p style="font-weight: bold; color: #fff;">BUILD</p>
-      <ul style="color: var(--text-muted); font-size: 0.9rem; padding-left: 1.2rem;">
-        <li>Google Cloud Architecture</li>
-        <li>Agentic AI Systems</li>
-        <li>Gemini / Vertex AI Solutions</li>
-        <li>Enterprise RAG & Search</li>
-        <li>Open Source AI SDKs</li>
-      </ul>
+      <div>
+        <span class="badge">IEEE Senior Member</span>
+        <span class="badge">Google Cloud Certified</span>
+        <span class="badge">UMKC Researcher</span>
+      </div>
     </div>
-    <div>
-      <p style="font-weight: bold; color: #fff;">RESEARCH</p>
-      <ul style="color: var(--text-muted); font-size: 0.9rem; padding-left: 1.2rem;">
-        <li>Master's Thesis (UMKC)</li>
-        <li>IEEE / ICICDS Publications</li>
-        <li>Multi-Agent Systems (MD-MAGAI)</li>
-        <li>Observability & Self-Healing AI</li>
-        <li>Biomedical & Healthcare AI</li>
-      </ul>
+
+    <div style="position: relative;">
+      <div style="width: 180px; height: 180px; border-radius: 20px; overflow: hidden; border: 2px solid var(--accent-blue); box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5);">
+        <img 
+          src="/avatar.jpg" 
+          alt="Hastimal Jangid" 
+          style="width: 100%; height: 100%; object-fit: cover;"
+        />
+      </div>
     </div>
   </div>
 
-  <div class="section-divider"></div>
+  <h2 style="font-size: 1.5rem; font-weight: 700; color: #fff; margin-bottom: 1rem;">Core Focus Areas</h2>
+  
+  <div class="card-grid">
+    <div class="card">
+      <div style="font-size: 1.5rem; margin-bottom: 0.5rem;">☁️</div>
+      <h3 style="margin: 0 0 0.5rem 0; color: #fff;">Google Cloud & AI</h3>
+      <p style="color: var(--text-muted); font-size: 0.9rem; margin: 0;">
+        Designing resilient cloud platforms with Vertex AI, Gemini engines, and Cloud Run architectures.
+      </p>
+    </div>
 
-  <p><span class="cli-prompt">$</span><span class="cli-command">ls ~/featured-contributions</span></p>
-  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; margin-top: 1rem;">
-    <div>
-      <p style="font-weight: bold; color: #fff;">SPEAKING</p>
-      <p style="color: var(--text-muted); font-size: 0.85rem;">AWS Day Tulsa<br/>AI / LLM Search Talks<br/>Agentic AI Workshops</p>
-      <a href="/talks" style="font-size: 0.85rem;">View Talks &rarr;</a>
+    <div class="card">
+      <div style="font-size: 1.5rem; margin-bottom: 0.5rem;">🤖</div>
+      <h3 style="margin: 0 0 0.5rem 0; color: #fff;">Agentic Systems & RAG</h3>
+      <p style="color: var(--text-muted); font-size: 0.9rem; margin: 0;">
+        Building self-healing multi-agent orchestration frameworks using Google ADK and vector retrieval.
+      </p>
     </div>
-    <div>
-      <p style="font-weight: bold; color: #fff;">GOOGLE CLOUD</p>
-      <p style="color: var(--text-muted); font-size: 0.85rem;">Enterprise RAG + ADK<br/>Gemini + Vertex AI<br/>Cloud Run AI SDK</p>
-      <a href="/projects" style="font-size: 0.85rem;">View Projects &rarr;</a>
-    </div>
-    <div>
-      <p style="font-weight: bold; color: #fff;">RESEARCH</p>
-      <p style="color: var(--text-muted); font-size: 0.85rem;">IEEE Agentic AI Papers<br/>Multi-Agent Frameworks<br/>UMKC Thesis</p>
-      <a href="/research" style="font-size: 0.85rem;">View Research &rarr;</a>
+
+    <div class="card">
+      <div style="font-size: 1.5rem; margin-bottom: 0.5rem;">📄</div>
+      <h3 style="margin: 0 0 0.5rem 0; color: #fff;">Academic Research</h3>
+      <p style="color: var(--text-muted); font-size: 0.9rem; margin: 0;">
+        IEEE published research in observability, multi-agent frameworks, and biomedical AI applications.
+      </p>
     </div>
   </div>
 </BaseLayout>
