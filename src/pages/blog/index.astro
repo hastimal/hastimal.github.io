@@ -1,0 +1,58 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const allTags = ['google-cloud', 'vertex-ai', 'rag', 'gemini', 'geo', 'aeo', 'seo', 'ai-search'];
+---
+<BaseLayout title="Blog — Hastimal Jangid">
+<p class="page-eyebrow">$ ls ~/posts # 2 results</p>
+<h1 class="page-title">Blog</h1>
+<p class="page-sub">Long-form posts on Google Cloud, agentic AI, and AI search — written here first.</p>
+
+<div class="tag-filter-bar" id="tag-filter-bar">
+  <button class="tag-filter-btn active" data-tag="all">All</button>
+  {allTags.map((t) => <button class="tag-filter-btn" data-tag={t}>#{t}</button>)}
+</div>
+
+<div class="card blog-feed">
+  <div class="post" data-tags="google-cloud vertex-ai rag gemini">
+    <p class="post-date">Aug 2026 &middot; 7 min read</p>
+    <p class="post-source">#google-cloud #vertex-ai #rag #gemini</p>
+    <p class="post-title"><a href="/blog/building-rag-pipeline-vertex-ai/">Building a RAG Pipeline on Vertex AI: Lessons from Production</a></p>
+    <p class="post-excerpt">What actually broke, what actually worked, and what I'd change after taking a retrieval-augmented system from a notebook to production on Google Cloud.</p>
+  </div>
+
+  <div class="post" data-tags="geo aeo seo ai-search">
+    <p class="post-date">Aug 2026 &middot; 6 min read</p>
+    <p class="post-source">#geo #aeo #seo #ai-search</p>
+    <p class="post-title"><a href="/blog/geo-vs-seo-answer-engines/">GEO vs SEO: What Actually Changes When Answer Engines Are the New Front Door</a></p>
+    <p class="post-excerpt">Generative Engine Optimization borrows most of its playbook from SEO. The parts it doesn't borrow are the parts that actually matter.</p>
+  </div>
+</div>
+
+<p class="note" id="no-results-note" style="display:none;">No posts match that tag yet.</p>
+
+<p class="note">Looking for press mentions and articles published elsewhere (Forbes, Medium, AWS)? That's <a href="/writing/">~/writing</a> — this page is for posts written natively on this site.</p>
+
+<script>
+  const buttons = document.querySelectorAll('.tag-filter-btn');
+  const posts = document.querySelectorAll('.blog-feed .post');
+  const noResults = document.getElementById('no-results-note');
+
+  buttons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const tag = (btn as HTMLElement).dataset.tag || 'all';
+      buttons.forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      let visibleCount = 0;
+      posts.forEach((post) => {
+        const tags = ((post as HTMLElement).dataset.tags || '').split(' ');
+        const show = tag === 'all' || tags.includes(tag);
+        (post as HTMLElement).style.display = show ? '' : 'none';
+        if (show) visibleCount++;
+      });
+      if (noResults) (noResults as HTMLElement).style.display = visibleCount === 0 ? '' : 'none';
+    });
+  });
+</script>
+</BaseLayout>

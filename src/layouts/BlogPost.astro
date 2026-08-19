@@ -1,0 +1,97 @@
+---
+import BaseLayout from './BaseLayout.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  date: string;
+  readTime: string;
+  tags: string[];
+}
+
+const { title, description, date, readTime, tags } = Astro.props;
+---
+<BaseLayout title={`${title} — Hastimal Jangid`}>
+<p class="page-eyebrow"><a href="/blog/">Blog</a> / {title}</p>
+<h1 class="page-title" style="max-width: 46ch;">{title}</h1>
+<p class="page-sub" style="max-width: 62ch;">{description}</p>
+
+<p class="post-meta-row">{date} &middot; {readTime}</p>
+<div class="tag-row">
+  {tags.map((t) => <span class="skill-pill" style="--card-accent: var(--accent-teal);">#{t}</span>)}
+</div>
+
+<div class="post-layout">
+  <div class="post-body" id="post-body">
+    <slot />
+  </div>
+  <aside class="post-toc">
+    <p class="toc-label">On this page</p>
+    <nav id="toc-nav"></nav>
+  </aside>
+</div>
+
+<div class="card" style="margin-top: 8px;">
+  <div class="hero-flex">
+    <img src="/avatar.jpg" alt="Hastimal Jangid" style="width:56px;height:56px;border-radius:8px;object-fit:cover;border:1px solid var(--border);">
+    <div>
+      <p class="hero-name" style="font-size:14px; margin:0 0 2px;">Hastimal Jangid</p>
+      <p style="font-size:12.5px; color:var(--muted); margin:0;">Cloud &amp; AI architect, writing about Google Cloud, agentic AI, and AI search.</p>
+    </div>
+  </div>
+</div>
+
+<p style="margin-top:24px;"><a href="/blog/">&larr; All posts</a></p>
+
+<script>
+  function slugify(text: string) {
+    return text.toLowerCase().trim().replace(/[^\w\s-]/g, '').replace(/\s+/g, '-');
+  }
+
+  function initToc() {
+    const body = document.getElementById('post-body');
+    const nav = document.getElementById('toc-nav');
+    if (!body || !nav) return;
+
+    const headings = Array.from(body.querySelectorAll('h2'));
+    if (headings.length === 0) {
+      const toc = document.querySelector('.post-toc');
+      if (toc) (toc as HTMLElement).style.display = 'none';
+      return;
+    }
+
+    const links: HTMLAnchorElement[] = [];
+    headings.forEach((h) => {
+      const text = h.textContent || '';
+      const id = slugify(text);
+      h.id = id;
+      const a = document.createElement('a');
+      a.href = '#' + id;
+      a.textContent = text;
+      a.className = 'toc-link';
+      nav!.appendChild(a);
+      links.push(a);
+    });
+
+    if (typeof IntersectionObserver === 'undefined') return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          const id = (entry.target as HTMLElement).id;
+          const link = links.find((l) => l.getAttribute('href') === '#' + id);
+          if (!link) return;
+          if (entry.isIntersecting) {
+            links.forEach((l) => l.classList.remove('active'));
+            link.classList.add('active');
+          }
+        });
+      },
+      { rootMargin: '0px 0px -70% 0px', threshold: 0 }
+    );
+    headings.forEach((h) => observer.observe(h));
+  }
+
+  initToc();
+</script>
+</BaseLayout>

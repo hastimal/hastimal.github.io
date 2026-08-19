@@ -2,15 +2,71 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 <BaseLayout title="Expertise — Hastimal Jangid">
-  <p><span class="cli-prompt">hastimal@cloud-ai:~$</span><span class="cli-command">ls -l ~/expertise</span></p>
-  <div class="cli-grid">
-    <div class="cli-card" style="border-left-color: var(--cli-blue);">
-      <h3 style="color: var(--cli-blue);">Google Cloud Platform</h3>
-      <p style="color: var(--text-muted); font-size: 0.88rem;">Vertex AI, Gemini, BigQuery, Cloud Run, Enterprise Architecture</p>
-    </div>
-    <div class="cli-card" style="border-left-color: var(--cli-green);">
-      <h3 style="color: var(--cli-green);">Agentic AI & RAG</h3>
-      <p style="color: var(--text-muted); font-size: 0.88rem;">Google ADK, Multi-Agent Systems, Observability, Vector Search</p>
+<p class="page-eyebrow">$ ls ~/expertise</p>
+<h1 class="page-title">Expertise</h1>
+<p class="page-sub">Where I go deep — Google Cloud, agentic AI, and everything I build with them.</p>
+
+<div class="expertise-grid">
+  <div class="skill-card" style="--card-accent: var(--accent-blue);">
+    <h3>Google Cloud</h3>
+    <div class="skill-pills">
+      <span class="skill-pill">Cloud architecture</span>
+      <span class="skill-pill">Vertex AI</span>
+      <span class="skill-pill">Gemini</span>
+      <span class="skill-pill">Cloud Run</span>
+      <span class="skill-pill">BigQuery</span>
+      <span class="skill-pill">Production AI</span>
     </div>
   </div>
+
+  <div class="skill-card" style="--card-accent: var(--accent-teal);">
+    <h3>Agentic AI</h3>
+    <div class="skill-pills">
+      <span class="skill-pill">Google ADK</span>
+      <span class="skill-pill">AI agents</span>
+      <span class="skill-pill">Multi-agent systems</span>
+      <span class="skill-pill">Orchestration</span>
+      <span class="skill-pill">Automation</span>
+    </div>
+  </div>
+
+  <div class="skill-card" style="--card-accent: var(--accent-purple);">
+    <h3>LLMs &amp; RAG</h3>
+    <div class="skill-pills">
+      <span class="skill-pill">RAG</span>
+      <span class="skill-pill">Vector search</span>
+      <span class="skill-pill">Retrieval</span>
+      <span class="skill-pill">Evaluation</span>
+      <span class="skill-pill">Observability</span>
+    </div>
+  </div>
+
+  <div class="skill-card" style="--card-accent: var(--accent-amber);">
+    <h3>Data engineering</h3>
+    <div class="skill-pills">
+      <span class="skill-pill">Large-scale pipelines</span>
+      <span class="skill-pill">Analytics</span>
+      <span class="skill-pill">Cloud data platforms</span>
+    </div>
+  </div>
+
+  <div class="skill-card" style="--card-accent: var(--accent-green);">
+    <h3>AI search</h3>
+    <div class="skill-pills">
+      <span class="skill-pill">LLM discoverability</span>
+      <span class="skill-pill">AI search</span>
+      <span class="skill-pill">GEO / AEO</span>
+      <span class="skill-pill">AI visibility</span>
+    </div>
+  </div>
+
+  <div class="skill-card" style="--card-accent: var(--accent-pink);">
+    <h3>Multi-cloud</h3>
+    <div class="skill-pills">
+      <span class="skill-pill">Google Cloud</span>
+      <span class="skill-pill">AWS</span>
+      <span class="skill-pill">Azure</span>
+    </div>
+  </div>
+</div>
 </BaseLayout>

@@ -1,71 +1,120 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
-
-<BaseLayout title="Hastimal Jangid — Cloud × Data × AI Architect">
-  <div class="terminal-window">
-    <div class="terminal-header">
-      <span class="dot dot-red"></span>
-      <span class="dot dot-yellow"></span>
-      <span class="dot dot-green"></span>
-      <span style="color: var(--text-muted); font-size: 0.8rem; margin-left: 10px;">bash - 80x24</span>
-    </div>
-    
-    <div class="terminal-body">
-      <div style="display: flex; flex-wrap: wrap; gap: 2rem; align-items: center;">
-        <img 
-          src="/avatar.jpg" 
-          alt="Hastimal Jangid" 
-          style="width: 130px; height: 130px; border-radius: 10px; border: 2px solid var(--cli-green); object-fit: cover;"
-        />
-        <div style="flex: 1; min-width: 260px;">
-          <p style="margin: 0;"><span class="cli-prompt">hastimal@cloud-ai:~$</span><span class="cli-command">whoami</span></p>
-          <h1 style="color: #ffffff; font-size: 2rem; margin: 0.2rem 0;">HASTIMAL JANGID</h1>
-          <p style="color: var(--cli-blue); font-weight: 600; margin: 0 0 1rem 0;">CLOUD × DATA × AI ARCHITECT</p>
-          
-          <div>
-            <span class="badge badge-green">Google Cloud Expert</span>
-            <span class="badge badge-purple">IEEE Senior Member</span>
-            <span class="badge badge-yellow">UMKC Researcher</span>
-          </div>
-        </div>
-      </div>
+<BaseLayout title="Hastimal Jangid — Cloud x Data x AI">
+<p class="page-eyebrow">$ cat ~/README.md</p>
+<div class="card">
+  <p class="cmd"><span class="p">$</span><span class="c">whoami</span></p>
+  <div class="hero-flex">
+    <img class="avatar" src="/avatar.jpg" alt="Portrait of Hastimal Jangid">
+    <div>
+      <p class="hero-name">Hastimal Jangid</p>
+      <p class="hero-role">Cloud &times; Data &times; AI</p>
+      <p class="hero-bio">Cloud &amp; AI architect, researcher, builder, and speaker — working across Google Cloud, Agentic AI, LLMs, and production data platforms.</p>
     </div>
   </div>
+  <div class="badge-row">
+    <a class="badge" href="/talks/">Talks</a>
+    <a class="badge" href="/projects/">Google Cloud work</a>
+    <a class="badge" href="/research/">Research</a>
+    <a class="badge" href="https://github.com/hastimal" target="_blank" rel="noopener">GitHub &#8599;</a>
+  </div>
+</div>
 
-  <!-- Terminal Section 1 -->
-  <p><span class="cli-prompt">hastimal@cloud-ai:~$</span><span class="cli-command">cat ~/core_focus.json</span></p>
-  
-  <div class="cli-grid">
-    <div class="cli-card" style="border-left-color: var(--cli-blue);">
-      <h3 style="color: var(--cli-blue); margin: 0 0 0.5rem 0;">[01] Google Cloud & AI</h3>
-      <p style="color: var(--text-muted); font-size: 0.88rem; margin: 0;">
-        Vertex AI, Gemini models, Cloud Run, and large-scale enterprise data pipelines.
-      </p>
+<p class="cmd" style="margin: 0 0 10px;"><span class="p">$</span><span class="c">cat ~/what-i-do</span></p>
+<div class="card">
+  <div class="cols3">
+    <div>
+      <div class="section-label">Build</div>
+      <hr class="rule">
+      <ul class="plain">
+        <li>Google Cloud</li>
+        <li>Agentic AI</li>
+        <li>Gemini / Vertex AI</li>
+        <li>LLMs &amp; RAG</li>
+        <li>Open source</li>
+      </ul>
     </div>
-
-    <div class="cli-card" style="border-left-color: var(--cli-green);">
-      <h3 style="color: var(--cli-green); margin: 0 0 0.5rem 0;">[02] Agentic AI & RAG</h3>
-      <p style="color: var(--text-muted); font-size: 0.88rem; margin: 0;">
-        Google ADK multi-agent orchestration, observability-driven self-healing, and vector retrieval.
-      </p>
+    <div>
+      <div class="section-label">Research</div>
+      <hr class="rule">
+      <ul class="plain">
+        <li>Thesis / academic</li>
+        <li>IEEE research papers</li>
+        <li>AI / ML research</li>
+        <li>White papers</li>
+        <li>Healthcare &amp; biomedical AI</li>
+      </ul>
     </div>
-
-    <div class="cli-card" style="border-left-color: var(--cli-purple);">
-      <h3 style="color: var(--cli-purple); margin: 0 0 0.5rem 0;">[03] Research & IEEE</h3>
-      <p style="color: var(--text-muted); font-size: 0.88rem; margin: 0;">
-        Published research on multi-agent frameworks (MD-MAGAI) and healthcare/biomedical LLMs.
-      </p>
+    <div>
+      <div class="section-label">Share</div>
+      <hr class="rule">
+      <ul class="plain">
+        <li>Talks &amp; keynotes</li>
+        <li>Technical articles</li>
+        <li>Forbes columns</li>
+        <li>eBooks &amp; books</li>
+        <li>Open-source repos</li>
+      </ul>
     </div>
   </div>
+</div>
 
-  <!-- Terminal Section 2 -->
-  <p><span class="cli-prompt">hastimal@cloud-ai:~$</span><span class="cli-command">ls -la ~/featured_talks</span></p>
-  <div class="cli-card" style="border-left-color: var(--cli-yellow); margin-top: 1rem;">
-    <h3 style="color: var(--cli-yellow); margin: 0 0 0.5rem 0;">AWS Day Tulsa Keynote</h3>
-    <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1rem;">
-      Topic: "AI Search: How LLMs Find Answers" — Building multi-cloud enterprise search systems.
-    </p>
-    <a href="/talks" style="color: var(--cli-blue); font-weight: 600;">View All Conference Talks &rarr;</a>
+<p class="cmd" style="margin: 0 0 10px;"><span class="p">$</span><span class="c">ls ~/featured-contributions</span></p>
+<div class="card">
+  <div class="cols3">
+    <div>
+      <div class="section-label">Speaking</div>
+      <hr class="rule">
+      <ul class="plain">
+        <li>AWS Day Tulsa</li>
+        <li>AI / LLM talks</li>
+        <li>Workshops</li>
+      </ul>
+      <p style="margin-top:10px;"><a href="/talks/">View talks &rarr;</a></p>
+    </div>
+    <div>
+      <div class="section-label">Google Cloud</div>
+      <hr class="rule">
+      <ul class="plain">
+        <li>Enterprise RAG + ADK</li>
+        <li>Gemini + Vertex AI</li>
+        <li>Cloud Run AI SDK</li>
+      </ul>
+      <p style="margin-top:10px;"><a href="/projects/">View projects &rarr;</a></p>
+    </div>
+    <div>
+      <div class="section-label">Research</div>
+      <hr class="rule">
+      <ul class="plain">
+        <li>IEEE agentic AI</li>
+        <li>Multi-agent frameworks</li>
+        <li>UMKC thesis</li>
+      </ul>
+      <p style="margin-top:10px;"><a href="/research/">View research &rarr;</a></p>
+    </div>
   </div>
+</div>
+
+<p class="cmd" style="margin: 0 0 10px;"><span class="p">$</span><span class="c">community --impact</span></p>
+<div class="card">
+  <div class="cols3">
+    <div>
+      <div class="section-label">Speaking</div>
+      <hr class="rule">
+      <p style="color:var(--muted); font-size:13px;">Conference, meetup, and workshop talks on Google Cloud and agentic AI.</p>
+    </div>
+    <div>
+      <div class="section-label">Open source</div>
+      <hr class="rule">
+      <p style="color:var(--muted); font-size:13px;">Reference architectures on GitHub, built for others to fork and deploy.</p>
+    </div>
+    <div>
+      <div class="section-label">Writing</div>
+      <hr class="rule">
+      <p style="color:var(--muted); font-size:13px;">Technical articles on Google Cloud, agentic AI, and AI search.</p>
+    </div>
+  </div>
+  <p style="margin-top:6px;"><a href="/community/">Explore community &rarr;</a></p>
+</div>
 </BaseLayout>

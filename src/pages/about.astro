@@ -2,12 +2,51 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 <BaseLayout title="About — Hastimal Jangid">
-  <p><span class="cli-prompt">hastimal@cloud-ai:~$</span><span class="cli-command">cat ~/about_me.txt</span></p>
-  <div class="cli-card" style="border-left-color: var(--cli-green); margin-top: 1rem;">
-    <p style="color: #fff; font-size: 1rem;">15+ years building cloud platforms, scalable data architectures, and production AI systems.</p>
-    <ul style="color: var(--text-muted); font-size: 0.9rem;">
-      <li><strong style="color: var(--cli-blue);">Master's Thesis:</strong> Computer Science at University of Missouri–Kansas City (UMKC)</li>
-      <li><strong style="color: var(--cli-purple);">Professional Standing:</strong> IEEE Senior Member & Tech Lead</li>
-    </ul>
+<p class="page-eyebrow">$ cat ~/about_me.txt</p>
+<h1 class="page-title">About</h1>
+<p class="page-sub">Not a résumé — the working version of who I am.</p>
+
+<div class="card">
+  <p class="cmd"><span class="p">$</span><span class="c">whoami</span></p>
+  <div class="hero-flex">
+    <img class="avatar" src="/avatar.jpg" alt="Portrait of Hastimal Jangid">
+    <div>
+      <p class="hero-name">Hastimal Jangid</p>
+      <p class="hero-role">Cloud &times; Data &times; AI</p>
+      <p class="hero-bio">I build cloud, data, and AI systems, and share what I learn through research, open source, writing, technical talks, and developer communities.</p>
+    </div>
   </div>
+
+  <div class="section-label">Background</div>
+  <hr class="rule">
+  <ul class="plain">
+    <li>15+ years — cloud, data engineering, AI</li>
+    <li>Research — UMKC, IEEE, AI/ML</li>
+    <li>Community — speaking, writing, mentoring</li>
+  </ul>
+
+  <div class="section-label">Currently</div>
+  <hr class="rule">
+  <ul class="plain">
+    <li>Google Cloud</li>
+    <li>Agentic AI</li>
+    <li>Gemini &amp; Vertex AI</li>
+    <li>LLMs &amp; RAG</li>
+    <li>Data engineering</li>
+  </ul>
+
+  <div class="section-label">Elsewhere</div>
+  <hr class="rule">
+  <div class="badge-row">
+    <a class="badge" href="https://github.com/hastimal" target="_blank" rel="noopener">GitHub &#8599;</a>
+    <a class="badge" href="https://scholar.google.com/citations?user=dEGohq4AAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar &#8599;</a>
+    <a class="badge" href="https://ieeexplore.ieee.org/author/847083480198736" target="_blank" rel="noopener">IEEE &#8599;</a>
+    <a class="badge" href="https://orcid.org/0009-0001-4532-5197" target="_blank" rel="noopener">ORCID &#8599;</a>
+    <a class="badge" href="https://medium.com/@hastimal-jangid" target="_blank" rel="noopener">Medium &#8599;</a>
+    <a class="badge" href="https://hastimal.substack.com" target="_blank" rel="noopener">Newsletter &#8599;</a>
+    <a class="badge" href="https://councils.forbes.com/profile/Hastimal-Jangid-Head-Cloud-Engineering-Automation-Coozmoo-Digital-Solutions-Inc/a2e359bd-867b-4c57-b530-ec1653847856" target="_blank" rel="noopener">Forbes &#8599;</a>
+  </div>
+</div>
+
+<p class="note">Co-Founder &amp; Head of Cloud Engineering at Coozmoo Digital Solutions, and Co-Founder of RankRabbit AI — mentioned here as professional background, not as the headline identity of this site.</p>
 </BaseLayout>

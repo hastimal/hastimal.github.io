@@ -2,9 +2,53 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 <BaseLayout title="Community — Hastimal Jangid">
-  <p><span class="cli-prompt">hastimal@cloud-ai:~$</span><span class="cli-command">community --stats</span></p>
-  <div class="cli-card" style="border-left-color: var(--cli-yellow);">
-    <h3 style="color: var(--cli-yellow); margin: 0;">Impact Metrics</h3>
-    <p style="color: var(--text-muted);">18+ Talks | 25+ Articles | 200+ Mentored Developers</p>
+<p class="page-eyebrow">$ community --impact</p>
+<h1 class="page-title">Community</h1>
+<p class="page-sub">Evidence of developer-community contribution — speaking, publishing, and mentoring.</p>
+
+<div class="card">
+  <div class="cols">
+    <div>
+      <div class="section-label">Speaking</div>
+      <hr class="rule">
+      <ul class="plain">
+        <li>Conference talks</li>
+        <li>Meetups</li>
+        <li>Workshops</li>
+      </ul>
+      <p style="margin-top:10px;"><a href="/talks/">View talks &rarr;</a></p>
+    </div>
+    <div>
+      <div class="section-label">Writing</div>
+      <hr class="rule">
+      <ul class="plain">
+        <li>Technical articles</li>
+        <li>Press features</li>
+        <li>Tutorials</li>
+      </ul>
+      <p style="margin-top:10px;"><a href="/writing/">View writing &rarr;</a></p>
+    </div>
+    <div>
+      <div class="section-label">Open source</div>
+      <hr class="rule">
+      <ul class="plain">
+        <li>Repositories</li>
+        <li>Reference architectures</li>
+        <li>Samples</li>
+      </ul>
+      <p style="margin-top:10px;"><a href="https://github.com/hastimal" target="_blank" rel="noopener">GitHub &#8599;</a></p>
+    </div>
+    <div>
+      <div class="section-label">Mentoring</div>
+      <hr class="rule">
+      <ul class="plain">
+        <li>Developer mentoring</li>
+        <li>Student guidance</li>
+        <li>Technical reviews</li>
+      </ul>
+    </div>
   </div>
+</div>
+
+<p class="note">Speaking, publishing, and mentoring are the clearest signals of developer-community contribution. Numbers (talk count, article count, developers reached) will be added once they're tracked and substantiated, not estimated.</p>
 </BaseLayout>

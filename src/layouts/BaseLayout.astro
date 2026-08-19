@@ -1,19 +1,27 @@
 ---
 import '../styles/global.css';
 
-const { title = "Hastimal Jangid | Cloud × Data × AI" } = Astro.props;
+const { title = "Hastimal Jangid | Cloud x Data x AI" } = Astro.props;
 const pathname = new URL(Astro.request.url).pathname;
 
 const navItems = [
-  { href: '/about', label: '~/about' },
-  { href: '/expertise', label: '~/expertise' },
-  { href: '/talks', label: '~/talks' },
-  { href: '/research', label: '~/research' },
-  { href: '/projects', label: '~/projects' },
-  { href: '/writing', label: '~/writing' },
-  { href: '/community', label: '~/community' },
-  { href: '/credentials', label: '~/credentials' },
+  { href: '/', label: '~/home' },
+  { href: '/about/', label: '~/about' },
+  { href: '/expertise/', label: '~/expertise' },
+  { href: '/blog/', label: '~/blog' },
+  { href: '/talks/', label: '~/talks' },
+  { href: '/research/', label: '~/research' },
+  { href: '/projects/', label: '~/projects' },
+  { href: '/writing/', label: '~/writing' },
+  { href: '/contributions/', label: '~/contributions' },
+  { href: '/community/', label: '~/community' },
+  { href: '/credentials/', label: '~/credentials' },
 ];
+
+function isActive(href: string) {
+  if (href === '/') return pathname === '/';
+  return pathname.startsWith(href);
+}
 ---
 
 <html lang="en">
@@ -23,29 +31,53 @@ const navItems = [
     <title>{title}</title>
   </head>
   <body>
-    <div style="max-width: 950px; margin: 0 auto; padding: 2rem 1rem;">
-      <nav style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--card-border); padding-bottom: 1rem; margin-bottom: 2rem;">
-        <a href="/" style="font-weight: 700; font-size: 1.1rem; color: var(--cli-green);">
-          hastimal@cloud-ai:~#
+    <div class="github-fork-ribbon">
+      <a href="https://github.com/hastimal" target="_blank" rel="noopener">Fork me on GitHub</a>
+    </div>
+    <div class="wrap">
+      <header class="site-nav">
+        <a class="brand" href="/">
+          <img class="brand-avatar" src="/avatar.jpg" alt="Hastimal Jangid" />
+          Hastimal Jangid <span class="sub">/ Cloud &times; Data &times; AI</span>
         </a>
-        <div style="display: flex; flex-wrap: wrap; gap: 1rem;">
+        <nav class="paths">
           {navItems.map((item) => (
-            <a 
-              href={item.href} 
-              style={`font-size: 0.9rem; font-weight: 500; color: ${pathname === item.href ? 'var(--cli-yellow)' : 'var(--text-muted)'};`}
-            >
-              {item.label}
-            </a>
+            <a href={item.href} class={isActive(item.href) ? 'active' : ''}>{item.label}</a>
           ))}
-        </div>
-      </nav>
+        </nav>
+      </header>
 
-      <main>
-        <slot />
+      <main class="layout-grid">
+        <aside class="sidebar">
+          <img class="sidebar-avatar" src="/avatar.jpg" alt="Hastimal Jangid" />
+          <p class="sidebar-name">Hastimal Jangid</p>
+          <p class="sidebar-role">Cloud &times; Data &times; AI</p>
+          <p class="sidebar-bio">Cloud &amp; AI architect building agentic systems on Google Cloud. Writing, researching, and speaking about what I build.</p>
+          <div class="sidebar-work">
+            <div class="section-label">Work with me</div>
+            <hr class="rule">
+            <span class="pending" style="display:block; margin-bottom:6px;">[ Book a call — link pending ]</span>
+            <a href="https://github.com/hastimal" target="_blank" rel="noopener">GitHub &#8599;</a>
+            <div class="sidebar-newsletter">
+              <script async data-uid="6b20f123d7" src="https://hastimal-jangid.kit.com/6b20f123d7/index.js" is:inline></script>
+            </div>
+          </div>
+        </aside>
+        <div class="content-col">
+          <slot />
+        </div>
       </main>
 
-      <footer style="margin-top: 4rem; color: var(--text-muted); font-size: 0.85rem; text-align: center;">
-        <p><span class="cli-prompt">hastimal@gde-node:~$</span> exit 0</p>
+      <footer class="site-footer">
+        <span>&copy; 2026 Hastimal Jangid</span>
+        <span class="links">
+          <a href="https://github.com/hastimal" target="_blank" rel="noopener">GitHub &#8599;</a>
+          <a href="https://scholar.google.com/citations?user=dEGohq4AAAAJ&hl=en" target="_blank" rel="noopener">Scholar &#8599;</a>
+          <a href="https://ieeexplore.ieee.org/author/847083480198736" target="_blank" rel="noopener">IEEE &#8599;</a>
+          <a href="https://orcid.org/0009-0001-4532-5197" target="_blank" rel="noopener">ORCID &#8599;</a>
+          <a href="https://medium.com/@hastimal-jangid" target="_blank" rel="noopener">Medium &#8599;</a>
+          <a href="https://councils.forbes.com/profile/Hastimal-Jangid-Head-Cloud-Engineering-Automation-Coozmoo-Digital-Solutions-Inc/a2e359bd-867b-4c57-b530-ec1653847856" target="_blank" rel="noopener">Forbes &#8599;</a>
+        </span>
       </footer>
     </div>
   </body>

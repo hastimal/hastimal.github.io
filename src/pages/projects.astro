@@ -2,9 +2,51 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 <BaseLayout title="Projects — Hastimal Jangid">
-  <p><span class="cli-prompt">hastimal@cloud-ai:~$</span><span class="cli-command">git status ~/projects</span></p>
-  <div class="cli-card" style="border-left-color: var(--cli-blue);">
-    <h3 style="color: var(--cli-blue); margin: 0;">Enterprise RAG & Agentic SDK</h3>
-    <p style="color: var(--text-muted);">Google ADK • Gemini • Vertex AI • Cloud Run</p>
+<p class="page-eyebrow">$ git status ~/projects</p>
+<h1 class="page-title">Projects</h1>
+<p class="page-sub">What I've actually built with the technology I talk about.</p>
+
+<div class="card">
+  <div class="section-label">Google Cloud / open source</div>
+  <hr class="rule">
+  <div class="entry">
+    <p class="entry-meta">2026 &middot; GCP reference architecture</p>
+    <p class="entry-title">Enterprise RAG &amp; Agentic Systems on Google Cloud</p>
+    <p class="entry-tags">Google ADK &middot; Gemini &middot; Vertex AI &middot; GCP</p>
+    <p style="color:var(--muted); font-size:13px; margin: 0 0 8px;">Reference architecture for grounded retrieval — GKE Autopilot, Terraform-managed infra, OpenTelemetry tracing.</p>
+    <div class="entry-links">
+      <a href="https://github.com/hastimal" target="_blank" rel="noopener">GitHub &#8599;</a>
+    </div>
   </div>
+
+  <div class="entry">
+    <p class="entry-meta">2026 &middot; Open-source SDK</p>
+    <p class="entry-title">Containerized Agentic AI SDK</p>
+    <p class="entry-tags">Gemini &middot; FastAPI &middot; Cloud Run</p>
+    <p style="color:var(--muted); font-size:13px; margin: 0 0 8px;">Async tool-calling framework with a pluggable vector-store layer, deployable on Cloud Run.</p>
+    <div class="entry-links">
+      <a href="https://github.com/hastimal" target="_blank" rel="noopener">GitHub &#8599;</a>
+    </div>
+  </div>
+
+  <div class="section-label">Products I've helped build</div>
+  <hr class="rule">
+  <div class="entry">
+    <p class="entry-meta">2026 &middot; Co-founded</p>
+    <p class="entry-title">RankRabbit AI</p>
+    <p class="entry-tags">Agentic AI &middot; LLMs &middot; AI search</p>
+    <p style="color:var(--muted); font-size:13px; margin: 0 0 8px;">AI visibility and discovery systems for small businesses.</p>
+    <div class="entry-links">
+      <a href="https://seniorexecutive.com/profile/Hastimal-Jangid-Co-founder-RankRabbit-AI/670b0743-5314-4890-a1be-15db87442d6d" target="_blank" rel="noopener">Senior Executive profile &#8599;</a>
+    </div>
+  </div>
+  <div class="entry">
+    <p class="entry-meta">2026 &middot; Co-founded</p>
+    <p class="entry-title">Coozmoo Digital Solutions</p>
+    <p class="entry-tags">Cloud &middot; automation &middot; AI</p>
+    <div class="entry-links">
+      <a href="https://www.usatoday.com/press-release/story/35542/coozmoo-digital-solutions-earns-framer-pro-expert-status/" target="_blank" rel="noopener">USA Today coverage &#8599;</a>
+    </div>
+  </div>
+</div>
 </BaseLayout>
