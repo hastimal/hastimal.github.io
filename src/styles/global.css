@@ -239,6 +239,7 @@ footer.site-footer .links a:hover { color: var(--accent-blue); }
 .post-body blockquote { border-left: 2px solid var(--accent-purple); margin: 0 0 16px; padding: 2px 0 2px 16px; color: var(--muted); }
 
 /* POST LAYOUT WITH TOC */
+.post-cover { width: 100%; max-width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--border); margin: 0 0 22px; display: block; }
 .post-layout { display: grid; grid-template-columns: 1fr 200px; gap: 40px; align-items: start; }
 @media (max-width: 1000px) { .post-layout { grid-template-columns: 1fr; } .post-toc { display: none; } }
 .post-toc { position: sticky; top: 24px; border-left: 1px solid var(--border); padding-left: 16px; }
@@ -263,6 +264,9 @@ footer.site-footer .links a:hover { color: var(--accent-blue); }
 .post-title a { text-decoration: none; }
 .post-title a:hover { color: var(--accent-blue); }
 .post-excerpt { font-size: 13px; color: var(--muted); line-height: 1.6; margin: 0 0 10px; max-width: 68ch; }
+.post-thumb-row { display: flex; gap: 20px; align-items: flex-start; }
+.post-thumb { width: 180px; height: 95px; object-fit: cover; border-radius: 6px; border: 1px solid var(--border); flex: none; }
+@media (max-width: 640px) { .post-thumb-row { flex-direction: column; } .post-thumb { width: 100%; height: auto; } }
 .post-source { font-size: 12px; color: var(--accent-teal); margin: 0 0 8px; }
 
 /* EXPERTISE GRID */

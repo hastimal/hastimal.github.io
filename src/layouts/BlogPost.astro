@@ -7,14 +7,17 @@ interface Props {
   date: string;
   readTime: string;
   tags: string[];
+  coverImage: string;
 }
 
-const { title, description, date, readTime, tags } = Astro.props;
+const { title, description, date, readTime, tags, coverImage } = Astro.props;
 ---
 <BaseLayout title={`${title} — Hastimal Jangid`}>
 <p class="page-eyebrow"><a href="/blog/">Blog</a> / {title}</p>
 <h1 class="page-title" style="max-width: 46ch;">{title}</h1>
 <p class="page-sub" style="max-width: 62ch;">{description}</p>
+
+<img src={coverImage} alt={title} class="post-cover" />
 
 <p class="post-meta-row">{date} &middot; {readTime}</p>
 <div class="tag-row">
