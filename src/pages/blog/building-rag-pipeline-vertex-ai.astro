@@ -17,6 +17,9 @@ import BlogPost from '../../layouts/BlogPost.astro';
 
 <h2>Chunking is the whole game</h2>
 <p>Fixed-size chunking (say, 500 tokens with 50-token overlap) is the default in every tutorial, and it's the first thing that fails on real documents. Tables get split mid-row. A numbered procedure gets separated from its own numbering. A section header ends up in one chunk while its content ends up in the next, so neither chunk means anything on its own.</p>
+
+<img src="/images/blog/chunking-strategy-comparison.jpg" alt="Fixed-size chunking versus structure-aware chunking comparison" class="post-cover" />
+
 <p>What worked better was structure-aware chunking: split on the document's actual headings first, then only fall back to fixed-size splitting inside a section if that section is too large to embed as one chunk. It's more work upfront — you need a parser that understands your document format, not just a token counter — but retrieval quality improved more from this than from any embedding model swap.</p>
 
 <h2>Grounding is a UX problem, not just a model problem</h2>
