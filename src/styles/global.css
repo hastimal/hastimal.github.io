@@ -65,6 +65,27 @@ main.layout-grid { display: grid; grid-template-columns: 210px 1fr; gap: 36px; a
 .sidebar-bio { font-size: 12.5px; color: var(--muted); line-height: 1.6; margin: 0 0 18px; }
 .sidebar-work .section-label { margin-top: 0; }
 .sidebar-work a { display: block; font-size: 12.5px; margin-bottom: 6px; }
+.cal-book-btn {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: none;
+  padding: 0;
+  margin: 0 0 8px;
+  color: var(--accent-teal);
+  font-family: inherit;
+  font-size: 12.5px;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: rgba(45, 212, 191, 0.4);
+  text-underline-offset: 3px;
+  transition: color 0.15s ease, text-decoration-color 0.15s ease;
+}
+.cal-book-btn:hover {
+  color: var(--accent-blue);
+  text-decoration-color: var(--accent-blue);
+}
 
 /* KIT NEWSLETTER EMBED — force into sidebar theme */
 .sidebar-newsletter { margin-top: 14px; max-width: 100%; overflow: hidden; }
