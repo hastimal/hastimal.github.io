@@ -3,8 +3,8 @@
   "type": "module",
   "version": "0.0.1",
   "scripts": {
-    "dev": "astro dev",
-    "start": "astro dev",
+    "dev": "node scripts/export-knowledge.mjs && node scripts/export-ai-assets.mjs && astro dev",
+    "start": "node scripts/export-knowledge.mjs && node scripts/export-ai-assets.mjs && astro dev",
     "export:knowledge": "node scripts/export-knowledge.mjs && node scripts/export-ai-assets.mjs",
     "build": "node scripts/export-knowledge.mjs && node scripts/export-ai-assets.mjs && astro build",
     "preview": "astro preview",
