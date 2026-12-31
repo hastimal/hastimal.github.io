@@ -5,8 +5,8 @@
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",
-    "export:knowledge": "node scripts/export-knowledge.mjs",
-    "build": "node scripts/export-knowledge.mjs && astro build",
+    "export:knowledge": "node scripts/export-knowledge.mjs && node scripts/export-ai-assets.mjs",
+    "build": "node scripts/export-knowledge.mjs && node scripts/export-ai-assets.mjs && astro build",
     "preview": "astro preview",
     "astro": "astro"
   },
