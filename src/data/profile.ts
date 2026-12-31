@@ -1,12 +1,12 @@
 export const profile = {
   name: 'Hastimal Jangid',
   tagline: 'AI Entrepreneur × Building Growth Agents × Agentic AI × Research & Innovation',
-  headline: 'AI Entrepreneur · Cloud Architect · Researcher · Inventor · Author · International Speaker · Open-Source Contributor',
+  headline: 'AI Entrepreneur · AI & Cloud Architect · Researcher · Inventor · Author · International Speaker · Open-Source Contributor',
   primaryHeadline: 'Building Growth Agents. Engineering Enterprise AI. Advancing Research.',
   shortBio:
     'AI entrepreneur and co-founder of RankRabbit AI and Coozmoo Digital Solutions. Building intelligent growth agents and enterprise AI systems while advancing research, innovation, and open source.',
   longBio:
-    "I'm an AI entrepreneur, cloud architect, and researcher with over 15 years of technology experience spanning FinTech, financial services, enterprise systems, cloud computing, data engineering, and artificial intelligence. My professional journey has evolved from building enterprise technology and financial data platforms to architecting scalable multi-cloud infrastructure and production-grade agentic AI systems. As co-founder of RankRabbit AI and Coozmoo Digital Solutions, I'm focused on building intelligent growth agents that help businesses improve discoverability, identify growth opportunities, automate complex workflows, and accelerate business growth. My technical expertise spans agentic AI, enterprise architecture, AI governance and security, cloud-native engineering, and applied research. Beyond entrepreneurship, I advance research-driven innovation through peer-reviewed publications, patent filings, technical books, open-source engineering, international speaking, academic peer review, and community leadership, bridging enterprise experience and emerging technology to deliver meaningful business and societal impact.",
+    "I'm an AI entrepreneur, researcher, and former Senior Cloud Solutions Architect with over 15 years of technology experience spanning FinTech, financial services, enterprise analytics, and multi-cloud architecture. My professional background includes financial technology at Envestnet and enterprise analytics at WebMason Analytics. As co-founder of RankRabbit AI and Coozmoo Digital Solutions, I build intelligent growth agents, AI-powered discovery platforms, and enterprise AI systems, drawing on deep expertise in cloud architecture, data engineering, agentic AI, and AI governance. Beyond entrepreneurship, I advance research-driven innovation through peer-reviewed publications, patent filings, technical books, open-source engineering, international speaking, academic peer review, and technology community leadership.",
   location: 'Texas, USA',
   roles: [
     'AI Entrepreneur',
@@ -50,6 +50,7 @@ export const profile = {
     },
   ],
   socials: [
+    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/hastimaljangid/' },
     { label: 'GitHub', href: 'https://github.com/hastimal' },
     { label: 'Scholar', href: 'https://scholar.google.com/citations?user=dEGohq4AAAAJ&hl=en' },
     { label: 'IEEE', href: 'https://ieeexplore.ieee.org/author/847083480198736' },

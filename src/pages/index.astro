@@ -16,14 +16,19 @@ import { upcomingTalks } from '../data/talks';
   <div class="hero-flex">
     <div class="hero-body">
       <p class="hero-name">{profile.name}</p>
-      <p class="hero-role">{profile.headline}</p>
+      <p class="hero-role">
+        {profile.headline.split(' · ').map((role, i, arr) => (
+          <>
+            <span class="role-item">{role}</span>
+            {i < arr.length - 1 && <span class="role-sep" aria-hidden="true">·</span>}
+          </>
+        ))}
+      </p>
       <p class="hero-headline">{profile.primaryHeadline}</p>
       <div class="hero-bio-stack">
-        <p>I'm an AI entrepreneur, cloud architect, and researcher with over <strong>15 years of technology experience</strong> spanning <strong>FinTech</strong>, <strong>financial services</strong>, enterprise systems, cloud computing, data engineering, and artificial intelligence.</p>
-        <p>My professional journey has evolved from building enterprise technology and financial data platforms to architecting scalable multi-cloud infrastructure and production-grade agentic AI systems.</p>
-        <p>As co-founder of <a href={profile.ventures[0].url} target="_blank" rel="noopener">RankRabbit AI</a> and <a href={profile.ventures[1].url} target="_blank" rel="noopener">Coozmoo Digital Solutions</a>, I'm focused on building <strong>intelligent growth agents</strong> that help businesses improve discoverability, identify growth opportunities, automate complex workflows, and accelerate business growth.</p>
-        <p>My technical expertise spans agentic AI, <strong>enterprise architecture</strong>, AI governance and security, cloud-native engineering, and applied research.</p>
-        <p>Beyond entrepreneurship, I advance research-driven innovation through peer-reviewed publications, patent filings, technical books, open-source engineering, international speaking, academic peer review, and community leadership, bridging enterprise experience and emerging technology to deliver meaningful business and societal impact.</p>
+        <p>I'm an AI entrepreneur, researcher, and former <strong>Senior Cloud Solutions Architect</strong> with over <strong>15 years of technology experience</strong> spanning <strong>FinTech</strong>, financial services, enterprise analytics, and multi-cloud architecture. My professional background includes financial technology at <strong>Envestnet</strong> and enterprise analytics at <strong>WebMason Analytics</strong>.</p>
+        <p>As co-founder of <a href={profile.ventures[0].url} target="_blank" rel="noopener">RankRabbit AI</a> and <a href={profile.ventures[1].url} target="_blank" rel="noopener">Coozmoo Digital Solutions</a>, I build <strong>intelligent growth agents</strong>, AI-powered discovery platforms, and enterprise AI systems, drawing on deep expertise in cloud architecture, data engineering, agentic AI, and AI governance.</p>
+        <p>Beyond entrepreneurship, I advance research-driven innovation through peer-reviewed publications, patent filings, technical books, open-source engineering, international speaking, academic peer review, and technology community leadership.</p>
       </div>
       <div class="recognition-row" aria-label="Professional recognition">
         <a class="rec-badge rec-amber" href="https://goldenjacketsus.com/#members" target="_blank" rel="noopener">AWS Golden Jacket</a>
@@ -56,6 +61,7 @@ import { upcomingTalks } from '../data/talks';
     <a class="badge" href="/projects/">Open Source</a>
     <a class="badge" href="/talks/">Talks &amp; Keynotes</a>
     <a class="badge" href="/books/">Books</a>
+    <a class="badge" href="https://www.linkedin.com/in/hastimaljangid/" target="_blank" rel="noopener">LinkedIn &#8599;</a>
     <a class="badge" href="https://github.com/hastimal" target="_blank" rel="noopener">GitHub &#8599;</a>
   </div>
 </div>
