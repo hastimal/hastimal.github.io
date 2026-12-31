@@ -10,8 +10,8 @@ interface Props {
 }
 
 const {
-  title = 'Hastimal Jangid | AI Entrepreneur, Cloud Architect & Researcher',
-  description = 'Hastimal Jangid is an AI entrepreneur, cloud architect, researcher, inventor, author, and international speaker specializing in agentic AI, Google Cloud, AI governance, and cloud-native innovation.',
+  title = 'Hastimal Jangid | AI Entrepreneur, Growth Agents & Agentic AI',
+  description = 'Hastimal Jangid is an AI entrepreneur, co-founder of RankRabbit AI and Coozmoo Digital Solutions, building growth agents and enterprise AI systems. Researcher, inventor, author, and international speaker.',
 } = Astro.props;
 
 const pathname = new URL(Astro.request.url).pathname;
@@ -48,7 +48,7 @@ const jsonLd = {
       name: profile.name,
       url: 'https://hastimal.com',
       description:
-        'Hastimal Jangid is an AI entrepreneur, cloud architect, researcher, inventor, author, and international speaker specializing in agentic AI, Google Cloud, AI governance, and cloud-native innovation.',
+        'Hastimal Jangid is an AI entrepreneur, co-founder of RankRabbit AI and Coozmoo Digital Solutions, building growth agents and enterprise AI systems. Researcher, inventor, author, and international speaker.',
       jobTitle: 'Co-Founder & Head of Cloud Engineering',
       knowsAbout: [
         'Gemini',
@@ -105,7 +105,7 @@ const jsonLd = {
         <div class="nav-top">
           <a class="brand" href="/">
             <img class="brand-avatar" src="/avatar.jpg" alt="Hastimal Jangid" />
-            Hastimal Jangid <span class="sub">/ AI &amp; Cloud Architecture × Agentic AI × Research &amp; Innovation</span>
+            Hastimal Jangid <span class="sub">/ {profile.tagline}</span>
           </a>
           <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-paths">
             [ menu ]

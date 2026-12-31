@@ -1,11 +1,11 @@
 export const profile = {
   name: 'Hastimal Jangid',
-  tagline: 'AI & Cloud Architecture × Agentic AI × Research & Innovation',
+  tagline: 'AI Entrepreneur × Building Growth Agents × Agentic AI × Research & Innovation',
   headline: 'AI Entrepreneur · Researcher · Inventor · Author · International Speaker · Open-Source Contributor',
   shortBio:
-    'Building, researching, and teaching production-grade AI systems with Gemini, Google ADK, and cloud-native technologies. AI entrepreneur, researcher, inventor, author, international speaker, open-source contributor, and technology community leader.',
+    'Building intelligent growth agents, enterprise AI systems, and cloud-native platforms. Co-founder of RankRabbit AI and Coozmoo Digital Solutions, researcher, inventor, author, international speaker, open-source contributor, and technology community leader.',
   longBio:
-    'I architect production-grade cloud, data, and agentic AI systems — and share what I learn through peer-reviewed research, intellectual property, technical books, open-source contributions, international speaking, and developer communities.',
+    'I build intelligent growth agents, production-grade AI systems, and enterprise cloud platforms. As an AI entrepreneur, researcher, and inventor, I bridge business growth, applied AI research, and technology innovation through entrepreneurship, publications, intellectual property, open-source contributions, and global technology communities.',
   location: 'Texas, USA',
   roles: [
     'AI Entrepreneur',
