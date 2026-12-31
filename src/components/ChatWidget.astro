@@ -8,29 +8,66 @@ const suggestedQuestions = [
 ];
 ---
 <div class="hai-widget" data-api-url={CHAT_API_URL}>
-  <button
-    type="button"
-    class="hai-fab"
-    id="hai-fab"
-    aria-label="Ask Hastimal AI"
-    aria-expanded="false"
-    aria-controls="hai-panel"
-  >
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
-    </svg>
-    <span>Ask Hastimal AI</span>
-  </button>
+  <div class="hai-dock" role="group" aria-label="Quick actions">
+    <button
+      type="button"
+      class="hai-dock-btn hai-dock-ai"
+      id="hai-fab"
+      aria-label="Ask Hastimal AI"
+      aria-expanded="false"
+      aria-controls="hai-panel"
+    >
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+      </svg>
+      <span>Ask Hastimal AI</span>
+    </button>
+    <button
+      type="button"
+      class="hai-dock-btn hai-dock-cal"
+      data-cal-namespace="15min"
+      data-cal-link="meet-hastimal-cloud-ai-expert/15min"
+      data-cal-config='{"layout":"month_view"}'
+      aria-label="Book a Call"
+    >
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+        <line x1="16" y1="2" x2="16" y2="6"></line>
+        <line x1="8" y1="2" x2="8" y2="6"></line>
+        <line x1="3" y1="10" x2="21" y2="10"></line>
+      </svg>
+      <span>Book a Call</span>
+    </button>
+  </div>
 
   <section class="hai-panel" id="hai-panel" aria-label="Hastimal AI Personal Knowledge Agent" hidden>
     <header class="hai-head">
-      <div>
-        <p class="hai-title">Hastimal AI</p>
-        <p class="hai-sub">Personal Knowledge Agent</p>
+      <div class="hai-head-brand">
+        <span class="hai-head-icon" aria-hidden="true">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2a4 4 0 0 1 4 4v2h1a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3v-6a3 3 0 0 1 3-3h1V6a4 4 0 0 1 4-4z"></path>
+            <circle cx="9" cy="14" r="1"></circle>
+            <circle cx="15" cy="14" r="1"></circle>
+          </svg>
+        </span>
+        <div>
+          <p class="hai-title">Hastimal AI</p>
+          <p class="hai-sub">Personal Knowledge Agent</p>
+        </div>
       </div>
       <div class="hai-head-actions">
-        <button type="button" class="hai-icon-btn" id="hai-clear" title="Clear conversation">clear</button>
-        <button type="button" class="hai-icon-btn" id="hai-close" aria-label="Close chat">✕</button>
+        <button type="button" class="hai-icon-btn" id="hai-clear" title="Reset conversation" aria-label="Reset conversation">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+            <path d="M3 3v5h5"></path>
+          </svg>
+        </button>
+        <button type="button" class="hai-icon-btn" id="hai-close" aria-label="Close chat">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
       </div>
     </header>
 
@@ -55,7 +92,12 @@ const suggestedQuestions = [
         aria-label="Ask Hastimal AI"
         autocomplete="off"
       />
-      <button type="submit" class="hai-send" id="hai-send">Send</button>
+      <button type="submit" class="hai-send" id="hai-send" aria-label="Send message">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="22" y1="2" x2="11" y2="13"></line>
+          <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+        </svg>
+      </button>
     </form>
 
     <footer class="hai-foot">
@@ -86,6 +128,85 @@ const suggestedQuestions = [
       sessionStorage.setItem(SESSION_KEY, sessionId);
     }
 
+    function escapeHtml(s) {
+      return String(s)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderInline(text) {
+      let out = escapeHtml(text);
+      out = out.replace(/\[([^\]]+)\]\((https:\/\/[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1 ↗</a>');
+      out = out.replace(/`([^`]+)`/g, '<code>$1</code>');
+      out = out.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+      out = out.replace(/\*([^*]+)\*/g, '<em>$1</em>');
+      return out;
+    }
+
+    function renderMarkdown(raw) {
+      const lines = String(raw || '').split('\n');
+      const html = [];
+      let listType = null;
+      const closeList = () => {
+        if (listType) { html.push('</' + listType + '>'); listType = null; }
+      };
+      for (const line of lines) {
+        const t = line.trim();
+        if (!t) { closeList(); continue; }
+        const h = t.match(/^#{1,4}\s+(.*)$/);
+        if (h) { closeList(); html.push('<h4>' + renderInline(h[1]) + '</h4>'); continue; }
+        const ul = t.match(/^[-*]\s+(.*)$/);
+        if (ul) {
+          if (listType !== 'ul') { closeList(); html.push('<ul>'); listType = 'ul'; }
+          html.push('<li>' + renderInline(ul[1]) + '</li>');
+          continue;
+        }
+        const ol = t.match(/^\d+\.\s+(.*)$/);
+        if (ol) {
+          if (listType !== 'ol') { closeList(); html.push('<ol>'); listType = 'ol'; }
+          html.push('<li>' + renderInline(ol[1]) + '</li>');
+          continue;
+        }
+        closeList();
+        html.push('<p>' + renderInline(t) + '</p>');
+      }
+      closeList();
+      return html.join('');
+    }
+
+    function citationLabel(url) {
+      try {
+        const u = new URL(url);
+        const h = u.hostname.replace(/^www\./, '');
+        const p = u.pathname;
+        if (h === 'hastimal.com' || h === 'hastimal.github.io') {
+          if (p.includes('/patents')) return 'Patents';
+          if (p.includes('/research')) return 'Research';
+          if (p.includes('/credentials')) return 'Credentials';
+          if (p.includes('/books')) return 'Books';
+          if (p.includes('/talks')) return 'Talks';
+          if (p.includes('/projects')) return 'Projects';
+          if (p.includes('/media')) return 'Media';
+          if (p.includes('/agent')) return 'Agent / MCP';
+          if (p.includes('/about')) return 'About';
+          if (p.includes('/judging')) return 'Judging';
+          if (p.includes('/writing')) return 'Writing';
+          return 'Portfolio';
+        }
+        if (h.includes('credly.com')) return 'Credly';
+        if (h.includes('github.com')) return 'GitHub';
+        if (h.includes('ieeexplore.ieee.org')) return 'IEEE Xplore';
+        if (h.includes('patents.google.com')) return 'Google Patents';
+        if (h.includes('register.dpma.de')) return 'DPMA';
+        if (h.includes('scholar.google.com')) return 'Scholar';
+        return h;
+      } catch {
+        return 'Source';
+      }
+    }
+
     function setOpen(open) {
       panel.hidden = !open;
       fab.setAttribute('aria-expanded', String(open));
@@ -95,29 +216,41 @@ const suggestedQuestions = [
     function appendMessage(role, text, citations) {
       const wrap = document.createElement('div');
       wrap.className = 'hai-msg ' + role;
-      const p = document.createElement('p');
-      p.textContent = text;
-      wrap.appendChild(p);
+      if (role === 'bot') {
+        wrap.innerHTML = renderMarkdown(text);
+      } else {
+        const p = document.createElement('p');
+        p.textContent = text;
+        wrap.appendChild(p);
+      }
 
       if (Array.isArray(citations) && citations.length > 0) {
+        const seen = new Set();
         const citeDiv = document.createElement('div');
         citeDiv.className = 'hai-citations';
-        citations.slice(0, 5).forEach((url) => {
+        citations.forEach((url) => {
           if (typeof url !== 'string' || !url.startsWith('https://')) return;
+          if (seen.has(url)) return;
+          seen.add(url);
           const a = document.createElement('a');
           a.href = url;
           a.target = '_blank';
           a.rel = 'noopener';
-          try {
-            a.textContent = new URL(url).hostname + ' ↗';
-          } catch {
-            a.textContent = 'Source ↗';
-          }
+          a.textContent = citationLabel(url) + ' ↗';
           citeDiv.appendChild(a);
         });
-        wrap.appendChild(citeDiv);
+        if (citeDiv.childElementCount > 0) wrap.appendChild(citeDiv);
       }
 
+      messagesEl.appendChild(wrap);
+      messagesEl.scrollTop = messagesEl.scrollHeight;
+      return wrap;
+    }
+
+    function appendTyping() {
+      const wrap = document.createElement('div');
+      wrap.className = 'hai-msg bot hai-typing-wrap';
+      wrap.innerHTML = '<span class="hai-typing"><span></span><span></span><span></span></span>';
       messagesEl.appendChild(wrap);
       messagesEl.scrollTop = messagesEl.scrollHeight;
       return wrap;
@@ -130,7 +263,7 @@ const suggestedQuestions = [
       appendMessage('user', q);
       input.value = '';
       sendBtn.disabled = true;
-      const loading = appendMessage('bot loading', 'Thinking...');
+      const loading = appendTyping();
 
       try {
         const resp = await fetch(apiUrl, {
@@ -142,7 +275,7 @@ const suggestedQuestions = [
         const data = await resp.json();
         loading.remove();
         appendMessage('bot', data.answer || 'No response received.', data.citations || []);
-      } catch (err) {
+      } catch {
         loading.remove();
         appendMessage(
           'bot error',

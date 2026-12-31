@@ -589,40 +589,7 @@ nav.paths a {
 .expertise-links a:hover { text-decoration: underline; }
 .author-self { color: var(--accent-teal); font-weight: 700; }
 
-/* FLOATING ACTION PILLS — LEFT (Book my Cal) & RIGHT (Ask Hastimal AI) */
-.cal-fab-left,
-.hai-fab {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  height: 42px;
-  padding: 0 16px;
-  border-radius: 999px;
-  font-family: inherit;
-  font-size: 12.5px;
-  font-weight: 700;
-  cursor: pointer;
-  white-space: nowrap;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.55);
-  transition: transform 0.15s ease, filter 0.15s ease, border-color 0.15s ease;
-}
-.cal-fab-left:hover,
-.hai-fab:hover {
-  transform: translateY(-2px);
-}
-.cal-fab-left {
-  position: fixed;
-  left: 20px;
-  bottom: 20px;
-  z-index: 950;
-  background: var(--card);
-  border: 1px solid var(--border);
-  color: var(--text);
-}
-.cal-fab-left:hover {
-  border-color: var(--accent-blue);
-  color: var(--accent-blue);
-}
+/* UNIFIED BOTTOM-RIGHT DOCK — Ask Hastimal AI + Book a Call */
 .hai-widget {
   position: fixed;
   right: 20px;
@@ -630,23 +597,51 @@ nav.paths a {
   z-index: 950;
   font-family: inherit;
 }
-.hai-fab {
+.hai-dock {
+  display: flex;
+  flex-direction: column;
+  width: 196px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.6);
+}
+.hai-dock-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  height: 40px;
+  padding: 0 14px;
+  border: none;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: filter 0.15s ease, color 0.15s ease;
+}
+.hai-dock-ai {
   background: var(--accent-teal);
-  border: 1px solid var(--accent-teal);
   color: #04121a;
 }
-.hai-fab:hover {
-  filter: brightness(1.08);
+.hai-dock-ai:hover { filter: brightness(1.08); }
+.hai-dock-cal {
+  background: var(--card);
+  color: var(--text);
+  border-top: 1px solid var(--border);
 }
+.hai-dock-cal:hover { color: var(--accent-blue); }
 
 .hai-panel {
   position: fixed;
   right: 20px;
-  bottom: 74px;
-  width: 380px;
+  bottom: 112px;
+  width: 390px;
   max-width: calc(100vw - 24px);
-  height: 500px;
-  max-height: calc(100vh - 110px);
+  height: 520px;
+  max-height: calc(100vh - 136px);
   background: var(--card);
   border: 1px solid var(--border);
   border-top: 2px solid var(--accent-teal);
@@ -657,10 +652,9 @@ nav.paths a {
   box-shadow: 0 12px 36px rgba(0, 0, 0, 0.65);
 }
 @media (max-width: 520px) {
-  .cal-fab-left { left: 12px; bottom: 14px; padding: 0 12px; font-size: 11.5px; }
-  .hai-widget { right: 12px; bottom: 14px; }
-  .hai-fab { padding: 0 12px; font-size: 11.5px; }
-  .hai-panel { right: 12px; bottom: 66px; }
+  .hai-widget { right: 12px; bottom: 12px; }
+  .hai-dock { width: 178px; }
+  .hai-panel { right: 12px; bottom: 104px; width: calc(100vw - 24px); max-height: calc(100vh - 120px); }
 }
 .hai-panel[hidden] { display: none; }
 .hai-head {
@@ -671,20 +665,63 @@ nav.paths a {
   border-bottom: 1px solid var(--border);
   background: var(--card-2);
 }
+.hai-head-brand { display: flex; align-items: center; gap: 10px; }
+.hai-head-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  border: 1px solid rgba(45, 212, 191, 0.45);
+  background: rgba(45, 212, 191, 0.12);
+  color: var(--accent-teal);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
 .hai-title { margin: 0; font-size: 13.5px; font-weight: 700; color: var(--text); }
 .hai-sub { margin: 0; font-size: 11px; color: var(--accent-teal); }
-.hai-head-actions { display: flex; gap: 8px; }
+.hai-head-actions { display: flex; gap: 6px; }
 .hai-icon-btn {
   background: transparent;
   border: 1px solid var(--border);
   color: var(--muted);
-  border-radius: 4px;
-  padding: 2px 8px;
-  font-family: inherit;
-  font-size: 11px;
+  border-radius: 6px;
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   cursor: pointer;
 }
 .hai-icon-btn:hover { border-color: var(--accent-blue); color: var(--text); }
+
+.hai-msg p { margin: 0 0 6px; }
+.hai-msg p:last-child { margin-bottom: 0; }
+.hai-msg h4 { margin: 6px 0 4px; font-size: 13px; color: var(--accent-teal); }
+.hai-msg ul, .hai-msg ol { margin: 4px 0 6px; padding-left: 18px; }
+.hai-msg li { margin-bottom: 3px; }
+.hai-msg code {
+  background: rgba(79, 195, 247, 0.1);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  padding: 0 4px;
+  font-size: 11.5px;
+  color: var(--accent-teal);
+}
+.hai-msg a { color: var(--link); }
+.hai-typing { display: inline-flex; gap: 4px; padding: 3px 0; }
+.hai-typing span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent-teal);
+  animation: hai-bounce 1.2s infinite ease-in-out;
+}
+.hai-typing span:nth-child(2) { animation-delay: 0.15s; }
+.hai-typing span:nth-child(3) { animation-delay: 0.3s; }
+@keyframes hai-bounce {
+  0%, 80%, 100% { transform: scale(0.7); opacity: 0.45; }
+  40% { transform: scale(1); opacity: 1; }
+}
 
 .hai-messages {
   flex: 1;
