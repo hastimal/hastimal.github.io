@@ -1,12 +1,12 @@
 export const profile = {
   name: 'Hastimal Jangid',
   tagline: 'AI Entrepreneur × Building Growth Agents × Agentic AI × Research & Innovation',
-  headline: 'AI Entrepreneur · Cloud Architect · Researcher · Inventor · Author · International Speaker',
-  primaryHeadline: 'Building Intelligent Growth Agents & Enterprise AI Systems',
+  headline: 'AI Entrepreneur · Cloud Architect · Researcher · Inventor · Author · International Speaker · Open-Source Contributor',
+  primaryHeadline: 'Building Growth Agents. Engineering Enterprise AI. Advancing Research.',
   shortBio:
     'AI entrepreneur and co-founder of RankRabbit AI and Coozmoo Digital Solutions. Building intelligent growth agents and enterprise AI systems while advancing research, innovation, and open source.',
   longBio:
-    'With over 15 years of technology experience, I build at the intersection of artificial intelligence, business growth, enterprise architecture, and applied research. As co-founder of RankRabbit AI and Coozmoo Digital Solutions, my focus is on intelligent growth agents, AI-powered discovery, autonomous workflows, and scalable enterprise platforms. Beyond entrepreneurship, I contribute to the global technology ecosystem through peer-reviewed research, patent filings, technical books, open-source engineering, international keynotes, academic peer review, and community leadership.',
+    "I'm an AI entrepreneur, cloud architect, and researcher with over 15 years of technology experience spanning FinTech, financial services, enterprise systems, cloud computing, data engineering, and artificial intelligence. My professional journey has evolved from building enterprise technology and financial data platforms to architecting scalable multi-cloud infrastructure and production-grade agentic AI systems. As co-founder of RankRabbit AI and Coozmoo Digital Solutions, I'm focused on building intelligent growth agents that help businesses improve discoverability, identify growth opportunities, automate complex workflows, and accelerate business growth. My technical expertise spans agentic AI, enterprise architecture, AI governance and security, cloud-native engineering, and applied research. Beyond entrepreneurship, I contribute through peer-reviewed publications, patent filings, technical books, open-source engineering, international speaking, academic peer review, and technology community leadership. My mission is to bridge enterprise experience, emerging technology, and research-driven innovation to create intelligent systems that deliver meaningful business and societal impact.",
   location: 'Texas, USA',
   roles: [
     'AI Entrepreneur',
