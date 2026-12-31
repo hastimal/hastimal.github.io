@@ -1,19 +1,99 @@
-export const verifiedCertifications = [
+export interface CertificationGroup {
+  provider: string;
+  items: { name: string; url?: string }[];
+}
+
+export const earnedCertificationGroups: CertificationGroup[] = [
   {
-    name: 'Google Cloud Certified — Professional Cloud Architect',
-    issuer: 'Google Cloud',
-    url: 'https://www.credly.com/users/hastimal-jangid/badges/credly',
+    provider: 'Google Cloud',
+    items: [
+      { name: 'Professional Cloud Architect', url: 'https://www.credly.com/users/hastimal-jangid/badges/credly' },
+      { name: 'Professional Machine Learning Engineer' },
+      { name: 'Google Cloud Certified - Professional Data Engineer', url: 'https://www.credly.com/users/hastimal-jangid/badges/credly' },
+      { name: 'Google Cloud Certified - Associate Cloud Engineer' },
+      { name: 'Google Cloud Certified - Cloud Digital Leader' },
+      { name: 'Google Cloud Certified - Professional Agentic Architect' },
+      { name: 'Google Cloud Certified - Professional Cloud Database Engineer' },
+      { name: 'Google Cloud Certified - Professional Cloud Network Engineer' },
+      { name: 'Google Cloud Certified - Professional Security Operations Engineer' },
+      { name: 'Professional Cloud DevOps Engineer' },
+      { name: 'Google Cloud Certified - Professional Cloud Security Engineer' },
+      { name: 'Google Cloud Certified - Generative AI Leader', url: 'https://www.credly.com/users/hastimal-jangid/badges/credly' },
+      { name: 'Google Cloud Certified - Professional Cloud Developer' },
+    ],
   },
   {
-    name: 'Google Cloud Certified — Professional Data Engineer',
-    issuer: 'Google Cloud',
-    url: 'https://www.credly.com/users/hastimal-jangid/badges/credly',
+    provider: 'AWS',
+    items: [
+      { name: 'AWS Certified Solutions Architect - Professional' },
+      { name: 'AWS Certified Solutions Architect - Associate' },
+      { name: 'AWS Certified Generative AI Developer - Professional' },
+      { name: 'AWS Certified Machine Learning Engineer - Associate' },
+      { name: 'AWS Certified DevOps Engineer - Professional' },
+      { name: 'AWS Certified Advanced Networking - Specialty' },
+      { name: 'AWS Certified CloudOps Engineer - Associate' },
+      { name: 'AWS Certified Data Engineer - Associate' },
+      { name: 'AWS Certified Developer - Associate' },
+      { name: 'AWS Certified Security – Specialty' },
+      { name: 'AWS Certified AI Practitioner' },
+      { name: 'AWS Certified Cloud Practitioner' },
+    ],
   },
   {
-    name: 'Google Cloud Certified — Generative AI Specialist',
-    issuer: 'Google Cloud',
-    url: 'https://www.credly.com/users/hastimal-jangid/badges/credly',
+    provider: 'Microsoft Azure',
+    items: [
+      { name: 'Exam AZ-305: Designing Microsoft Azure Infrastructure Solutions' },
+      { name: 'Exam AZ-400: Designing and Implementing Microsoft DevOps Solutions' },
+      { name: 'Exam AB-100: Agentic AI Business Solutions Architect' },
+      { name: 'Microsoft Certified: Azure AI Apps and Agents Developer Associate' },
+    ],
   },
+  {
+    provider: 'CNCF / Linux Foundation',
+    items: [
+      { name: 'Kubestronaut' },
+      { name: 'Golden Kubestronaut' },
+      { name: 'KCNA — Kubernetes and Cloud Native Associate' },
+      { name: 'KCSA — Kubernetes and Cloud Native Security Associate' },
+      { name: 'CKAD — Certified Kubernetes Application Developer' },
+      { name: 'CKA — Certified Kubernetes Administrator' },
+      { name: 'CKS — Certified Kubernetes Security Specialist' },
+      { name: 'MCP — Model Context Protocol' },
+      { name: 'PCA – Prometheus Certified Associate' },
+      { name: 'CGOA – Certified GitOps Associate' },
+      { name: 'CAPA – Certified Argo Project Associate' },
+      { name: 'OTCA – OpenTelemetry Certified Associate' },
+      { name: 'CBA – Certified Backstage Associate' },
+      { name: 'KCA – Kyverno Certified Associate' },
+      { name: 'CNPA – Cloud Native Platform Engineering Associate' },
+      { name: 'CCA – Cilium Certified Associate' },
+      { name: 'ICA – Istio Certified Associate' },
+      { name: 'LFCS — Linux Foundation Certified System Administrator' },
+      { name: 'CNPE — Certified Cloud Native Platform Engineer' },
+    ],
+  },
+  {
+    provider: 'Other Providers',
+    items: [
+      { name: 'Databricks Certified Data Engineer Professional' },
+      { name: 'Databricks Certified Machine Learning Professional' },
+      { name: 'Databricks Certified Generative AI Engineer Associate' },
+      { name: 'SnowPro® Advanced: Architect' },
+      { name: 'SnowPro® Core: Architect' },
+      { name: 'SnowPro® Advanced: Data Scientist' },
+      { name: 'SnowPro® Specialty: Gen AI' },
+      { name: 'HashiCorp Certified: Terraform Associate' },
+      { name: 'GitHub Certified: Agentic AI Developer' },
+      { name: 'Claude Certified Architect – Professional' },
+      { name: 'OGEA-103: TOGAF® Enterprise Architecture Combined Part 1 and Part 2 Exam' },
+      { name: 'CPDHTS' },
+    ],
+  },
+];
+
+export const betaOrPendingExams = [
+  { provider: 'AWS', name: 'AWS Certified AI Business Strategist - Beta' },
+  { provider: 'Microsoft Azure', name: 'Exam AI-500: Designing and Implementing Multi-Agent AI Solutions (beta)' },
 ];
 
 export const memberships = [
