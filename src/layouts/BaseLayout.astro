@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import ChatWidget from '../components/ChatWidget.astro';
 import { profile } from '../data/profile';
 
 interface Props {
@@ -29,6 +30,7 @@ const navItems = [
   { href: '/judging/', label: '~/judging' },
   { href: '/community/', label: '~/community' },
   { href: '/credentials/', label: '~/credentials' },
+  { href: '/agent/', label: '~/agent' },
 ];
 
 function isActive(href: string) {
@@ -187,5 +189,6 @@ const jsonLd = {
       Cal.ns["15min"]("ui", {"hideEventTypeDetails":false,"layout":"month_view"});
     </script>
     <!-- Cal floating-popup embed code ends -->
+    <ChatWidget />
   </body>
 </html>

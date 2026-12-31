@@ -1,0 +1,173 @@
+---
+const CHAT_API_URL = 'https://hastimal-ai-agent-952420409627.us-central1.run.app/chat';
+const suggestedQuestions = [
+  'How many Google Cloud certifications does Hastimal have?',
+  'What patents has he filed?',
+  'What conferences will he speak at in 2027?',
+  'What has he contributed to Google ADK?',
+];
+---
+<div class="hai-widget" data-api-url={CHAT_API_URL}>
+  <button
+    type="button"
+    class="hai-fab"
+    id="hai-fab"
+    aria-label="Open Hastimal AI chat"
+    aria-expanded="false"
+    aria-controls="hai-panel"
+  >
+    [ AI ]
+  </button>
+
+  <section class="hai-panel" id="hai-panel" aria-label="Hastimal AI Personal Knowledge Agent" hidden>
+    <header class="hai-head">
+      <div>
+        <p class="hai-title">Hastimal AI</p>
+        <p class="hai-sub">Personal Knowledge Agent</p>
+      </div>
+      <div class="hai-head-actions">
+        <button type="button" class="hai-icon-btn" id="hai-clear" title="Clear conversation">clear</button>
+        <button type="button" class="hai-icon-btn" id="hai-close" aria-label="Close chat">✕</button>
+      </div>
+    </header>
+
+    <div class="hai-messages" id="hai-messages" role="log" aria-live="polite">
+      <div class="hai-msg bot">
+        <p>Hi! I&apos;m Hastimal&apos;s AI assistant. Ask me about his research, certifications, patents, speaking engagements, open-source projects or professional experience.</p>
+      </div>
+      <div class="hai-suggestions" id="hai-suggestions">
+        {suggestedQuestions.map((q) => (
+          <button type="button" class="hai-chip" data-question={q}>{q}</button>
+        ))}
+      </div>
+    </div>
+
+    <form class="hai-form" id="hai-form">
+      <input
+        type="text"
+        id="hai-input"
+        class="hai-input"
+        maxlength="1000"
+        placeholder="Ask about Hastimal's work..."
+        aria-label="Ask Hastimal AI"
+        autocomplete="off"
+      />
+      <button type="submit" class="hai-send" id="hai-send">Send</button>
+    </form>
+
+    <footer class="hai-foot">
+      Powered by Gemini, Google ADK &amp; MCP &middot; <a href="/agent/">~/agent</a>
+    </footer>
+  </section>
+</div>
+
+<script is:inline>
+  (function () {
+    const root = document.querySelector('.hai-widget');
+    if (!root) return;
+    const apiUrl = root.getAttribute('data-api-url');
+    const fab = document.getElementById('hai-fab');
+    const panel = document.getElementById('hai-panel');
+    const closeBtn = document.getElementById('hai-close');
+    const clearBtn = document.getElementById('hai-clear');
+    const messagesEl = document.getElementById('hai-messages');
+    const form = document.getElementById('hai-form');
+    const input = document.getElementById('hai-input');
+    const sendBtn = document.getElementById('hai-send');
+    const suggestions = document.getElementById('hai-suggestions');
+
+    const SESSION_KEY = 'hastimal_ai_session_id';
+    let sessionId = sessionStorage.getItem(SESSION_KEY);
+    if (!sessionId) {
+      sessionId = 'web-' + Math.random().toString(36).slice(2, 12);
+      sessionStorage.setItem(SESSION_KEY, sessionId);
+    }
+
+    function setOpen(open) {
+      panel.hidden = !open;
+      fab.setAttribute('aria-expanded', String(open));
+      if (open && input) input.focus();
+    }
+
+    function appendMessage(role, text, citations) {
+      const wrap = document.createElement('div');
+      wrap.className = 'hai-msg ' + role;
+      const p = document.createElement('p');
+      p.textContent = text;
+      wrap.appendChild(p);
+
+      if (Array.isArray(citations) && citations.length > 0) {
+        const citeDiv = document.createElement('div');
+        citeDiv.className = 'hai-citations';
+        citations.slice(0, 5).forEach((url) => {
+          if (typeof url !== 'string' || !url.startsWith('https://')) return;
+          const a = document.createElement('a');
+          a.href = url;
+          a.target = '_blank';
+          a.rel = 'noopener';
+          try {
+            a.textContent = new URL(url).hostname + ' ↗';
+          } catch {
+            a.textContent = 'Source ↗';
+          }
+          citeDiv.appendChild(a);
+        });
+        wrap.appendChild(citeDiv);
+      }
+
+      messagesEl.appendChild(wrap);
+      messagesEl.scrollTop = messagesEl.scrollHeight;
+      return wrap;
+    }
+
+    async function ask(question) {
+      const q = (question || '').trim();
+      if (!q) return;
+      if (suggestions) suggestions.style.display = 'none';
+      appendMessage('user', q);
+      input.value = '';
+      sendBtn.disabled = true;
+      const loading = appendMessage('bot loading', 'Thinking...');
+
+      try {
+        const resp = await fetch(apiUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ question: q, sessionId, useAdk: true }),
+        });
+        if (!resp.ok) throw new Error('HTTP ' + resp.status);
+        const data = await resp.json();
+        loading.remove();
+        appendMessage('bot', data.answer || 'No response received.', data.citations || []);
+      } catch (err) {
+        loading.remove();
+        appendMessage(
+          'bot error',
+          'Sorry, Hastimal AI is temporarily unavailable. Please try again in a moment.',
+          ['https://hastimal.com/agent/']
+        );
+      } finally {
+        sendBtn.disabled = false;
+      }
+    }
+
+    fab.addEventListener('click', () => setOpen(panel.hidden));
+    closeBtn.addEventListener('click', () => setOpen(false));
+    clearBtn.addEventListener('click', () => {
+      sessionId = 'web-' + Math.random().toString(36).slice(2, 12);
+      sessionStorage.setItem(SESSION_KEY, sessionId);
+      Array.from(messagesEl.querySelectorAll('.hai-msg')).forEach((el, idx) => {
+        if (idx > 0) el.remove();
+      });
+      if (suggestions) suggestions.style.display = '';
+    });
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      ask(input.value);
+    });
+    messagesEl.addEventListener('click', (e) => {
+      const btn = e.target.closest('.hai-chip');
+      if (btn) ask(btn.getAttribute('data-question'));
+    });
+  })();
+</script>

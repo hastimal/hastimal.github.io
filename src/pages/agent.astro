@@ -1,0 +1,97 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import EntryRow from '../components/EntryRow.astro';
+
+const mcpEndpoint = 'https://hastimal-ai-agent-952420409627.us-central1.run.app/mcp';
+const tools = [
+  { name: 'get_profile', desc: 'Public bio, tagline, roles, ventures, and social links.' },
+  { name: 'get_portfolio_stats', desc: 'Deterministic counts across all portfolio collections.' },
+  { name: 'search_publications', desc: 'Filter IEEE papers, journals, book chapters, thesis, and accepted research.' },
+  { name: 'get_patents', desc: 'Official US and German IP filings with exact statuses and inventors.' },
+  { name: 'get_books', desc: 'Forthcoming BPB books, verified eBooks, and corporate publications.' },
+  { name: 'search_talks', desc: 'Upcoming 2027 and completed 2026 speaking engagements and keynotes.' },
+  { name: 'get_media_and_press', desc: 'TV/video interviews, editorial press, expert panels, and profiles.' },
+  { name: 'search_writing', desc: 'Search external articles across Forbes, AWS, DEV, Medium, and HackerNoon.' },
+  { name: 'get_projects', desc: '12 licensed public open-source repositories by theme.' },
+  { name: 'get_open_source_contributions', desc: 'Upstream PRs, issues, and reviews (merged vs open flagged).' },
+  { name: 'get_credentials', desc: 'Earned certifications by provider, highlights, memberships, and roadmap.' },
+  { name: 'get_community_and_judging', desc: 'Community leadership, aggregate peer review, judging, and mentoring.' },
+  { name: 'get_expertise', desc: '6 structured technical expertise areas, competencies, and technologies.' },
+  { name: 'search_portfolio', desc: 'Cross-section keyword search across public portfolio records.' },
+];
+---
+<BaseLayout
+  title="Hastimal AI — Personal Knowledge Agent & Remote MCP | Hastimal Jangid"
+  description="Connect to Hastimal AI, an evidence-grounded personal knowledge agent powered by Gemini, Google ADK, and a read-only remote MCP server on Google Cloud Run."
+>
+<p class="page-eyebrow">$ cat ~/agent</p>
+<h1 class="page-title">Hastimal AI — Personal Knowledge Agent</h1>
+<p class="page-sub">An evidence-grounded assistant and read-only remote MCP server powered by Gemini, Google ADK, FastAPI, Docker, and Google Cloud Run.</p>
+
+<div class="card accent-teal">
+  <div class="section-label">Remote MCP Endpoint (Streamable HTTP)</div>
+  <hr class="rule" />
+  <div class="mcp-copy-row">
+    <code id="mcp-url">{mcpEndpoint}</code>
+    <button type="button" class="tag-filter-btn active" id="mcp-copy-btn">Copy URL</button>
+  </div>
+  <p class="prose-muted" style="margin-top: 10px;">Public, read-only, model-free MCP server exposing 14 deterministic portfolio tools grounded in <code>https://hastimal.com/data/knowledge.json</code>.</p>
+</div>
+
+<div class="card accent-amber">
+  <div class="section-label">Connect Claude / MCP Clients</div>
+  <hr class="rule" />
+  <p class="prose-muted">Add the remote MCP URL above as a custom Streamable HTTP connector in Claude, or use the JSON configuration below in compatible MCP clients:</p>
+  <pre style="background: var(--card-2); border: 1px solid var(--border); border-radius: 6px; padding: 14px; overflow-x: auto; font-size: 12px;"><code>{`{
+  "mcpServers": {
+    "hastimal-ai": {
+      "type": "streamable-http",
+      "url": "${mcpEndpoint}"
+    }
+  }
+}`}</code></pre>
+</div>
+
+<div class="card">
+  <div class="section-label">Read-Only Portfolio Tools ({tools.length})</div>
+  <hr class="rule" />
+  {tools.map((t) => (
+    <EntryRow
+      icon="code"
+      title={t.name}
+      subtitle={t.desc}
+      role="Read-only"
+    />
+  ))}
+</div>
+
+<div class="card accent-purple">
+  <div class="section-label">Privacy &amp; Architecture</div>
+  <hr class="rule" />
+  <ul class="plain">
+    <li>All answers derive from sanitized public portfolio data (<code>/data/knowledge.json</code>).</li>
+    <li>No private correspondence, confidential peer-review manuscripts, or API keys are exposed.</li>
+    <li>Simple factual queries run deterministically with <code>0</code> model calls; open-ended reasoning uses Gemini Flash-Lite via Google ADK.</li>
+  </ul>
+  <div class="entry-links" style="margin-top: 12px;">
+    <a href="https://github.com/hastimal/hastimal-ai-agent" target="_blank" rel="noopener">Backend repo &#8599;</a>
+    <a href="https://hastimal.com/data/knowledge.json" target="_blank" rel="noopener">knowledge.json &#8599;</a>
+  </div>
+</div>
+
+<script is:inline>
+  const btn = document.getElementById('mcp-copy-btn');
+  const urlEl = document.getElementById('mcp-url');
+  if (btn && urlEl) {
+    btn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(urlEl.textContent.trim());
+        btn.textContent = 'Copied!';
+        setTimeout(() => { btn.textContent = 'Copy URL'; }, 1800);
+      } catch {
+        btn.textContent = 'Copy manually';
+      }
+    });
+  }
+</script>
+</BaseLayout>
