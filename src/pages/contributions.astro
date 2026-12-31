@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import EntryRow from '../components/EntryRow.astro';
 import { editorialPress, expertPanels, executiveProfiles } from '../data/press';
 
 const outlets = ['All', 'Forbes', 'Senior Executive'];
@@ -13,10 +14,14 @@ const outlets = ['All', 'Forbes', 'Senior Executive'];
   <div class="section-label">Editorial Press &amp; Quotations ({editorialPress.length})</div>
   <hr class="rule" />
   {editorialPress.map((p) => (
-    <div class="entry">
-      <p class="entry-meta">{p.date} &middot; {p.outlet} &middot; {p.type}</p>
-      <p class="entry-title"><a href={p.url} target="_blank" rel="noopener">{p.title} &#8599;</a></p>
-    </div>
+    <EntryRow
+      icon="media"
+      meta={`${p.date} · ${p.outlet}`}
+      title={p.title}
+      href={p.url}
+      role={p.type}
+      links={[{ label: 'Read', href: p.url }]}
+    />
   ))}
 </div>
 
@@ -31,10 +36,18 @@ const outlets = ['All', 'Forbes', 'Senior Executive'];
   </div>
   <div id="panel-list">
     {expertPanels.map((p) => (
-      <div class="entry" data-outlet={p.outlet} data-search={`${p.title} ${p.outlet}`.toLowerCase()}>
-        <p class="entry-meta">{p.date} &middot; {p.outlet}</p>
-        <p class="entry-title"><a href={p.url} target="_blank" rel="noopener">{p.title} &#8599;</a></p>
-      </div>
+      <EntryRow
+        icon="article"
+        meta={`${p.date} · ${p.outlet}`}
+        title={p.title}
+        href={p.url}
+        role="Expert Panel"
+        dataAttrs={{
+          'data-outlet': p.outlet,
+          'data-search': `${p.title} ${p.outlet}`.toLowerCase(),
+        }}
+        links={[{ label: 'Read', href: p.url }]}
+      />
     ))}
   </div>
 </div>
@@ -43,17 +56,21 @@ const outlets = ['All', 'Forbes', 'Senior Executive'];
   <div class="section-label">Official Profiles ({executiveProfiles.length})</div>
   <hr class="rule" />
   {executiveProfiles.map((p) => (
-    <div class="entry">
-      <p class="entry-meta">{p.outlet}</p>
-      <p class="entry-title"><a href={p.url} target="_blank" rel="noopener">{p.title} &#8599;</a></p>
-    </div>
+    <EntryRow
+      icon="community"
+      meta={p.outlet}
+      title={p.title}
+      href={p.url}
+      role={p.type}
+      links={[{ label: 'Profile', href: p.url }]}
+    />
   ))}
 </div>
 
 <script is:inline>
   const pBtns = document.querySelectorAll('#panel-filters .tag-filter-btn');
   const pSearch = document.getElementById('panel-search');
-  const pItems = document.querySelectorAll('#panel-list .entry');
+  const pItems = document.querySelectorAll('#panel-list .entry-row');
   let activeOutlet = 'All';
 
   function filterPanels() {

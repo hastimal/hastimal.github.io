@@ -1,72 +1,48 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { expertiseAreas } from '../data/expertise';
+
+const iconPaths: Record<string, string> = {
+  brain: '<path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96.44 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.24 2.5 2.5 0 0 1 1.98-3A2.5 2.5 0 0 1 9.5 2Z"/><path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96.44 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.24 2.5 2.5 0 0 0-1.98-3A2.5 2.5 0 0 0 14.5 2Z"/>',
+  shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>',
+  cloud: '<path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>',
+  layers: '<polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>',
+  search: '<circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>',
+  heart: '<path d="M22 12h-4l-3 9L9 3l-3 9H2"/>',
+};
 ---
 <BaseLayout title="Expertise — Hastimal Jangid">
 <p class="page-eyebrow">$ ls ~/expertise</p>
 <h1 class="page-title">Expertise</h1>
-<p class="page-sub">Where I go deep — Google Cloud, agentic AI, and everything I build with them.</p>
+<p class="page-sub">Technical depth, architectural experience, and applied research across agentic AI, security, multi-cloud, cloud-native observability, data/GEO, and healthcare AI.</p>
 
-<div class="expertise-grid">
-  <div class="skill-card" style="--card-accent: var(--accent-blue);">
-    <h3>Google Cloud</h3>
-    <div class="skill-pills">
-      <span class="skill-pill">Cloud architecture</span>
-      <span class="skill-pill">Vertex AI</span>
-      <span class="skill-pill">Gemini</span>
-      <span class="skill-pill">Cloud Run</span>
-      <span class="skill-pill">BigQuery</span>
-      <span class="skill-pill">Production AI</span>
-    </div>
-  </div>
+<div class="expertise-grid-v2">
+  {expertiseAreas.map((area) => (
+    <section class="expertise-card-v2" style={`--card-accent: ${area.accent};`}>
+      <div class="expertise-card-head">
+        <span class="expertise-card-icon" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" set:html={iconPaths[area.icon]} />
+        </span>
+        <h2>{area.title}</h2>
+      </div>
+      <p class="prose-muted" style="margin-bottom: 12px;">{area.description}</p>
 
-  <div class="skill-card" style="--card-accent: var(--accent-teal);">
-    <h3>Agentic AI</h3>
-    <div class="skill-pills">
-      <span class="skill-pill">Google ADK</span>
-      <span class="skill-pill">AI agents</span>
-      <span class="skill-pill">Multi-agent systems</span>
-      <span class="skill-pill">Orchestration</span>
-      <span class="skill-pill">Automation</span>
-    </div>
-  </div>
+      <div class="section-label" style="margin-top: 0;">Core Competencies</div>
+      <ul class="expertise-list">
+        {area.competencies.map((c) => <li>{c}</li>)}
+      </ul>
 
-  <div class="skill-card" style="--card-accent: var(--accent-purple);">
-    <h3>LLMs &amp; RAG</h3>
-    <div class="skill-pills">
-      <span class="skill-pill">RAG</span>
-      <span class="skill-pill">Vector search</span>
-      <span class="skill-pill">Retrieval</span>
-      <span class="skill-pill">Evaluation</span>
-      <span class="skill-pill">Observability</span>
-    </div>
-  </div>
+      <div class="section-label">Technologies &amp; Featured Work</div>
+      <div class="skill-pills" style="margin-bottom: 14px;">
+        {area.technologies.map((t) => <span class="skill-pill">{t}</span>)}
+      </div>
 
-  <div class="skill-card" style="--card-accent: var(--accent-amber);">
-    <h3>Data engineering</h3>
-    <div class="skill-pills">
-      <span class="skill-pill">Large-scale pipelines</span>
-      <span class="skill-pill">Analytics</span>
-      <span class="skill-pill">Cloud data platforms</span>
-    </div>
-  </div>
-
-  <div class="skill-card" style="--card-accent: var(--accent-green);">
-    <h3>AI search</h3>
-    <div class="skill-pills">
-      <span class="skill-pill">LLM discoverability</span>
-      <span class="skill-pill">AI search</span>
-      <span class="skill-pill">GEO / AEO</span>
-      <span class="skill-pill">AI visibility</span>
-    </div>
-  </div>
-
-  <div class="skill-card" style="--card-accent: var(--accent-pink);">
-    <h3>Multi-cloud</h3>
-    <div class="skill-pills">
-      <span class="skill-pill">Google Cloud</span>
-      <span class="skill-pill">AWS</span>
-      <span class="skill-pill">Azure</span>
-    </div>
-  </div>
+      <div class="expertise-links">
+        {area.links.map((l) => (
+          <a href={l.href}>{l.label} &rarr;</a>
+        ))}
+      </div>
+    </section>
+  ))}
 </div>
 </BaseLayout>

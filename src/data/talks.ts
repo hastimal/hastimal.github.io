@@ -21,23 +21,23 @@ export interface MediaItem {
 export const upcomingTalks: Talk[] = [
   {
     date: 'Jun 23, 2027',
-    title: 'Keynote (topic to confirm)',
+    title: 'I Gave an AI Agent Full Computer Access — Can Docker Sandbox Keep It Safe?',
     organizer: 'ICIQET / PTIT Vietnam',
     role: 'Keynote Speaker',
     location: 'Ho Chi Minh City, Vietnam',
     category: 'upcoming',
     url: 'https://www.iciqet.com/',
-    status: 'Publicly listed',
+    status: 'Publicly listed · Proposed topic',
   },
   {
     date: 'Jun 1, 2027',
-    title: 'Keynote (topic to confirm)',
+    title: 'Beyond Containers: Building Secure and Observable AI Agents with Docker Sandbox',
     organizer: 'ICCCES 2027',
     role: 'Keynote Speaker',
     location: 'Wolaita Sodo University, Ethiopia',
     category: 'upcoming',
     url: 'https://icoces.com/2027/keynote.html',
-    status: 'Publicly listed',
+    status: 'Publicly listed · Proposed topic',
   },
   {
     date: 'Apr 17, 2027',

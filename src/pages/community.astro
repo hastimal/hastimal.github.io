@@ -1,49 +1,65 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { peerReviewSummary, mentoringPrograms } from '../data/community';
+import EntryRow from '../components/EntryRow.astro';
+import { peerReviewSummary, mentoringPrograms, communityLeadership } from '../data/community';
 ---
 <BaseLayout title="Community — Hastimal Jangid">
 <p class="page-eyebrow">$ community --impact</p>
 <h1 class="page-title">Community</h1>
 <p class="page-sub">Speaking, open-source engineering, technical writing, peer review, judging, and mentoring.</p>
 
+<div class="card accent-teal">
+  <div class="section-label">Community Leadership ({communityLeadership.length})</div>
+  <hr class="rule" />
+  {communityLeadership.map((c) => (
+    <EntryRow
+      icon="community"
+      title={c.name}
+      subtitle={c.summary}
+      role={c.role}
+    />
+  ))}
+</div>
+
 <div class="card">
-  <div class="cols">
-    <div>
-      <div class="section-label">Speaking &amp; Keynotes</div>
-      <hr class="rule" />
-      <p class="prose-muted">40+ talks, DevFests, GDG workshops, AWS &amp; CNCF meetups, and international keynotes.</p>
-      <p style="margin-top: 8px;"><a href="/talks/">View ~/talks &rarr;</a></p>
-    </div>
-    <div>
-      <div class="section-label">Open Source</div>
-      <hr class="rule" />
-      <p class="prose-muted">Upstream PRs (`google/adk-python`, `docker/mcp-gateway`) and 12 licensed public labs.</p>
-      <p style="margin-top: 8px;"><a href="/projects/">View ~/projects &rarr;</a></p>
-    </div>
-    <div>
-      <div class="section-label">Peer Review &amp; Judging</div>
-      <hr class="rule" />
-      <p class="prose-muted">{peerReviewSummary[1].count}, {peerReviewSummary[0].count}, Webby Awards, and 12+ hackathons.</p>
-      <p style="margin-top: 8px;"><a href="/judging/">View ~/judging &rarr;</a></p>
-    </div>
-    <div>
-      <div class="section-label">Writing &amp; Books</div>
-      <hr class="rule" />
-      <p class="prose-muted">2 forthcoming BPB books and 40+ articles across Forbes, AWS, DEV, Medium, and HackerNoon.</p>
-      <p style="margin-top: 8px;"><a href="/writing/">View ~/writing &rarr;</a></p>
-    </div>
-  </div>
+  <div class="section-label">Impact Pillars</div>
+  <hr class="rule" />
+  <EntryRow
+    icon="talk"
+    title="Speaking & Keynotes"
+    subtitle="40+ talks, DevFests, GDG workshops, AWS & CNCF meetups, and international keynotes."
+    links={[{ label: '~/talks', href: '/talks/', external: false }]}
+  />
+  <EntryRow
+    icon="code"
+    title="Open Source"
+    subtitle="Upstream PRs (google/adk-python, docker/mcp-gateway) and 12 licensed public labs."
+    links={[{ label: '~/projects', href: '/projects/', external: false }]}
+  />
+  <EntryRow
+    icon="judge"
+    title="Peer Review & Judging"
+    subtitle={`${peerReviewSummary[1].count}, ${peerReviewSummary[0].count}, Webby Awards, and 12+ hackathons.`}
+    links={[{ label: '~/judging', href: '/judging/', external: false }]}
+  />
+  <EntryRow
+    icon="article"
+    title="Writing & Books"
+    subtitle="2 forthcoming BPB books and 39+ articles across Forbes, AWS, DEV, Medium, and HackerNoon."
+    links={[{ label: '~/writing', href: '/writing/', external: false }]}
+  />
 </div>
 
 <div class="card accent-teal">
   <div class="section-label">Mentoring &amp; Coaching ({mentoringPrograms.length})</div>
   <hr class="rule" />
   {mentoringPrograms.map((m) => (
-    <div class="entry">
-      <p class="entry-meta">{m.period} &middot; {m.org} &middot; {m.role}</p>
-      <p class="entry-title">{m.program}</p>
-    </div>
+    <EntryRow
+      icon="community"
+      meta={`${m.period} · ${m.org}`}
+      title={m.program}
+      role={m.role}
+    />
   ))}
 </div>
 </BaseLayout>

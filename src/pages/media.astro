@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import EntryRow from '../components/EntryRow.astro';
 import { mediaAppearances } from '../data/talks';
 import { editorialPress } from '../data/press';
 ---
@@ -12,10 +13,14 @@ import { editorialPress } from '../data/press';
   <div class="section-label">TV, Video &amp; News Appearances ({mediaAppearances.length})</div>
   <hr class="rule" />
   {mediaAppearances.map((m) => (
-    <div class="entry">
-      <p class="entry-meta">{m.date} &middot; {m.outlet} &middot; {m.type}</p>
-      <p class="entry-title"><a href={m.url} target="_blank" rel="noopener">{m.title} &#8599;</a></p>
-    </div>
+    <EntryRow
+      icon="media"
+      meta={`${m.date} · ${m.outlet}`}
+      title={m.title}
+      href={m.url}
+      role={m.type}
+      links={[{ label: 'Watch / Read', href: m.url }]}
+    />
   ))}
 </div>
 
@@ -23,10 +28,14 @@ import { editorialPress } from '../data/press';
   <div class="section-label">Editorial Quotations &amp; Mentions ({editorialPress.length})</div>
   <hr class="rule" />
   {editorialPress.map((p) => (
-    <div class="entry">
-      <p class="entry-meta">{p.date} &middot; {p.outlet} &middot; {p.type}</p>
-      <p class="entry-title"><a href={p.url} target="_blank" rel="noopener">{p.title} &#8599;</a></p>
-    </div>
+    <EntryRow
+      icon="media"
+      meta={`${p.date} · ${p.outlet}`}
+      title={p.title}
+      href={p.url}
+      role={p.type}
+      links={[{ label: 'Read', href: p.url }]}
+    />
   ))}
 </div>
 

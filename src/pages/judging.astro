@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import EntryRow from '../components/EntryRow.astro';
 import { judgingEvents, upcomingJudging2027, peerReviewSummary } from '../data/community';
 ---
 <BaseLayout title="Judging & Peer Review — Hastimal Jangid">
@@ -11,10 +12,12 @@ import { judgingEvents, upcomingJudging2027, peerReviewSummary } from '../data/c
   <div class="section-label">Upcoming 2027 Judging ({upcomingJudging2027.length})</div>
   <hr class="rule" />
   {upcomingJudging2027.map((e) => (
-    <div class="entry">
-      <p class="entry-meta">{e.date} &middot; {e.org} <span class="status-pill">Upcoming</span></p>
-      <p class="entry-title">{e.name}</p>
-    </div>
+    <EntryRow
+      icon="judge"
+      meta={`${e.date} · ${e.org}`}
+      title={e.name}
+      status="Upcoming"
+    />
   ))}
 </div>
 
@@ -22,22 +25,29 @@ import { judgingEvents, upcomingJudging2027, peerReviewSummary } from '../data/c
   <div class="section-label">Completed 2026 Judging &amp; Evaluations ({judgingEvents.length})</div>
   <hr class="rule" />
   {judgingEvents.map((e) => (
-    <div class="entry">
-      <p class="entry-meta">{e.date} &middot; {e.org} &middot; {e.role}</p>
-      <p class="entry-title"><a href={e.url} target="_blank" rel="noopener">{e.name} &#8599;</a></p>
-    </div>
+    <EntryRow
+      icon="judge"
+      meta={`${e.date} · ${e.org}`}
+      title={e.name}
+      href={e.url}
+      role={e.role}
+      links={[{ label: 'Event', href: e.url }]}
+    />
   ))}
 </div>
 
 <div class="card">
-  <div class="section-label">Academic Peer Review (Aggregate Summary)</div>
+  <div class="section-label">Academic Peer Review</div>
   <hr class="rule" />
-  <p class="prose-muted" style="margin-bottom: 14px;">To preserve confidentiality of unpublished submissions, only venue names, roles, and aggregate counts are published here.</p>
+  <p class="prose-muted" style="margin-bottom: 10px;">To preserve confidentiality of unpublished submissions, only venue names, roles, and aggregate counts are published here.</p>
   {peerReviewSummary.map((r) => (
-    <div class="entry">
-      <p class="entry-meta">{r.category} <span class="status-pill published">{r.count}</span></p>
-      <p class="prose-muted">{r.venues.join(' · ')}</p>
-    </div>
+    <EntryRow
+      icon="paper"
+      title={r.category}
+      subtitle={r.venues.join(' · ')}
+      status={r.count}
+      statusVariant="published"
+    />
   ))}
 </div>
 </BaseLayout>

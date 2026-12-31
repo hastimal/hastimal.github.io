@@ -1,6 +1,12 @@
+export const communityLeadership = [
+  { name: 'Cloud Native Houston', role: 'Organizer', summary: 'Organizing CNCF, Kubernetes, and cloud-native AI meetups in Houston.' },
+  { name: 'AAIF Houston Chapter', role: 'Host', summary: 'Hosting Agentic AI Foundation chapter sessions and technical discussions.' },
+  { name: 'AWS Houston User Group', role: 'Leader', summary: 'Leading community events, talks, and workshops for AWS builders in Houston.' },
+];
+
 export const peerReviewSummary = [
   {
-    category: 'Academic Journals (2026)',
+    category: 'Academic Journals (2024–2026)',
     count: '19+ completed reviews',
     venues: [
       'Journal of Medical Internet Research (JMIR)',
@@ -17,7 +23,7 @@ export const peerReviewSummary = [
     ],
   },
   {
-    category: 'Peer-Reviewed Conferences (2026–2027)',
+    category: 'Peer-Reviewed Conferences (2023–2027)',
     count: '100+ completed paper reviews',
     venues: [
       "ACM PEARC '26",
@@ -31,7 +37,7 @@ export const peerReviewSummary = [
     ],
   },
   {
-    category: 'Technical Book Reviews (2026)',
+    category: 'Technical Book Reviews (2025–2026)',
     count: '2 book manuscripts reviewed',
     venues: [
       'Manning Publications — Grokking GPU Programming (published)',

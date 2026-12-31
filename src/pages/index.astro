@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import EntryRow from '../components/EntryRow.astro';
 import { profile } from '../data/profile';
 import { patents } from '../data/publications';
 import { upstreamContributions } from '../data/projects';
@@ -38,58 +39,62 @@ import { upcomingTalks } from '../data/talks';
 </div>
 
 <p class="cmd" style="margin: 0 0 10px;"><span class="p">$</span><span class="c">ls ~/ventures</span></p>
-<div class="cols" style="margin-bottom: 22px;">
+<div class="card accent-teal">
   {profile.ventures.map((v) => (
-    <div class="card accent-teal" style="margin-bottom: 0;">
-      <p class="entry-meta">{v.role}</p>
-      <p class="entry-title">{v.name}</p>
-      <p class="prose-muted">{v.summary}</p>
-      <p class="entry-tags">{v.tags.join(' · ')}</p>
-      <div class="entry-links">
-        <a href={v.url} target="_blank" rel="noopener">{v.linkLabel} &#8599;</a>
-      </div>
-    </div>
+    <EntryRow
+      icon="venture"
+      title={v.name}
+      subtitle={v.summary}
+      tags={v.tags.join(' · ')}
+      role={v.role}
+      links={[{ label: v.linkLabel, href: v.url }]}
+    />
   ))}
 </div>
 
 <p class="cmd" style="margin: 0 0 10px;"><span class="p">$</span><span class="c">cat ~/intellectual-property</span></p>
 <div class="card accent-amber">
   {patents.map((p) => (
-    <div class="entry">
-      <p class="entry-meta">{p.jurisdiction} &middot; {p.number} <span class="status-pill published">{p.status}</span></p>
-      <p class="entry-title">{p.title}</p>
-      <div class="entry-links">
-        <a href={p.url} target="_blank" rel="noopener">Official record &#8599;</a>
-      </div>
-    </div>
+    <EntryRow
+      icon="patent"
+      meta={`${p.jurisdiction} · ${p.number}`}
+      title={p.title}
+      status={p.status}
+      statusVariant="published"
+      links={[{ label: 'Official record', href: p.url }]}
+    />
   ))}
-  <p style="margin: 12px 0 0;"><a href="/research/patents/">View full IP page &rarr;</a></p>
+  <p style="margin: 10px 0 0;"><a href="/research/patents/">View full IP page &rarr;</a></p>
 </div>
 
 <p class="cmd" style="margin: 0 0 10px;"><span class="p">$</span><span class="c">git log --upstream --limit=2</span></p>
 <div class="card accent-green">
   {upstreamContributions.slice(0, 2).map((c) => (
-    <div class="entry">
-      <p class="entry-meta">{c.org} &middot; {c.date} <span class="status-pill published">{c.status}</span></p>
-      <p class="entry-title">{c.title}</p>
-      <p class="prose-muted">{c.summary}</p>
-      <div class="entry-links">
-        <a href={c.url} target="_blank" rel="noopener">View PR &#8599;</a>
-      </div>
-    </div>
+    <EntryRow
+      icon="code"
+      meta={`${c.org} · ${c.date}`}
+      title={c.title}
+      subtitle={c.summary}
+      status={c.status}
+      statusVariant="published"
+      links={[{ label: 'View PR', href: c.url }]}
+    />
   ))}
-  <p style="margin: 12px 0 0;"><a href="/projects/">Explore all open-source work &rarr;</a></p>
+  <p style="margin: 10px 0 0;"><a href="/projects/">Explore all open-source work &rarr;</a></p>
 </div>
 
 <p class="cmd" style="margin: 0 0 10px;"><span class="p">$</span><span class="c">ls ~/talks --upcoming --limit=3</span></p>
 <div class="card accent-purple">
   {upcomingTalks.slice(-3).reverse().map((t) => (
-    <div class="entry">
-      <p class="entry-meta">{t.date} &middot; {t.organizer} &middot; {t.location}</p>
-      <p class="entry-title">{t.title}</p>
-      {t.url && <div class="entry-links"><a href={t.url} target="_blank" rel="noopener">Event details &#8599;</a></div>}
-    </div>
+    <EntryRow
+      icon="talk"
+      meta={`${t.date} · ${t.organizer} · ${t.location}`}
+      title={t.title}
+      role={t.role}
+      status={t.status}
+      links={t.url ? [{ label: 'Event', href: t.url }] : []}
+    />
   ))}
-  <p style="margin: 12px 0 0;"><a href="/talks/">View all talks &amp; keynotes &rarr;</a></p>
+  <p style="margin: 10px 0 0;"><a href="/talks/">View all talks &amp; keynotes &rarr;</a></p>
 </div>
 </BaseLayout>

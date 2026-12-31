@@ -1,5 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import EntryRow from '../components/EntryRow.astro';
+import { highlightAuthor } from '../utils/highlightAuthor';
 import {
   patents,
   thesis,
@@ -23,44 +25,49 @@ import {
   <div class="section-label">Intellectual Property &amp; Patents</div>
   <hr class="rule" />
   {patents.map((p) => (
-    <div class="entry">
-      <p class="entry-meta">{p.jurisdiction} &middot; {p.number} <span class="status-pill published">{p.status}</span></p>
-      <p class="entry-title">{p.title}</p>
-      <div class="entry-links">
-        <a href={p.url} target="_blank" rel="noopener">Official record &#8599;</a>
-        <a href="/research/patents/">Details &rarr;</a>
-      </div>
-    </div>
+    <EntryRow
+      icon="patent"
+      meta={`${p.jurisdiction} · ${p.number}`}
+      title={p.title}
+      status={p.status}
+      statusVariant="published"
+      links={[
+        { label: 'Official record', href: p.url },
+        { label: 'Details', href: '/research/patents/', external: false },
+      ]}
+    />
   ))}
 </div>
 
 <div class="card">
   <div class="section-label">Master&apos;s Thesis</div>
   <hr class="rule" />
-  <div class="entry">
-    <p class="entry-meta">{thesis.date} &middot; University of Missouri–Kansas City</p>
-    <p class="entry-title">{thesis.title}</p>
-    <p class="entry-tags">{thesis.venue}</p>
-    <div class="entry-links">
-      <a href={thesis.url} target="_blank" rel="noopener">ProQuest record &#8599;</a>
-      <a href="https://finding-aids.library.umkc.edu/repositories/4/archival_objects/397479" target="_blank" rel="noopener">UMKC archive &#8599;</a>
-    </div>
-  </div>
+  <EntryRow
+    icon="thesis"
+    meta={`${thesis.date} · University of Missouri–Kansas City`}
+    title={thesis.title}
+    tags={thesis.venue}
+    links={[
+      { label: 'ProQuest', href: thesis.url },
+      { label: 'UMKC archive', href: 'https://finding-aids.library.umkc.edu/repositories/4/archival_objects/397479' },
+    ]}
+  />
 </div>
 
 <div class="card accent-teal">
   <div class="section-label">Peer-Reviewed Journal Articles ({journalArticles.length})</div>
   <hr class="rule" />
   {journalArticles.map((p) => (
-    <div class="entry">
-      <p class="entry-meta">{p.date} &middot; {p.venue}</p>
-      <p class="entry-title">{p.title}</p>
-      <p class="prose-muted">{p.authors}</p>
-      <div class="entry-links">
-        <a href={p.url} target="_blank" rel="noopener">Publication record &#8599;</a>
-        {p.doi && <span class="pending">DOI: {p.doi}</span>}
-      </div>
-    </div>
+    <EntryRow
+      icon="paper"
+      meta={`${p.date} · ${p.venue}`}
+      title={p.title}
+      subtitleHtml={highlightAuthor(p.authors)}
+      tags={p.doi ? `DOI: ${p.doi}` : undefined}
+      status="Published"
+      statusVariant="published"
+      links={[{ label: 'Publication', href: p.url }]}
+    />
   ))}
 </div>
 
@@ -68,16 +75,16 @@ import {
   <div class="section-label">Published Book Chapters ({bookChapters.length})</div>
   <hr class="rule" />
   {bookChapters.map((p) => (
-    <div class="entry">
-      <p class="entry-meta">{p.date}</p>
-      <p class="entry-title">{p.title}</p>
-      <p class="entry-tags">{p.venue}</p>
-      <p class="prose-muted">{p.authors}</p>
-      <div class="entry-links">
-        <a href={p.url} target="_blank" rel="noopener">IGI Global record &#8599;</a>
-        {p.doi && <span class="pending">DOI: {p.doi}</span>}
-      </div>
-    </div>
+    <EntryRow
+      icon="book"
+      meta={p.date}
+      title={p.title}
+      tags={p.doi ? `${p.venue} · DOI: ${p.doi}` : p.venue}
+      subtitleHtml={highlightAuthor(p.authors)}
+      status="Published"
+      statusVariant="published"
+      links={[{ label: 'IGI Global', href: p.url }]}
+    />
   ))}
 </div>
 
@@ -85,31 +92,32 @@ import {
   <div class="section-label">Published IEEE Conference Papers ({ieeePapers.length})</div>
   <hr class="rule" />
   {ieeePapers.map((p) => (
-    <div class="entry">
-      <p class="entry-meta">{p.date} &middot; {p.location}</p>
-      <p class="entry-title">{p.title}</p>
-      <p class="entry-tags">{p.venue}</p>
-      <p class="prose-muted">{p.authors}</p>
-      <div class="entry-links">
-        <a href={p.url} target="_blank" rel="noopener">IEEE Xplore &#8599;</a>
-      </div>
-    </div>
+    <EntryRow
+      icon="paper"
+      meta={`${p.date} · ${p.location}`}
+      title={p.title}
+      tags={p.venue}
+      subtitleHtml={highlightAuthor(p.authors)}
+      status="IEEE Xplore"
+      statusVariant="published"
+      links={[{ label: 'IEEE Xplore', href: p.url }]}
+    />
   ))}
 </div>
 
 <div class="card accent-amber">
   <div class="section-label">Accepted / Forthcoming ({acceptedPublications.length})</div>
   <hr class="rule" />
-  <p class="prose-muted" style="margin-bottom: 14px;">Accepted papers and book chapters awaiting final publication / indexing. Listed separately from published research.</p>
+  <p class="prose-muted" style="margin-bottom: 10px;">Accepted papers and book chapters awaiting final publication / indexing. Listed separately from published research.</p>
   {acceptedPublications.map((p) => (
-    <div class="entry">
-      <p class="entry-meta">{p.date} &middot; {p.type} &middot; {p.publisher} <span class="status-pill">{p.status}</span></p>
-      <p class="entry-title">{p.title}</p>
-      <p class="entry-tags">{p.venue} &middot; {p.location}</p>
-      <div class="entry-links">
-        <a href={p.url} target="_blank" rel="noopener">Conference / Publisher link &#8599;</a>
-      </div>
-    </div>
+    <EntryRow
+      icon={p.type === 'Book Chapter' ? 'book' : 'paper'}
+      meta={`${p.date} · ${p.type} · ${p.publisher}`}
+      title={p.title}
+      tags={`${p.venue} · ${p.location}`}
+      status={p.status}
+      links={[{ label: 'Venue', href: p.url }]}
+    />
   ))}
 </div>
 </BaseLayout>
