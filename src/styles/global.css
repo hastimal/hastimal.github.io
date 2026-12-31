@@ -358,8 +358,12 @@ nav.paths a {
   flex-shrink: 0;
 }
 @media (min-width: 1280px) {
-  nav.paths { gap: 8px 12px; }
+  nav.paths { gap: 8px 16px; }
   nav.paths a { font-size: 12px; }
+}
+@media (min-width: 1440px) {
+  nav.paths { gap: 8px 22px; }
+  nav.paths a { font-size: 13px; }
 }
 @media (max-width: 1080px) {
   .nav-toggle { display: inline-block; }
