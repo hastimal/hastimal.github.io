@@ -4,7 +4,7 @@ export const profile = {
   headline: 'AI Entrepreneur · Cloud Architect · Researcher · Inventor · Author · International Speaker',
   primaryHeadline: 'Building Intelligent Growth Agents & Enterprise AI Systems',
   shortBio:
-    'Building intelligent growth agents, enterprise AI systems, and cloud-native platforms. Co-founder of RankRabbit AI and Coozmoo Digital Solutions, researcher, inventor, author, international speaker, open-source contributor, and technology community leader.',
+    'AI entrepreneur and co-founder of RankRabbit AI and Coozmoo Digital Solutions. Building intelligent growth agents and enterprise AI systems while advancing research, innovation, and open source.',
   longBio:
     'With over 15 years of technology experience, I build at the intersection of artificial intelligence, business growth, enterprise architecture, and applied research. As co-founder of RankRabbit AI and Coozmoo Digital Solutions, my focus is on intelligent growth agents, AI-powered discovery, autonomous workflows, and scalable enterprise platforms. Beyond entrepreneurship, I contribute to the global technology ecosystem through peer-reviewed research, patent filings, technical books, open-source engineering, international keynotes, academic peer review, and community leadership.',
   location: 'Texas, USA',
