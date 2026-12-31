@@ -51,13 +51,13 @@ export const upcomingTalks: Talk[] = [
   },
   {
     date: 'Apr 8, 2027',
-    title: 'Keynote (topic to confirm)',
+    title: 'Beyond Containers: Building Secure and Observable AI Agents with Docker Sandbox',
     organizer: 'ICICI 2027',
     role: 'Keynote Speaker',
     location: 'Bangalore, India',
     category: 'upcoming',
     url: 'https://icinci.com/2027/keynote.php',
-    status: 'Publicly listed',
+    status: 'Publicly listed · Proposed topic',
   },
   {
     date: 'Mar 18, 2027',
@@ -71,7 +71,7 @@ export const upcomingTalks: Talk[] = [
   },
   {
     date: 'Feb 22, 2027',
-    title: 'Session (title to confirm)',
+    title: 'Trust Your Data Before Your AI: Governance, Lineage, and Security with Fabric and Purview',
     organizer: 'Power BI & Fabric Summit / RADACAD',
     role: 'Speaker',
     location: 'Virtual',
