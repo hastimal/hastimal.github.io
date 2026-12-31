@@ -18,7 +18,7 @@ import { patents } from '../../data/publications';
       icon="patent"
       meta={`${p.jurisdiction} · ${p.number}`}
       title={p.title}
-      tags={`Filing date: ${p.filingDate} · Application: ${p.application}`}
+      tags={`Company: ${p.company} · Filing date: ${p.filingDate} · Application: ${p.application}`}
       subtitleHtml={highlightAuthor(`Inventors: ${p.inventors}`)}
       status={p.status}
       statusVariant="published"

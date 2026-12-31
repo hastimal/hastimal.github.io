@@ -30,6 +30,7 @@ export interface Patent {
   status: string;
   url: string;
   inventors: string;
+  company: string;
 }
 
 export const thesis: Publication = {
@@ -52,6 +53,7 @@ export const patents: Patent[] = [
     status: 'Published Patent Application',
     url: 'https://patents.google.com/patent/US20260320633A1/en',
     inventors: 'Hastimal Jangid, Harsh Jangid, Arvind Kumar, Jayantilal Prajapat',
+    company: 'Coozmoo Digital Solutions',
   },
   {
     jurisdiction: 'Germany',
@@ -64,6 +66,7 @@ export const patents: Patent[] = [
     url: 'https://register.dpma.de/DPMAregister/pat/register?AKZ=2020261029971',
     inventors:
       'Jangid, Harsh, Pearland, TX, US; Jangid, Hastimal, Pearland, TX, US; Kumar, Arvind, Jodhpur, Rajasthan, IN; Prajapat, Jayantilal, Jodhpur, Rajasthan, IN',
+    company: 'Coozmoo Digital Solutions',
   },
 ];
 
