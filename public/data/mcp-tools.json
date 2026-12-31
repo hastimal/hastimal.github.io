@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "sourceCommit": "b848e96",
+  "sourceCommit": "93d6650",
   "endpoint": "https://hastimal-ai-agent-952420409627.us-central1.run.app/mcp",
   "transport": "streamable-http",
   "readOnly": true,

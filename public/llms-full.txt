@@ -6,8 +6,8 @@ I architect production-grade cloud, data, and agentic AI systems — and share w
 
 - Canonical site: https://hastimal.com
 - Schema version: 1.0.0
-- Source commit: b848e96
-- Generated at: 2026-12-31T16:54:52.360Z
+- Source commit: 93d6650
+- Generated at: 2026-12-31T17:28:39.235Z
 - Remote MCP: https://hastimal-ai-agent-952420409627.us-central1.run.app/mcp
 
 ## Patents & Intellectual Property
