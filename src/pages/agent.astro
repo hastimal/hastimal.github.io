@@ -18,6 +18,7 @@ const tools = [
   { name: 'get_community_and_judging', desc: 'Community leadership, aggregate peer review, judging, and mentoring.' },
   { name: 'get_expertise', desc: '6 structured technical expertise areas, competencies, and technologies.' },
   { name: 'search_portfolio', desc: 'Cross-section keyword search across public portfolio records.' },
+  { name: 'search_entities', desc: 'Look up co-inventors, co-authors, ventures, organizers, and organizations (partial & surname-first matching).' },
 ];
 ---
 <BaseLayout
@@ -35,7 +36,7 @@ const tools = [
     <code id="mcp-url">{mcpEndpoint}</code>
     <button type="button" class="tag-filter-btn active" id="mcp-copy-btn">Copy URL</button>
   </div>
-  <p class="prose-muted" style="margin-top: 10px;">Public, read-only, model-free MCP server exposing 14 deterministic portfolio tools grounded in <code>https://hastimal.com/data/knowledge.json</code>.</p>
+  <p class="prose-muted" style="margin-top: 10px;">Public, read-only, model-free MCP server exposing 15 deterministic portfolio tools grounded in <code>https://hastimal.com/data/knowledge.json</code>.</p>
 </div>
 
 <div class="card accent-amber">
