@@ -224,7 +224,7 @@ ul.plain li.muted { color: var(--muted); }
 .hero-name { font-size: 22px; font-weight: 700; color: var(--text); margin: 0 0 4px; }
 .hero-role {
   display: flex; flex-wrap: wrap; align-items: center; gap: 2px 0;
-  color: var(--accent-blue); font-size: 12.5px; margin: 0 0 10px; line-height: 1.5;
+  color: var(--accent-blue); font-size: 12px; margin: 0 0 16px; line-height: 1.5;
 }
 .role-item { white-space: nowrap; }
 .role-sep { margin: 0 5px; color: var(--dim); }
@@ -237,13 +237,15 @@ ul.plain li.muted { color: var(--muted); }
 .hero-bio-stack p:last-child { margin-bottom: 0; }
 .hero-bio-stack strong { color: #f8fafc; font-weight: 600; }
 .hero-quick-links {
-  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px;
-  margin-top: 16px; padding-top: 14px;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px;
+  margin-top: 18px; padding-top: 14px;
   border-top: 1px solid var(--border);
 }
 .hero-quick-links a {
+  display: inline-flex; align-items: center; gap: 5px;
   font-size: 12px; color: var(--accent-teal); text-decoration: none; white-space: nowrap;
 }
+.hero-quick-links a svg { flex-shrink: 0; }
 .hero-quick-links a:hover { color: var(--accent-blue); text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 760px) {
   .hero-flex { grid-template-columns: 1fr; gap: 18px; }
