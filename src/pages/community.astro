@@ -1,12 +1,25 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import EntryRow from '../components/EntryRow.astro';
-import { peerReviewSummary, mentoringPrograms } from '../data/community';
+import { peerReviewSummary, mentoringPrograms, communityLeadership } from '../data/community';
 ---
 <BaseLayout title="Community — Hastimal Jangid">
 <p class="page-eyebrow">$ community --impact</p>
 <h1 class="page-title">Community</h1>
 <p class="page-sub">Speaking, open-source engineering, technical writing, peer review, judging, and mentoring.</p>
+
+<div class="card accent-teal">
+  <div class="section-label">Community Leadership ({communityLeadership.length})</div>
+  <hr class="rule" />
+  {communityLeadership.map((c) => (
+    <EntryRow
+      icon="community"
+      title={c.name}
+      subtitle={c.summary}
+      role={c.role}
+    />
+  ))}
+</div>
 
 <div class="card">
   <div class="section-label">Impact Pillars</div>

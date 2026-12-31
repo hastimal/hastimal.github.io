@@ -1,6 +1,8 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import EntryRow from '../components/EntryRow.astro';
 import { profile } from '../data/profile';
+import { communityLeadership } from '../data/community';
 ---
 <BaseLayout title="About — Hastimal Jangid">
 <p class="page-eyebrow">$ cat ~/about_me.txt</p>
@@ -22,29 +24,40 @@ import { profile } from '../data/profile';
   <hr class="rule" />
   <div class="cols">
     <ul class="plain">
-      <li><strong>AI Entrepreneur</strong> — Co-Founder of RankRabbit AI &amp; Coozmoo Digital Solutions</li>
-      <li><strong>Researcher</strong> — 16 IEEE papers, 3 journal articles, 3 IGI book chapters, UMKC thesis</li>
-      <li><strong>Inventor</strong> — US patent application publication &amp; German DPMA filing</li>
+      <li><strong style="color: var(--accent-teal);">AI Entrepreneur</strong> — Co-Founder of RankRabbit AI &amp; Coozmoo Digital Solutions</li>
+      <li><strong style="color: var(--accent-teal);">Researcher</strong> — 16 IEEE papers, 3 journal articles, 3 IGI book chapters, UMKC thesis</li>
+      <li><strong style="color: var(--accent-teal);">Inventor</strong> — US patent application publication &amp; German DPMA filing</li>
     </ul>
     <ul class="plain">
-      <li><strong>Author</strong> — 2 forthcoming BPB books &amp; 40+ technical/council articles</li>
-      <li><strong>International Speaker</strong> — Keynotes, DevFests, GDG, AWS, CNCF &amp; IEEE events</li>
-      <li><strong>Open-Source Contributor</strong> — Upstream PRs (`google/adk-python`, `docker/mcp-gateway`) &amp; 12 public labs</li>
+      <li><strong style="color: var(--accent-teal);">Author</strong> — 2 forthcoming BPB books &amp; 39+ technical/council articles</li>
+      <li><strong style="color: var(--accent-teal);">International Speaker</strong> — Keynotes, DevFests, GDG, AWS, CNCF &amp; IEEE events</li>
+      <li><strong style="color: var(--accent-teal);">Open-Source Contributor</strong> — Upstream PRs (google/adk-python, docker/mcp-gateway) &amp; 12 public labs</li>
     </ul>
   </div>
 
+  <div class="section-label">Community Leadership</div>
+  <hr class="rule" />
+  {communityLeadership.map((c) => (
+    <EntryRow
+      icon="community"
+      title={c.name}
+      subtitle={c.summary}
+      role={c.role}
+    />
+  ))}
+
   <div class="section-label">Ventures</div>
   <hr class="rule" />
-  <div class="cols">
-    {profile.ventures.map((v) => (
-      <div class="entry" style="border-top: none; padding-top: 0;">
-        <p class="entry-meta">{v.role}</p>
-        <p class="entry-title">{v.name}</p>
-        <p class="prose-muted">{v.summary}</p>
-        <div class="entry-links"><a href={v.url} target="_blank" rel="noopener">{v.linkLabel} &#8599;</a></div>
-      </div>
-    ))}
-  </div>
+  {profile.ventures.map((v) => (
+    <EntryRow
+      icon="venture"
+      title={v.name}
+      subtitle={v.summary}
+      tags={v.tags.join(' · ')}
+      role={v.role}
+      links={[{ label: v.linkLabel, href: v.url }]}
+    />
+  ))}
 
   <div class="section-label">Elsewhere</div>
   <hr class="rule" />
