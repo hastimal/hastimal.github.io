@@ -3,6 +3,20 @@ export interface CertificationGroup {
   items: { name: string; url?: string }[];
 }
 
+export const featuredCredentials = [
+  {
+    title: 'AWS Golden Jacket',
+    subtitle: 'All 12 AWS Certifications Earned',
+    provider: 'Amazon Web Services',
+  },
+  {
+    title: 'IEEE Senior Member',
+    subtitle: 'Elevated April 2026',
+    provider: 'IEEE',
+    url: 'https://ieeexplore.ieee.org/author/847083480198736',
+  },
+];
+
 export const earnedCertificationGroups: CertificationGroup[] = [
   {
     provider: 'Google Cloud',
@@ -51,8 +65,6 @@ export const earnedCertificationGroups: CertificationGroup[] = [
   {
     provider: 'CNCF / Linux Foundation',
     items: [
-      { name: 'Kubestronaut' },
-      { name: 'Golden Kubestronaut' },
       { name: 'KCNA — Kubernetes and Cloud Native Associate' },
       { name: 'KCSA — Kubernetes and Cloud Native Security Associate' },
       { name: 'CKAD — Certified Kubernetes Application Developer' },
@@ -91,9 +103,9 @@ export const earnedCertificationGroups: CertificationGroup[] = [
   },
 ];
 
-export const betaOrPendingExams = [
-  { provider: 'AWS', name: 'AWS Certified AI Business Strategist - Beta' },
-  { provider: 'Microsoft Azure', name: 'Exam AI-500: Designing and Implementing Multi-Agent AI Solutions (beta)' },
+export const certificationRoadmap = [
+  { name: 'Kubestronaut', status: 'In progress', target: 'April 2027' },
+  { name: 'Golden Kubestronaut', status: 'In progress', target: 'April 2027' },
 ];
 
 export const memberships = [
