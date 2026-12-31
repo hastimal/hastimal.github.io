@@ -1,0 +1,49 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { forthcomingBooks, verifiedEbooks, corporateEbooks } from '../data/writing';
+---
+<BaseLayout title="Books — Hastimal Jangid">
+<p class="page-eyebrow">$ ls ~/books</p>
+<h1 class="page-title">Books &amp; eBooks</h1>
+<p class="page-sub">Forthcoming technical books under contract, verified individually authored eBooks, and corporate publications.</p>
+
+<div class="card accent-amber">
+  <div class="section-label">Forthcoming Books ({forthcomingBooks.length})</div>
+  <hr class="rule" />
+  {forthcomingBooks.map((b) => (
+    <div class="entry">
+      <p class="entry-meta">{b.publisher} &middot; {b.role} <span class="status-pill">{b.status}</span></p>
+      <p class="entry-title">{b.title}</p>
+      <p class="prose-muted">{b.details}</p>
+      {b.url && <div class="entry-links"><a href={b.url} target="_blank" rel="noopener">Publisher &#8599;</a></div>}
+    </div>
+  ))}
+</div>
+
+<div class="card accent-teal">
+  <div class="section-label">Verified Authored eBooks ({verifiedEbooks.length})</div>
+  <hr class="rule" />
+  {verifiedEbooks.map((b) => (
+    <div class="entry">
+      <p class="entry-meta">{b.publisher} &middot; {b.status}</p>
+      <p class="entry-title">{b.title}</p>
+      <p class="prose-muted">{b.details}</p>
+      {b.url && <div class="entry-links"><a href={b.url} target="_blank" rel="noopener">Get the eBook &#8599;</a></div>}
+    </div>
+  ))}
+</div>
+
+<div class="card">
+  <div class="section-label">Corporate Publications — Coozmoo Digital Solutions ({corporateEbooks.length})</div>
+  <hr class="rule" />
+  <p class="prose-muted" style="margin-bottom: 14px;">Published by Coozmoo Digital Solutions. Listed separately as corporate publications without claiming unverified individual authorship.</p>
+  {corporateEbooks.map((b) => (
+    <div class="entry">
+      <p class="entry-meta">{b.publisher} &middot; {b.role}</p>
+      <p class="entry-title">{b.title}</p>
+      <p class="prose-muted">{b.details}</p>
+      {b.url && <div class="entry-links"><a href={b.url} target="_blank" rel="noopener">View publication &#8599;</a></div>}
+    </div>
+  ))}
+</div>
+</BaseLayout>

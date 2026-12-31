@@ -1,56 +1,115 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import {
+  patents,
+  thesis,
+  ieeePapers,
+  journalArticles,
+  bookChapters,
+  acceptedPublications,
+} from '../data/publications';
 ---
 <BaseLayout title="Research — Hastimal Jangid">
 <p class="page-eyebrow">$ ls ~/research</p>
-<h1 class="page-title">Research</h1>
-<p class="page-sub">Peer-reviewed work on agentic systems and cloud infrastructure, thesis included.</p>
+<h1 class="page-title">Research &amp; Publications</h1>
+<p class="page-sub">Published peer-reviewed work (16 IEEE papers, 3 journal articles, 3 IGI Global book chapters, UMKC thesis), plus accepted forthcoming work and patents.</p>
+
+<div class="tag-filter-bar">
+  <a class="tag-filter-btn active" href="/research/">All Research</a>
+  <a class="tag-filter-btn" href="/research/patents/">Patents &amp; IP ({patents.length}) &rarr;</a>
+</div>
+
+<div class="card accent-amber">
+  <div class="section-label">Intellectual Property &amp; Patents</div>
+  <hr class="rule" />
+  {patents.map((p) => (
+    <div class="entry">
+      <p class="entry-meta">{p.jurisdiction} &middot; {p.number} <span class="status-pill published">{p.status}</span></p>
+      <p class="entry-title">{p.title}</p>
+      <div class="entry-links">
+        <a href={p.url} target="_blank" rel="noopener">Official record &#8599;</a>
+        <a href="/research/patents/">Details &rarr;</a>
+      </div>
+    </div>
+  ))}
+</div>
 
 <div class="card">
-  <div class="section-label">Thesis</div>
-  <hr class="rule">
+  <div class="section-label">Master&apos;s Thesis</div>
+  <hr class="rule" />
   <div class="entry">
-    <p class="entry-title">University of Missouri&ndash;Kansas City</p>
-    <p class="entry-meta">Master's thesis &middot; Computer Science / Distributed Engineering</p>
+    <p class="entry-meta">{thesis.date} &middot; University of Missouri–Kansas City</p>
+    <p class="entry-title">{thesis.title}</p>
+    <p class="entry-tags">{thesis.venue}</p>
     <div class="entry-links">
-      <a href="https://finding-aids.library.umkc.edu/repositories/4/archival_objects/397479" target="_blank" rel="noopener">University record &#8599;</a>
+      <a href={thesis.url} target="_blank" rel="noopener">ProQuest record &#8599;</a>
+      <a href="https://finding-aids.library.umkc.edu/repositories/4/archival_objects/397479" target="_blank" rel="noopener">UMKC archive &#8599;</a>
     </div>
   </div>
+</div>
 
-  <div class="section-label">Publications</div>
-  <hr class="rule">
-  <div class="entry">
-    <p class="entry-meta">2026 &middot; IEEE ICICDS</p>
-    <p class="entry-title">An Agentic AI Framework for Observability-Driven Self-Healing and Auto-Remediation in Cloud Infrastructure</p>
-    <div class="entry-links">
-      <a href="https://ieeexplore.ieee.org/author/847083480198736" target="_blank" rel="noopener">IEEE profile &#8599;</a>
+<div class="card accent-teal">
+  <div class="section-label">Peer-Reviewed Journal Articles ({journalArticles.length})</div>
+  <hr class="rule" />
+  {journalArticles.map((p) => (
+    <div class="entry">
+      <p class="entry-meta">{p.date} &middot; {p.venue}</p>
+      <p class="entry-title">{p.title}</p>
+      <p class="prose-muted">{p.authors}</p>
+      <div class="entry-links">
+        <a href={p.url} target="_blank" rel="noopener">Publication record &#8599;</a>
+        {p.doi && <span class="pending">DOI: {p.doi}</span>}
+      </div>
     </div>
-  </div>
-  <div class="entry">
-    <p class="entry-meta">2026 &middot; IEEE ICICDS</p>
-    <p class="entry-title">MD-MAGAI: Multi-Agent AI Framework for Autonomous Next-Generation Systems</p>
-    <div class="entry-links">
-      <a href="https://ieeexplore.ieee.org/author/847083480198736" target="_blank" rel="noopener">IEEE profile &#8599;</a>
-    </div>
-  </div>
-  <div class="entry">
-    <p class="entry-meta">2026 &middot; IEEE AIEI</p>
-    <p class="entry-title">Operationalizing Enterprise Data Workflows across AWS, Azure and On-Premises Systems</p>
-    <div class="entry-links">
-      <a href="https://ieeexplore.ieee.org/author/847083480198736" target="_blank" rel="noopener">IEEE profile &#8599;</a>
-    </div>
-  </div>
+  ))}
+</div>
 
-  <div class="section-label">Research interests</div>
-  <hr class="rule">
-  <ul class="plain">
-    <li>Agentic AI &middot; explainable AI</li>
-    <li>Healthcare AI &middot; AI search</li>
-    <li>Cloud architecture &middot; data systems</li>
-  </ul>
+<div class="card accent-purple">
+  <div class="section-label">Published Book Chapters ({bookChapters.length})</div>
+  <hr class="rule" />
+  {bookChapters.map((p) => (
+    <div class="entry">
+      <p class="entry-meta">{p.date}</p>
+      <p class="entry-title">{p.title}</p>
+      <p class="entry-tags">{p.venue}</p>
+      <p class="prose-muted">{p.authors}</p>
+      <div class="entry-links">
+        <a href={p.url} target="_blank" rel="noopener">IGI Global record &#8599;</a>
+        {p.doi && <span class="pending">DOI: {p.doi}</span>}
+      </div>
+    </div>
+  ))}
+</div>
 
-  <div class="entry-links" style="margin-top:16px;">
-    <a href="https://scholar.google.com/citations?user=dEGohq4AAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar profile &#8599;</a>
-  </div>
+<div class="card">
+  <div class="section-label">Published IEEE Conference Papers ({ieeePapers.length})</div>
+  <hr class="rule" />
+  {ieeePapers.map((p) => (
+    <div class="entry">
+      <p class="entry-meta">{p.date} &middot; {p.location}</p>
+      <p class="entry-title">{p.title}</p>
+      <p class="entry-tags">{p.venue}</p>
+      <p class="prose-muted">{p.authors}</p>
+      <div class="entry-links">
+        <a href={p.url} target="_blank" rel="noopener">IEEE Xplore &#8599;</a>
+      </div>
+    </div>
+  ))}
+</div>
+
+<div class="card accent-amber">
+  <div class="section-label">Accepted / Forthcoming ({acceptedPublications.length})</div>
+  <hr class="rule" />
+  <p class="prose-muted" style="margin-bottom: 14px;">Accepted papers and book chapters awaiting final publication / indexing. Listed separately from published research.</p>
+  {acceptedPublications.map((p) => (
+    <div class="entry">
+      <p class="entry-meta">{p.date} &middot; {p.type} &middot; {p.publisher} <span class="status-pill">{p.status}</span></p>
+      <p class="entry-title">{p.title}</p>
+      <p class="entry-tags">{p.venue} &middot; {p.location}</p>
+      <div class="entry-links">
+        <a href={p.url} target="_blank" rel="noopener">Conference / Publisher link &#8599;</a>
+      </div>
+    </div>
+  ))}
 </div>
 </BaseLayout>

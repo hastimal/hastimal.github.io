@@ -1,0 +1,25 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { patents } from '../../data/publications';
+---
+<BaseLayout title="Patents & Intellectual Property — Hastimal Jangid">
+<p class="page-eyebrow"><a href="/research/">~/research</a> / patents</p>
+<h1 class="page-title">Patents &amp; Intellectual Property</h1>
+<p class="page-sub">Official public patent application and registration records for agentic AI and digital marketing automation systems.</p>
+
+<div class="card accent-amber">
+  {patents.map((p) => (
+    <div class="entry">
+      <p class="entry-meta">{p.jurisdiction} &middot; {p.number} <span class="status-pill published">{p.status}</span></p>
+      <p class="entry-title">{p.title}</p>
+      <p class="entry-tags">Filing date: {p.filingDate} &middot; Application: {p.application}</p>
+      <p class="prose-muted">Inventors: {p.inventors}</p>
+      <div class="entry-links">
+        <a href={p.url} target="_blank" rel="noopener">View official register record &#8599;</a>
+      </div>
+    </div>
+  ))}
+</div>
+
+<p style="margin-top: 16px;"><a href="/research/">&larr; Back to ~/research</a></p>
+</BaseLayout>

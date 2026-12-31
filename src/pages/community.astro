@@ -1,54 +1,49 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { peerReviewSummary, mentoringPrograms } from '../data/community';
 ---
 <BaseLayout title="Community — Hastimal Jangid">
 <p class="page-eyebrow">$ community --impact</p>
 <h1 class="page-title">Community</h1>
-<p class="page-sub">Evidence of developer-community contribution — speaking, publishing, and mentoring.</p>
+<p class="page-sub">Speaking, open-source engineering, technical writing, peer review, judging, and mentoring.</p>
 
 <div class="card">
   <div class="cols">
     <div>
-      <div class="section-label">Speaking</div>
-      <hr class="rule">
-      <ul class="plain">
-        <li>Conference talks</li>
-        <li>Meetups</li>
-        <li>Workshops</li>
-      </ul>
-      <p style="margin-top:10px;"><a href="/talks/">View talks &rarr;</a></p>
+      <div class="section-label">Speaking &amp; Keynotes</div>
+      <hr class="rule" />
+      <p class="prose-muted">40+ talks, DevFests, GDG workshops, AWS &amp; CNCF meetups, and international keynotes.</p>
+      <p style="margin-top: 8px;"><a href="/talks/">View ~/talks &rarr;</a></p>
     </div>
     <div>
-      <div class="section-label">Writing</div>
-      <hr class="rule">
-      <ul class="plain">
-        <li>Technical articles</li>
-        <li>Press features</li>
-        <li>Tutorials</li>
-      </ul>
-      <p style="margin-top:10px;"><a href="/writing/">View writing &rarr;</a></p>
+      <div class="section-label">Open Source</div>
+      <hr class="rule" />
+      <p class="prose-muted">Upstream PRs (`google/adk-python`, `docker/mcp-gateway`) and 12 licensed public labs.</p>
+      <p style="margin-top: 8px;"><a href="/projects/">View ~/projects &rarr;</a></p>
     </div>
     <div>
-      <div class="section-label">Open source</div>
-      <hr class="rule">
-      <ul class="plain">
-        <li>Repositories</li>
-        <li>Reference architectures</li>
-        <li>Samples</li>
-      </ul>
-      <p style="margin-top:10px;"><a href="https://github.com/hastimal" target="_blank" rel="noopener">GitHub &#8599;</a></p>
+      <div class="section-label">Peer Review &amp; Judging</div>
+      <hr class="rule" />
+      <p class="prose-muted">{peerReviewSummary[1].count}, {peerReviewSummary[0].count}, Webby Awards, and 12+ hackathons.</p>
+      <p style="margin-top: 8px;"><a href="/judging/">View ~/judging &rarr;</a></p>
     </div>
     <div>
-      <div class="section-label">Mentoring</div>
-      <hr class="rule">
-      <ul class="plain">
-        <li>Developer mentoring</li>
-        <li>Student guidance</li>
-        <li>Technical reviews</li>
-      </ul>
+      <div class="section-label">Writing &amp; Books</div>
+      <hr class="rule" />
+      <p class="prose-muted">2 forthcoming BPB books and 40+ articles across Forbes, AWS, DEV, Medium, and HackerNoon.</p>
+      <p style="margin-top: 8px;"><a href="/writing/">View ~/writing &rarr;</a></p>
     </div>
   </div>
 </div>
 
-<p class="note">Speaking, publishing, and mentoring are the clearest signals of developer-community contribution. Numbers (talk count, article count, developers reached) will be added once they're tracked and substantiated, not estimated.</p>
+<div class="card accent-teal">
+  <div class="section-label">Mentoring &amp; Coaching ({mentoringPrograms.length})</div>
+  <hr class="rule" />
+  {mentoringPrograms.map((m) => (
+    <div class="entry">
+      <p class="entry-meta">{m.period} &middot; {m.org} &middot; {m.role}</p>
+      <p class="entry-title">{m.program}</p>
+    </div>
+  ))}
+</div>
 </BaseLayout>

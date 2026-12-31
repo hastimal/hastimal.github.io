@@ -1,19 +1,32 @@
 ---
 import '../styles/global.css';
+import { profile } from '../data/profile';
 
-const { title = "Hastimal Jangid | Google Cloud × Agentic AI x Research" } = Astro.props;
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'Hastimal Jangid | Google Cloud × Agentic AI × Research',
+  description = profile.shortBio,
+} = Astro.props;
+
 const pathname = new URL(Astro.request.url).pathname;
+const canonicalUrl = new URL(pathname, 'https://hastimal.github.io').toString();
 
 const navItems = [
   { href: '/', label: '~/home' },
   { href: '/about/', label: '~/about' },
   { href: '/expertise/', label: '~/expertise' },
-  { href: '/blog/', label: '~/blog' },
-  { href: '/talks/', label: '~/talks' },
   { href: '/research/', label: '~/research' },
-  { href: '/projects/', label: '~/projects' },
+  { href: '/books/', label: '~/books' },
   { href: '/writing/', label: '~/writing' },
+  { href: '/talks/', label: '~/talks' },
+  { href: '/media/', label: '~/media' },
+  { href: '/projects/', label: '~/projects' },
   { href: '/contributions/', label: '~/contributions' },
+  { href: '/judging/', label: '~/judging' },
   { href: '/community/', label: '~/community' },
   { href: '/credentials/', label: '~/credentials' },
 ];
@@ -22,6 +35,16 @@ function isActive(href: string) {
   if (href === '/') return pathname === '/';
   return pathname.startsWith(href);
 }
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: profile.name,
+  url: 'https://hastimal.github.io',
+  description: profile.shortBio,
+  jobTitle: 'Co-Founder & Head of Cloud Engineering',
+  sameAs: profile.socials.map((s) => s.href),
+};
 ---
 
 <html lang="en">
@@ -29,7 +52,18 @@ function isActive(href: string) {
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content="https://hastimal.github.io/avatar.jpg" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   </head>
   <body>
     <div class="github-fork-ribbon">
@@ -37,11 +71,16 @@ function isActive(href: string) {
     </div>
     <div class="wrap">
       <header class="site-nav">
-        <a class="brand" href="/">
-          <img class="brand-avatar" src="/avatar.jpg" alt="Hastimal Jangid" />
-          Hastimal Jangid <span class="sub">/ Google Cloud × Agentic AI x Research</span>
-        </a>
-        <nav class="paths">
+        <div class="nav-top">
+          <a class="brand" href="/">
+            <img class="brand-avatar" src="/avatar.jpg" alt="Hastimal Jangid" />
+            Hastimal Jangid <span class="sub">/ Google Cloud × Agentic AI × Research</span>
+          </a>
+          <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-paths">
+            [ menu ]
+          </button>
+        </div>
+        <nav class="paths" id="site-paths" aria-label="Primary navigation">
           {navItems.map((item) => (
             <a href={item.href} class={isActive(item.href) ? 'active' : ''}>{item.label}</a>
           ))}
@@ -51,43 +90,28 @@ function isActive(href: string) {
       <main class="layout-grid">
         <aside class="sidebar">
           <img class="sidebar-avatar" src="/avatar.jpg" alt="Hastimal Jangid" />
-          <p class="sidebar-name">Hastimal Jangid</p>
-          <p class="sidebar-role">Google Cloud × Agentic AI</p>
-          <p class="sidebar-bio">Building and teaching production-grade agentic AI with Gemini, Google ADK, and Google Cloud.</p>
-          <p class="sidebar-bio">Google AI & Cloud specialist with deep experience across cloud-native, data, and multi-cloud architectures.</p>
+          <p class="sidebar-name">{profile.name}</p>
+          <p class="sidebar-role">{profile.tagline}</p>
+          <p class="sidebar-bio">{profile.shortBio}</p>
           <div class="sidebar-roles">
             <div class="section-label">Roles</div>
             <div class="badge-row">
-              <span class="badge">Cloud Architect</span>
-              <span class="badge">Speaker</span>
-              <span class="badge">AI Engineer</span>
-              <span class="badge">Researcher</span>
-              <span class="badge">Open-Source Builder</span>
+              {profile.roles.map((r) => <span class="badge">{r}</span>)}
             </div>
           </div>
           <div class="sidebar-expertise">
             <div class="section-label">Featured Expertise</div>
             <div class="badge-row">
-              <span class="badge">Gemini</span>
-              <span class="badge">Google ADK</span>
-              <span class="badge">Agentic AI</span>
-              <span class="badge">Google Cloud</span>
-              <span class="badge">Vertex AI</span>
-              <span class="badge">GKE/Kubernetes</span>
-              <span class="badge">MCP</span>
-              <span class="badge">A2A</span>
-              <span class="badge">AI Search</span>
-              <span class="badge">Gemma 4</span>
-              <span class="badge">Healthcare AI</span>
+              {profile.featuredExpertise.map((e) => <span class="badge">{e}</span>)}
             </div>
           </div>
           <div class="sidebar-work">
             <div class="section-label">Work with me</div>
-            <hr class="rule">
-            <button 
-              class="cal-book-btn" 
-              data-cal-namespace="15min" 
-              data-cal-link="meet-hastimal-cloud-ai-expert/15min" 
+            <hr class="rule" />
+            <button
+              class="cal-book-btn"
+              data-cal-namespace="15min"
+              data-cal-link="meet-hastimal-cloud-ai-expert/15min"
               data-cal-config='{"layout":"month_view"}'
             >
               [ Book A Call ]
@@ -106,15 +130,24 @@ function isActive(href: string) {
       <footer class="site-footer">
         <span>&copy; 2026 Hastimal Jangid</span>
         <span class="links">
-          <a href="https://github.com/hastimal" target="_blank" rel="noopener">GitHub &#8599;</a>
-          <a href="https://scholar.google.com/citations?user=dEGohq4AAAAJ&hl=en" target="_blank" rel="noopener">Scholar &#8599;</a>
-          <a href="https://ieeexplore.ieee.org/author/847083480198736" target="_blank" rel="noopener">IEEE &#8599;</a>
-          <a href="https://orcid.org/0009-0001-4532-5197" target="_blank" rel="noopener">ORCID &#8599;</a>
-          <a href="https://medium.com/@hastimal-jangid" target="_blank" rel="noopener">Medium &#8599;</a>
-          <a href="https://councils.forbes.com/profile/Hastimal-Jangid-Head-Cloud-Engineering-Automation-Coozmoo-Digital-Solutions-Inc/a2e359bd-867b-4c57-b530-ec1653847856" target="_blank" rel="noopener">Forbes &#8599;</a>
+          {profile.socials.map((s) => (
+            <a href={s.href} target="_blank" rel="noopener">{s.label} &#8599;</a>
+          ))}
         </span>
       </footer>
     </div>
+
+    <script is:inline>
+      const toggle = document.getElementById('nav-toggle');
+      const paths = document.getElementById('site-paths');
+      if (toggle && paths) {
+        toggle.addEventListener('click', () => {
+          const open = paths.classList.toggle('open');
+          toggle.setAttribute('aria-expanded', String(open));
+          toggle.textContent = open ? '[ close ]' : '[ menu ]';
+        });
+      }
+    </script>
 
     <!-- Cal floating-popup embed code begins -->
     <script is:inline type="text/javascript">
@@ -123,7 +156,7 @@ function isActive(href: string) {
       Cal.config = Cal.config || {};
       Cal.config.forwardQueryParams = true;
 
-      Cal.ns["15min"]("floatingButton", {"calLink":"meet-hastimal-cloud-ai-expert/15min","config":{"layout":"month_view","useSlotsViewOnSmallScreen":"true"}}); 
+      Cal.ns["15min"]("floatingButton", {"calLink":"meet-hastimal-cloud-ai-expert/15min","config":{"layout":"month_view","useSlotsViewOnSmallScreen":"true"}});
       Cal.ns["15min"]("ui", {"hideEventTypeDetails":false,"layout":"month_view"});
     </script>
     <!-- Cal floating-popup embed code ends -->
