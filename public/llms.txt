@@ -1,0 +1,31 @@
+# Hastimal Jangid
+
+> AI & Cloud Architecture × Agentic AI × Research & Innovation. Building, researching, and teaching production-grade AI systems with Gemini, Google ADK, and cloud-native technologies. AI entrepreneur, researcher, inventor, author, international speaker, open-source contributor, and technology community leader.
+
+Canonical website: https://hastimal.com
+Knowledge base (JSON): https://hastimal.com/data/knowledge.json
+Remote MCP server (Streamable HTTP): https://hastimal-ai-agent-952420409627.us-central1.run.app/mcp
+Chat API: https://hastimal-ai-agent-952420409627.us-central1.run.app/chat
+
+## Core Pages
+- [About](https://hastimal.com/about/): Biography, Six Pillars, Professional Journey, Community Leadership
+- [Expertise](https://hastimal.com/expertise/): 6 technical expertise areas across Agentic AI, Security, Multi-Cloud, Cloud-Native, Data/GEO, Healthcare AI
+- [Research](https://hastimal.com/research/): 16 IEEE papers, 3 journals, 3 IGI book chapters, UMKC thesis, 9 accepted/forthcoming
+- [Patents](https://hastimal.com/research/patents/): 2 patent filings (US20260320633A1, DE 20 2026 102 997.1)
+- [Books](https://hastimal.com/books/): 2 forthcoming BPB books, 1 verified eBook, 6 corporate publications
+- [Writing](https://hastimal.com/writing/): 39 external articles across Forbes, AWS, DEV, Medium, HackerNoon
+- [Talks](https://hastimal.com/talks/): 7 upcoming talks & keynotes, 33 past speaking engagements
+- [Media](https://hastimal.com/media/): 5 TV/video/news appearances, 4 editorial press features
+- [Projects](https://hastimal.com/projects/): 5 upstream OSS contributions, 12 licensed public labs
+- [Judging](https://hastimal.com/judging/): Academic peer review, awards & hackathon judging
+- [Community](https://hastimal.com/community/): Leadership (Cloud Native Houston, AAIF Houston, AWS Houston) & mentoring
+- [Credentials](https://hastimal.com/credentials/): AWS Golden Jacket, IEEE Senior Member, 58 earned certifications, Kubestronaut roadmap, 8 memberships
+- [Agent & MCP](https://hastimal.com/agent/): Hastimal AI documentation & remote MCP setup
+
+## Machine-Readable Exports
+- [Full LLM Export](https://hastimal.com/llms-full.txt)
+- [Public Agent Guide](https://hastimal.com/agents.md)
+- [Knowledge JSON](https://hastimal.com/data/knowledge.json)
+- [Profile JSON](https://hastimal.com/data/profile.json)
+- [MCP Tools Directory](https://hastimal.com/data/mcp-tools.json)
+- [Chat API OpenAPI](https://hastimal.com/openapi.json)

@@ -1,0 +1,100 @@
+{
+  "schemaVersion": "1.0.0",
+  "sourceCommit": "b848e96",
+  "generatedAt": "2026-12-31T16:54:52.360Z",
+  "site": "https://hastimal.com",
+  "id": "profile-hastimal-jangid",
+  "name": "Hastimal Jangid",
+  "tagline": "AI & Cloud Architecture × Agentic AI × Research & Innovation",
+  "headline": "AI Entrepreneur · Researcher · Inventor · Author · International Speaker · Open-Source Contributor",
+  "shortBio": "Building, researching, and teaching production-grade AI systems with Gemini, Google ADK, and cloud-native technologies. AI entrepreneur, researcher, inventor, author, international speaker, open-source contributor, and technology community leader.",
+  "longBio": "I architect production-grade cloud, data, and agentic AI systems — and share what I learn through peer-reviewed research, intellectual property, technical books, open-source contributions, international speaking, and developer communities.",
+  "location": "Texas, USA",
+  "roles": [
+    "AI Entrepreneur",
+    "Cloud Architect",
+    "Researcher",
+    "Inventor",
+    "Author",
+    "Speaker",
+    "Open-Source Builder"
+  ],
+  "featuredExpertise": [
+    "Gemini",
+    "Google ADK",
+    "Agentic AI",
+    "Google Cloud",
+    "Vertex AI",
+    "GKE / Kubernetes",
+    "MCP",
+    "A2A",
+    "AI Search / GEO",
+    "Gemma 4",
+    "Healthcare AI",
+    "AgentOps"
+  ],
+  "ventures": [
+    {
+      "id": "venture-1-rankrabbit-ai",
+      "name": "RankRabbit AI",
+      "role": "Co-Founder",
+      "summary": "AI visibility, brand discovery, and reputation automation systems for modern businesses.",
+      "tags": [
+        "Agentic AI",
+        "AI Search",
+        "GEO"
+      ],
+      "url": "https://seniorexecutive.com/profile/Hastimal-Jangid-Co-founder-RankRabbit-AI/670b0743-5314-4890-a1be-15db87442d6d"
+    },
+    {
+      "id": "venture-2-coozmoo-digital-solutions",
+      "name": "Coozmoo Digital Solutions",
+      "role": "Co-Founder & Head of Cloud Engineering",
+      "summary": "Cloud engineering, automation, and AEO/GEO AI search systems for growth-stage organizations.",
+      "tags": [
+        "Cloud",
+        "Automation",
+        "AEO / GEO"
+      ],
+      "url": "https://seniorexecutive.com/profile/Hastimal-Jangid-Co-founder-Coozmoo-Digital-Solutions/a8323891-5664-4290-94e8-8651ab424044"
+    }
+  ],
+  "socials": [
+    {
+      "label": "GitHub",
+      "url": "https://github.com/hastimal"
+    },
+    {
+      "label": "Scholar",
+      "url": "https://scholar.google.com/citations?user=dEGohq4AAAAJ&hl=en"
+    },
+    {
+      "label": "IEEE",
+      "url": "https://ieeexplore.ieee.org/author/847083480198736"
+    },
+    {
+      "label": "ORCID",
+      "url": "https://orcid.org/0009-0001-4532-5197"
+    },
+    {
+      "label": "Medium",
+      "url": "https://medium.com/@hastimal-jangid"
+    },
+    {
+      "label": "DEV",
+      "url": "https://dev.to/hjangid"
+    },
+    {
+      "label": "HackerNoon",
+      "url": "https://hackernoon.com/u/hastimal"
+    },
+    {
+      "label": "Sessionize",
+      "url": "https://sessionize.com/hastimal-jangid/"
+    },
+    {
+      "label": "Forbes",
+      "url": "https://councils.forbes.com/profile/Hastimal-Jangid-Head-Cloud-Engineering-Automation-Coozmoo-Digital-Solutions-Inc/a2e359bd-867b-4c57-b530-ec1653847856"
+    }
+  ]
+}
