@@ -12,7 +12,7 @@ import { judgingEvents, upcomingJudging2027, peerReviewSummary } from '../data/c
 <p class="page-sub">Industry awards judging, university hackathons, grant evaluations, and confidential academic peer review.</p>
 
 <div class="card accent-amber">
-  <div class="section-label">Upcoming 2027 Judging ({upcomingJudging2027.length})</div>
+  <div class="section-label">Upcoming Judging ({upcomingJudging2027.length})</div>
   <hr class="rule" />
   {upcomingJudging2027.map((e) => (
     <EntryRow
@@ -25,7 +25,7 @@ import { judgingEvents, upcomingJudging2027, peerReviewSummary } from '../data/c
 </div>
 
 <div class="card accent-teal">
-  <div class="section-label">Completed 2026 Judging &amp; Evaluations ({judgingEvents.length})</div>
+  <div class="section-label">Past Judging &amp; Evaluations ({judgingEvents.length})</div>
   <hr class="rule" />
   {judgingEvents.map((e) => (
     <EntryRow

@@ -63,11 +63,11 @@ export const profile = {
     },
   ],
   stats: [
-    { value: '22', label: 'Published works', href: '/research/' },
-    { value: '2', label: 'Patent filings', href: '/research/patents/' },
-    { value: '40+', label: 'Talks & media (2026)', href: '/talks/' },
-    { value: '12', label: 'Public OSS labs', href: '/projects/' },
-    { value: '100+', label: 'Peer reviews', href: '/community/' },
-    { value: '12+', label: 'Hackathons judged', href: '/judging/' },
+    { value: '22', label: 'Scholarly Publications', href: '/research/' },
+    { value: '2', label: 'Patent Filings', href: '/research/patents/' },
+    { value: '40+', label: 'Speaking & Media Engagements', href: '/talks/' },
+    { value: '12', label: 'Open-Source Projects', href: '/projects/' },
+    { value: '100+', label: 'Scholarly Peer Reviews', href: '/judging/' },
+    { value: '12+', label: 'Hackathons Judged', href: '/judging/' },
   ],
 };

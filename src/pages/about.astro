@@ -38,6 +38,34 @@ import { communityLeadership } from '../data/community';
     </ul>
   </div>
 
+  <div class="section-label">Professional Journey</div>
+  <hr class="rule" />
+  <EntryRow
+    icon="award"
+    meta="2026"
+    title="AI Research, Patents, Books & Community Leadership"
+    subtitle="Published 16 IEEE papers, 3 journal articles, and 3 IGI Global book chapters; filed US and German patents; signed 2 BPB book contracts; elevated to IEEE Senior Member; contributed upstream to google/adk-python and docker/mcp-gateway."
+  />
+  <EntryRow
+    icon="venture"
+    meta="2020–2025"
+    title="Entrepreneurship, Cloud Engineering & Applied AI"
+    subtitle="Built and scaled cloud-native, data engineering, and AI search systems as Co-Founder of Coozmoo Digital Solutions and RankRabbit AI; expanded technical writing, peer review, and cloud architecture leadership."
+  />
+  <EntryRow
+    icon="code"
+    meta="2018"
+    title="AWS & Open-Source Community Engagement"
+    subtitle="Engaged with cloud data engineering interoperability and developer communities across AWS Glue, Athena, and distributed analytics."
+  />
+  <EntryRow
+    icon="thesis"
+    meta="2016"
+    title="Master's Thesis — University of Missouri–Kansas City"
+    subtitle="Completed graduate thesis: Parallel SPARQL Query Execution Using Apache Spark (ProQuest 10193191)."
+    links={[{ label: 'UMKC archive', href: 'https://finding-aids.library.umkc.edu/repositories/4/archival_objects/397479' }]}
+  />
+
   <div class="section-label">Community Leadership</div>
   <hr class="rule" />
   {communityLeadership.map((c) => (

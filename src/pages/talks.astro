@@ -20,7 +20,7 @@ const categories = [
 <p class="page-sub">International keynotes, DevFests, GDG workshops, AWS, CNCF, and academic talks. For TV/press interviews, see <a href="/media/">~/media</a>.</p>
 
 <div class="card accent-purple">
-  <div class="section-label">Upcoming 2027 ({upcomingTalks.length})</div>
+  <div class="section-label">Upcoming Talks &amp; Keynotes ({upcomingTalks.length})</div>
   <hr class="rule" />
   {upcomingTalks.map((t) => (
     <EntryRow
@@ -35,7 +35,7 @@ const categories = [
 </div>
 
 <div class="card">
-  <div class="section-label">2026 Completed Engagements ({completedTalks2026.length})</div>
+  <div class="section-label">Past Speaking Engagements ({completedTalks2026.length})</div>
   <hr class="rule" />
   <div class="tag-filter-bar" id="talk-filters">
     {categories.map((c, i) => (
