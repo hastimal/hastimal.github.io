@@ -1,12 +1,12 @@
 export const profile = {
   name: 'Hastimal Jangid',
   tagline: 'AI Entrepreneur × Building Growth Agents × Agentic AI × Research & Innovation',
-  headline: 'AI Entrepreneur · AI & Cloud Architect · Researcher · Inventor · Author · International Speaker · Open-Source Contributor',
+  headline: 'AI Entrepreneur · Technology Leader · Researcher · Inventor · Author · International Speaker · Open-Source Contributor',
   primaryHeadline: 'Building Growth Agents. Engineering Enterprise AI. Advancing Research.',
   shortBio:
     'AI entrepreneur and co-founder of RankRabbit AI and Coozmoo Digital Solutions. Building intelligent growth agents and enterprise AI systems while advancing research, innovation, and open source.',
   longBio:
-    "Hastimal Jangid is an AI entrepreneur, researcher, and former Senior Cloud Solutions Architect with over 15 years of technology experience across FinTech, financial services, enterprise analytics, and multi-cloud architecture, including experience at Envestnet and WebMason Analytics. He holds a Master's degree from the University of Missouri–Kansas City (UMKC), with a graduate thesis on Parallel SPARQL Query Execution Using Apache Spark. As co-founder of RankRabbit AI and Coozmoo Digital Solutions, he builds intelligent growth agents, AI-powered discovery platforms, and enterprise AI systems, leveraging expertise in cloud architecture, data engineering, agentic AI, and AI governance. His contributions include peer-reviewed research, patent filings, technical books, open-source engineering, international speaking, academic peer review, and technology community leadership.",
+    "Hastimal Jangid is an AI entrepreneur, technology leader, and researcher with over 15 years of experience in enterprise technology, architecture, and innovation across FinTech, financial services, enterprise analytics, and cloud computing. His professional background includes enterprise technology and architecture roles at Envestnet and WebMason Analytics. He holds a Master's degree from the University of Missouri–Kansas City (UMKC), with a graduate thesis on Parallel SPARQL Query Execution Using Apache Spark. As co-founder of RankRabbit AI and Coozmoo Digital Solutions, he builds intelligent growth agents, AI-powered discovery platforms, and enterprise AI systems, leveraging expertise in cloud architecture, data engineering, agentic AI, and AI governance. His contributions include peer-reviewed research, patent filings, technical books, open-source engineering, international speaking, academic peer review, and technology community leadership.",
   location: 'Texas, USA',
   roles: [
     'AI Entrepreneur',
