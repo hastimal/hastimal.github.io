@@ -61,8 +61,9 @@ export const patents: Patent[] = [
     application: 'Aktenzeichen DE: 20 2026 102 997.1',
     filingDate: 'May 22, 2026',
     status: 'Registered / Filed (DPMA)',
-    url: 'https://register.dpma.de/DPMAregister/pat/register?AKZ=2020261029971&CURSOR=84',
-    inventors: 'Harsh Jangid, Hastimal Jangid, Arvind Kumar, Jayantilal Prajapat',
+    url: 'https://register.dpma.de/DPMAregister/pat/register?AKZ=2020261029971',
+    inventors:
+      'Jangid, Harsh, Pearland, TX, US; Jangid, Hastimal, Pearland, TX, US; Kumar, Arvind, Jodhpur, Rajasthan, IN; Prajapat, Jayantilal, Jodhpur, Rajasthan, IN',
   },
 ];
 

@@ -4,7 +4,7 @@ export function highlightAuthor(text: string): string {
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;');
   return escaped.replace(
-    /Hastimal Jangid/g,
-    '<strong class="author-self">Hastimal Jangid</strong>'
+    /(Hastimal Jangid|Jangid, Hastimal)/g,
+    '<strong class="author-self">$1</strong>'
   );
 }
