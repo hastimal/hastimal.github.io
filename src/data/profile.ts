@@ -1,9 +1,9 @@
 export const profile = {
   name: 'Hastimal Jangid',
-  tagline: 'Google Cloud × Agentic AI × Research',
+  tagline: 'AI & Cloud Architecture × Agentic AI × Research & Innovation',
   headline: 'AI Entrepreneur · Researcher · Inventor · Author · International Speaker · Open-Source Contributor',
   shortBio:
-    'Building and teaching production-grade agentic AI with Gemini, Google ADK, and Google Cloud. Researcher, inventor, author, international speaker, and open-source contributor.',
+    'Building, researching, and teaching production-grade AI systems with Gemini, Google ADK, and cloud-native technologies. AI entrepreneur, researcher, inventor, author, international speaker, open-source contributor, and technology community leader.',
   longBio:
     'I architect production-grade cloud, data, and agentic AI systems — and share what I learn through peer-reviewed research, intellectual property, technical books, open-source contributions, international speaking, and developer communities.',
   location: 'Texas, USA',
