@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import EntryRow from '../components/EntryRow.astro';
 import { upcomingTalks, completedTalks2026 } from '../data/talks';
 
 const categories = [
@@ -19,12 +20,14 @@ const categories = [
   <div class="section-label">Upcoming 2027 ({upcomingTalks.length})</div>
   <hr class="rule" />
   {upcomingTalks.map((t) => (
-    <div class="entry">
-      <p class="entry-meta">{t.date} &middot; {t.organizer} &middot; {t.location} {t.status && <span class="status-pill">{t.status}</span>}</p>
-      <p class="entry-title">{t.title}</p>
-      <p class="entry-tags">{t.role}</p>
-      {t.url && <div class="entry-links"><a href={t.url} target="_blank" rel="noopener">Event link &#8599;</a></div>}
-    </div>
+    <EntryRow
+      icon="talk"
+      meta={`${t.date} · ${t.organizer} · ${t.location}`}
+      title={t.title}
+      role={t.role}
+      status={t.status}
+      links={t.url ? [{ label: 'Event', href: t.url }] : []}
+    />
   ))}
 </div>
 
@@ -39,15 +42,17 @@ const categories = [
 
   <div id="talks-list">
     {completedTalks2026.map((t) => (
-      <div class="entry" data-cat={t.category}>
-        <p class="entry-meta">{t.date} &middot; {t.organizer} &middot; {t.location}</p>
-        <p class="entry-title">{t.title}</p>
-        <p class="entry-tags">{t.role}</p>
-        <div class="entry-links">
-          {t.videoUrl && <a href={t.videoUrl} target="_blank" rel="noopener">Watch video &#8599;</a>}
-          {t.url && <a href={t.url} target="_blank" rel="noopener">Event page &#8599;</a>}
-        </div>
-      </div>
+      <EntryRow
+        icon="talk"
+        meta={`${t.date} · ${t.organizer} · ${t.location}`}
+        title={t.title}
+        role={t.role}
+        dataAttrs={{ 'data-cat': t.category }}
+        links={[
+          ...(t.videoUrl ? [{ label: 'Watch video', href: t.videoUrl }] : []),
+          ...(t.url ? [{ label: 'Event page', href: t.url }] : []),
+        ]}
+      />
     ))}
   </div>
 </div>
@@ -60,7 +65,7 @@ const categories = [
 
 <script is:inline>
   const tBtns = document.querySelectorAll('#talk-filters .tag-filter-btn');
-  const tItems = document.querySelectorAll('#talks-list .entry');
+  const tItems = document.querySelectorAll('#talks-list .entry-row');
   tBtns.forEach((b) => {
     b.addEventListener('click', () => {
       tBtns.forEach((x) => x.classList.remove('active'));

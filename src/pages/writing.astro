@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import EntryRow from '../components/EntryRow.astro';
 import { externalArticles } from '../data/writing';
 
 const platforms = ['All', 'Forbes', 'AWS', 'DEV', 'Medium', 'HackerNoon', 'RankRabbit AI', 'Coozmoo'];
@@ -14,10 +15,14 @@ const featured = externalArticles.filter((a) => a.featured);
   <div class="section-label">Featured Articles</div>
   <hr class="rule" />
   {featured.map((a) => (
-    <div class="entry">
-      <p class="entry-meta">{a.date} &middot; {a.platform} &middot; {a.topic}</p>
-      <p class="entry-title"><a href={a.url} target="_blank" rel="noopener">{a.title} &#8599;</a></p>
-    </div>
+    <EntryRow
+      icon="article"
+      meta={`${a.date} · ${a.platform}`}
+      title={a.title}
+      href={a.url}
+      tags={a.topic}
+      links={[{ label: 'Read', href: a.url }]}
+    />
   ))}
 </div>
 
@@ -31,12 +36,20 @@ const featured = externalArticles.filter((a) => a.featured);
     ))}
   </div>
 
-  <div class="blog-feed" id="writing-list">
+  <div id="writing-list">
     {externalArticles.map((a) => (
-      <div class="post" data-platform={a.platform} data-search={`${a.title} ${a.topic} ${a.platform}`.toLowerCase()}>
-        <p class="post-date">{a.date} &middot; {a.platform} &middot; {a.topic}</p>
-        <p class="post-title"><a href={a.url} target="_blank" rel="noopener">{a.title} &#8599;</a></p>
-      </div>
+      <EntryRow
+        icon="article"
+        meta={`${a.date} · ${a.platform}`}
+        title={a.title}
+        href={a.url}
+        tags={a.topic}
+        dataAttrs={{
+          'data-platform': a.platform,
+          'data-search': `${a.title} ${a.topic} ${a.platform}`.toLowerCase(),
+        }}
+        links={[{ label: 'Read', href: a.url }]}
+      />
     ))}
   </div>
   <p class="note" id="writing-empty" style="display: none;">No matching articles found.</p>
@@ -45,7 +58,7 @@ const featured = externalArticles.filter((a) => a.featured);
 <script is:inline>
   const wBtns = document.querySelectorAll('#writing-filters .tag-filter-btn');
   const wSearch = document.getElementById('writing-search');
-  const wItems = document.querySelectorAll('#writing-list .post');
+  const wItems = document.querySelectorAll('#writing-list .entry-row');
   const wEmpty = document.getElementById('writing-empty');
   let activePlatform = 'All';
 

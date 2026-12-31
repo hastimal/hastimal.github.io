@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import EntryRow from '../components/EntryRow.astro';
 import { upstreamContributions, openSourceRepos } from '../data/projects';
 import { profile } from '../data/profile';
 
@@ -14,15 +15,19 @@ const themes = ['All', 'Governance & Security', 'Healthcare AI', 'AI Search & Da
   <div class="section-label">Upstream Open-Source Contributions ({upstreamContributions.length})</div>
   <hr class="rule" />
   {upstreamContributions.map((c) => (
-    <div class="entry">
-      <p class="entry-meta">{c.org} &middot; {c.type} &middot; {c.date} <span class="status-pill published">{c.status}</span></p>
-      <p class="entry-title">{c.title}</p>
-      <p class="prose-muted">{c.summary}</p>
-      <div class="entry-links">
-        <a href={c.url} target="_blank" rel="noopener">GitHub &#8599;</a>
-        {c.evidenceUrl && <a href={c.evidenceUrl} target="_blank" rel="noopener">Commit / Review &#8599;</a>}
-      </div>
-    </div>
+    <EntryRow
+      icon="code"
+      meta={`${c.org} · ${c.date}`}
+      title={c.title}
+      subtitle={c.summary}
+      role={c.type}
+      status={c.status}
+      statusVariant="published"
+      links={[
+        { label: 'GitHub', href: c.url },
+        ...(c.evidenceUrl ? [{ label: 'Commit / Review', href: c.evidenceUrl }] : []),
+      ]}
+    />
   ))}
 </div>
 
@@ -36,15 +41,18 @@ const themes = ['All', 'Governance & Security', 'Healthcare AI', 'AI Search & Da
   </div>
   <div id="repo-list">
     {openSourceRepos.map((r) => (
-      <div class="entry" data-theme={r.theme}>
-        <p class="entry-meta">{r.theme}</p>
-        <p class="entry-title"><a href={r.url} target="_blank" rel="noopener">hastimal/{r.name} &#8599;</a></p>
-        <p class="prose-muted">{r.summary}</p>
-        <div class="entry-links">
-          <a href={r.url} target="_blank" rel="noopener">Repository &#8599;</a>
-          <a href={r.licenseUrl} target="_blank" rel="noopener">LICENSE &#8599;</a>
-        </div>
-      </div>
+      <EntryRow
+        icon="code"
+        meta={r.theme}
+        title={`hastimal/${r.name}`}
+        href={r.url}
+        subtitle={r.summary}
+        dataAttrs={{ 'data-theme': r.theme }}
+        links={[
+          { label: 'Repo', href: r.url },
+          { label: 'LICENSE', href: r.licenseUrl },
+        ]}
+      />
     ))}
   </div>
 </div>
@@ -53,18 +61,20 @@ const themes = ['All', 'Governance & Security', 'Healthcare AI', 'AI Search & Da
   <div class="section-label">Products &amp; Ventures</div>
   <hr class="rule" />
   {profile.ventures.map((v) => (
-    <div class="entry">
-      <p class="entry-meta">{v.role}</p>
-      <p class="entry-title">{v.name}</p>
-      <p class="prose-muted">{v.summary}</p>
-      <div class="entry-links"><a href={v.url} target="_blank" rel="noopener">{v.linkLabel} &#8599;</a></div>
-    </div>
+    <EntryRow
+      icon="venture"
+      title={v.name}
+      subtitle={v.summary}
+      tags={v.tags.join(' · ')}
+      role={v.role}
+      links={[{ label: v.linkLabel, href: v.url }]}
+    />
   ))}
 </div>
 
 <script is:inline>
   const rBtns = document.querySelectorAll('#repo-filters .tag-filter-btn');
-  const rItems = document.querySelectorAll('#repo-list .entry');
+  const rItems = document.querySelectorAll('#repo-list .entry-row');
   rBtns.forEach((b) => {
     b.addEventListener('click', () => {
       rBtns.forEach((x) => x.classList.remove('active'));

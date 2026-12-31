@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import EntryRow from '../../components/EntryRow.astro';
 import { patents } from '../../data/publications';
 ---
 <BaseLayout title="Patents & Intellectual Property — Hastimal Jangid">
@@ -9,15 +10,16 @@ import { patents } from '../../data/publications';
 
 <div class="card accent-amber">
   {patents.map((p) => (
-    <div class="entry">
-      <p class="entry-meta">{p.jurisdiction} &middot; {p.number} <span class="status-pill published">{p.status}</span></p>
-      <p class="entry-title">{p.title}</p>
-      <p class="entry-tags">Filing date: {p.filingDate} &middot; Application: {p.application}</p>
-      <p class="prose-muted">Inventors: {p.inventors}</p>
-      <div class="entry-links">
-        <a href={p.url} target="_blank" rel="noopener">View official register record &#8599;</a>
-      </div>
-    </div>
+    <EntryRow
+      icon="patent"
+      meta={`${p.jurisdiction} · ${p.number}`}
+      title={p.title}
+      tags={`Filing date: ${p.filingDate} · Application: ${p.application}`}
+      subtitle={`Inventors: ${p.inventors}`}
+      status={p.status}
+      statusVariant="published"
+      links={[{ label: 'Official record', href: p.url }]}
+    />
   ))}
 </div>
 
