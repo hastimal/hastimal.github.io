@@ -168,13 +168,29 @@ ul.plain li.muted { color: var(--muted); }
 }
 .badge:hover { background: rgba(79,195,247,.12); color: var(--text); }
 
-.hero-flex { display: flex; gap: 26px; align-items: center; flex-wrap: wrap; }
+.hero-flex { display: flex; gap: 24px; align-items: flex-start; flex-wrap: wrap; }
 .avatar {
   width: 108px; height: 108px; border-radius: 8px; object-fit: cover;
-  border: 1px solid var(--border);
+  border: 1px solid var(--border); flex-shrink: 0;
 }
+.hero-body { flex: 1; min-width: 260px; }
 .hero-name { font-size: 22px; font-weight: 700; color: var(--text); margin: 0 0 4px; }
-.hero-role { color: var(--accent-teal); font-size: 13px; margin: 0 0 12px; }
+.hero-role { color: var(--muted); font-size: 12.5px; margin: 0 0 10px; line-height: 1.5; }
+.hero-headline { color: var(--accent-teal); font-size: 15.5px; font-weight: 700; margin: 0 0 12px; line-height: 1.4; }
+.hero-bio-stack { color: var(--text); font-size: 13px; line-height: 1.65; margin: 0 0 14px; }
+.hero-bio-stack p { margin: 0 0 8px; }
+.hero-bio-stack p:last-child { margin-bottom: 0; }
+.hero-bio-stack a { color: var(--accent-teal); text-decoration: none; border-bottom: 1px solid rgba(45, 212, 191, 0.35); }
+.hero-bio-stack a:hover { color: var(--accent-blue); border-bottom-color: var(--accent-blue); }
+.recognition-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.rec-badge {
+  border-radius: 4px; padding: 3px 9px; font-size: 11px; font-weight: 600;
+  text-decoration: none; border: 1px solid var(--border);
+}
+.rec-amber { color: var(--accent-amber); border-color: rgba(251, 191, 36, 0.45); background: rgba(251, 191, 36, 0.08); }
+.rec-cyan { color: var(--accent-blue); border-color: rgba(79, 195, 247, 0.45); background: rgba(79, 195, 247, 0.08); }
+.rec-teal { color: var(--accent-teal); border-color: rgba(45, 212, 191, 0.45); background: rgba(45, 212, 191, 0.08); }
+.rec-badge:hover { filter: brightness(1.15); }
 .hero-bio { color: var(--text); font-size: 13.5px; max-width: 60ch; margin: 0 0 14px; }
 
 footer.site-footer {

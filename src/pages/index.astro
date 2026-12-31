@@ -15,13 +15,25 @@ import { upcomingTalks } from '../data/talks';
   <p class="cmd"><span class="p">$</span><span class="c">whoami</span></p>
   <div class="hero-flex">
     <img class="avatar" src="/avatar.jpg" alt="Portrait of Hastimal Jangid" />
-    <div>
+    <div class="hero-body">
       <p class="hero-name">{profile.name}</p>
       <p class="hero-role">{profile.headline}</p>
-      <p class="prose-muted" style="max-width: 60ch; color: var(--text);">{profile.longBio}</p>
+      <p class="hero-headline">{profile.primaryHeadline}</p>
+      <div class="hero-bio-stack">
+        <p>With over 15 years of technology experience, I build at the intersection of artificial intelligence, business growth, enterprise architecture, and applied research.</p>
+        <p>As co-founder of <a href={profile.ventures[0].url} target="_blank" rel="noopener">RankRabbit AI</a> and <a href={profile.ventures[1].url} target="_blank" rel="noopener">Coozmoo Digital Solutions</a>, my focus is on intelligent growth agents, AI-powered discovery, autonomous workflows, and scalable enterprise platforms.</p>
+        <p>Beyond entrepreneurship, I contribute to the global technology ecosystem through peer-reviewed research, patent filings, technical books, open-source engineering, international keynotes, academic peer review, and community leadership.</p>
+      </div>
+      <div class="recognition-row" aria-label="Professional recognition">
+        <a class="rec-badge rec-amber" href="https://goldenjacketsus.com/#members" target="_blank" rel="noopener">AWS Golden Jacket</a>
+        <a class="rec-badge rec-cyan" href="https://ieeexplore.ieee.org/author/847083480198736" target="_blank" rel="noopener">IEEE Senior Member</a>
+        <a class="rec-badge rec-teal" href="https://councils.forbes.com/profile/Hastimal-Jangid-Head-Cloud-Engineering-Automation-Coozmoo-Digital-Solutions-Inc/a2e359bd-867b-4c57-b530-ec1653847856" target="_blank" rel="noopener">Forbes Technology Council</a>
+      </div>
     </div>
   </div>
   <div class="badge-row">
+    <a class="badge" href="#ventures">Ventures</a>
+    <a class="badge" href="/credentials/">Credentials</a>
     <a class="badge" href="/research/">Research &amp; Papers</a>
     <a class="badge" href="/research/patents/">Patents &amp; IP</a>
     <a class="badge" href="/projects/">Open Source</a>
@@ -41,7 +53,7 @@ import { upcomingTalks } from '../data/talks';
   ))}
 </div>
 
-<p class="cmd" style="margin: 0 0 10px;"><span class="p">$</span><span class="c">ls ~/ventures</span></p>
+<p id="ventures" class="cmd" style="margin: 0 0 10px;"><span class="p">$</span><span class="c">ls ~/ventures</span></p>
 <div class="card accent-teal">
   {profile.ventures.map((v) => (
     <EntryRow
