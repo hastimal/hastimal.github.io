@@ -1,120 +1,95 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { profile } from '../data/profile';
+import { patents } from '../data/publications';
+import { upstreamContributions } from '../data/projects';
+import { upcomingTalks } from '../data/talks';
 ---
-<BaseLayout title="Hastimal Jangid — Cloud x Data x AI">
+<BaseLayout title="Hastimal Jangid — Google Cloud × Agentic AI × Research">
 <p class="page-eyebrow">$ cat ~/README.md</p>
 <div class="card">
   <p class="cmd"><span class="p">$</span><span class="c">whoami</span></p>
   <div class="hero-flex">
-    <img class="avatar" src="/avatar.jpg" alt="Portrait of Hastimal Jangid">
+    <img class="avatar" src="/avatar.jpg" alt="Portrait of Hastimal Jangid" />
     <div>
-      <p class="hero-name">Hastimal Jangid</p>
-      <p class="hero-role">Google Cloud × Agentic AI x Data x Research</p>
-      <p class="hero-bio">Cloud &amp; AI architect, researcher, builder, and speaker — working across Google Cloud, Agentic AI, LLMs, and production data platforms.</p>
+      <p class="hero-name">{profile.name}</p>
+      <p class="hero-role">{profile.headline}</p>
+      <p class="prose-muted" style="max-width: 60ch; color: var(--text);">{profile.longBio}</p>
     </div>
   </div>
   <div class="badge-row">
-    <a class="badge" href="/talks/">Talks</a>
-    <a class="badge" href="/projects/">Google Cloud work</a>
-    <a class="badge" href="/research/">Research</a>
+    <a class="badge" href="/research/">Research &amp; Papers</a>
+    <a class="badge" href="/research/patents/">Patents &amp; IP</a>
+    <a class="badge" href="/projects/">Open Source</a>
+    <a class="badge" href="/talks/">Talks &amp; Keynotes</a>
+    <a class="badge" href="/books/">Books</a>
     <a class="badge" href="https://github.com/hastimal" target="_blank" rel="noopener">GitHub &#8599;</a>
   </div>
 </div>
 
-<p class="cmd" style="margin: 0 0 10px;"><span class="p">$</span><span class="c">cat ~/what-i-do</span></p>
-<div class="card">
-  <div class="cols3">
-    <div>
-      <div class="section-label">Build</div>
-      <hr class="rule">
-      <ul class="plain">
-        <li>Google Cloud</li>
-        <li>Agentic AI</li>
-        <li>Gemini / Vertex AI</li>
-        <li>LLMs &amp; RAG</li>
-        <li>Open source</li>
-      </ul>
-    </div>
-    <div>
-      <div class="section-label">Research</div>
-      <hr class="rule">
-      <ul class="plain">
-        <li>Thesis / academic</li>
-        <li>IEEE research papers</li>
-        <li>AI / ML research</li>
-        <li>White papers</li>
-        <li>Healthcare &amp; biomedical AI</li>
-      </ul>
-    </div>
-    <div>
-      <div class="section-label">Share</div>
-      <hr class="rule">
-      <ul class="plain">
-        <li>Talks &amp; keynotes</li>
-        <li>Technical articles</li>
-        <li>Forbes columns</li>
-        <li>eBooks &amp; books</li>
-        <li>Open-source repos</li>
-      </ul>
-    </div>
-  </div>
+<p class="cmd" style="margin: 0 0 10px;"><span class="p">$</span><span class="c">stats --verified</span></p>
+<div class="stat-strip">
+  {profile.stats.map((s) => (
+    <a class="stat-tile" href={s.href}>
+      <p class="stat-value">{s.value}</p>
+      <p class="stat-label">{s.label}</p>
+    </a>
+  ))}
 </div>
 
-<p class="cmd" style="margin: 0 0 10px;"><span class="p">$</span><span class="c">ls ~/featured-contributions</span></p>
-<div class="card">
-  <div class="cols3">
-    <div>
-      <div class="section-label">Speaking</div>
-      <hr class="rule">
-      <ul class="plain">
-        <li>AWS Day Tulsa</li>
-        <li>AI / LLM talks</li>
-        <li>Workshops</li>
-      </ul>
-      <p style="margin-top:10px;"><a href="/talks/">View talks &rarr;</a></p>
+<p class="cmd" style="margin: 0 0 10px;"><span class="p">$</span><span class="c">ls ~/ventures</span></p>
+<div class="cols" style="margin-bottom: 22px;">
+  {profile.ventures.map((v) => (
+    <div class="card accent-teal" style="margin-bottom: 0;">
+      <p class="entry-meta">{v.role}</p>
+      <p class="entry-title">{v.name}</p>
+      <p class="prose-muted">{v.summary}</p>
+      <p class="entry-tags">{v.tags.join(' · ')}</p>
+      <div class="entry-links">
+        <a href={v.url} target="_blank" rel="noopener">{v.linkLabel} &#8599;</a>
+      </div>
     </div>
-    <div>
-      <div class="section-label">Google Cloud</div>
-      <hr class="rule">
-      <ul class="plain">
-        <li>Enterprise RAG + ADK</li>
-        <li>Gemini + Vertex AI</li>
-        <li>Cloud Run AI SDK</li>
-      </ul>
-      <p style="margin-top:10px;"><a href="/projects/">View projects &rarr;</a></p>
-    </div>
-    <div>
-      <div class="section-label">Research</div>
-      <hr class="rule">
-      <ul class="plain">
-        <li>IEEE agentic AI</li>
-        <li>Multi-agent frameworks</li>
-        <li>UMKC thesis</li>
-      </ul>
-      <p style="margin-top:10px;"><a href="/research/">View research &rarr;</a></p>
-    </div>
-  </div>
+  ))}
 </div>
 
-<p class="cmd" style="margin: 0 0 10px;"><span class="p">$</span><span class="c">community --impact</span></p>
-<div class="card">
-  <div class="cols3">
-    <div>
-      <div class="section-label">Speaking</div>
-      <hr class="rule">
-      <p style="color:var(--muted); font-size:13px;">Conference, meetup, and workshop talks on Google Cloud and agentic AI.</p>
+<p class="cmd" style="margin: 0 0 10px;"><span class="p">$</span><span class="c">cat ~/intellectual-property</span></p>
+<div class="card accent-amber">
+  {patents.map((p) => (
+    <div class="entry">
+      <p class="entry-meta">{p.jurisdiction} &middot; {p.number} <span class="status-pill published">{p.status}</span></p>
+      <p class="entry-title">{p.title}</p>
+      <div class="entry-links">
+        <a href={p.url} target="_blank" rel="noopener">Official record &#8599;</a>
+      </div>
     </div>
-    <div>
-      <div class="section-label">Open source</div>
-      <hr class="rule">
-      <p style="color:var(--muted); font-size:13px;">Reference architectures on GitHub, built for others to fork and deploy.</p>
+  ))}
+  <p style="margin: 12px 0 0;"><a href="/research/patents/">View full IP page &rarr;</a></p>
+</div>
+
+<p class="cmd" style="margin: 0 0 10px;"><span class="p">$</span><span class="c">git log --upstream --limit=2</span></p>
+<div class="card accent-green">
+  {upstreamContributions.slice(0, 2).map((c) => (
+    <div class="entry">
+      <p class="entry-meta">{c.org} &middot; {c.date} <span class="status-pill published">{c.status}</span></p>
+      <p class="entry-title">{c.title}</p>
+      <p class="prose-muted">{c.summary}</p>
+      <div class="entry-links">
+        <a href={c.url} target="_blank" rel="noopener">View PR &#8599;</a>
+      </div>
     </div>
-    <div>
-      <div class="section-label">Writing</div>
-      <hr class="rule">
-      <p style="color:var(--muted); font-size:13px;">Technical articles on Google Cloud, agentic AI, and AI search.</p>
+  ))}
+  <p style="margin: 12px 0 0;"><a href="/projects/">Explore all open-source work &rarr;</a></p>
+</div>
+
+<p class="cmd" style="margin: 0 0 10px;"><span class="p">$</span><span class="c">ls ~/talks --upcoming --limit=3</span></p>
+<div class="card accent-purple">
+  {upcomingTalks.slice(-3).reverse().map((t) => (
+    <div class="entry">
+      <p class="entry-meta">{t.date} &middot; {t.organizer} &middot; {t.location}</p>
+      <p class="entry-title">{t.title}</p>
+      {t.url && <div class="entry-links"><a href={t.url} target="_blank" rel="noopener">Event details &#8599;</a></div>}
     </div>
-  </div>
-  <p style="margin-top:6px;"><a href="/community/">Explore community &rarr;</a></p>
+  ))}
+  <p style="margin: 12px 0 0;"><a href="/talks/">View all talks &amp; keynotes &rarr;</a></p>
 </div>
 </BaseLayout>

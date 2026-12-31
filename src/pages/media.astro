@@ -1,0 +1,34 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { mediaAppearances } from '../data/talks';
+import { editorialPress } from '../data/press';
+---
+<BaseLayout title="Media — Hastimal Jangid">
+<p class="page-eyebrow">$ ls ~/media</p>
+<h1 class="page-title">Media &amp; Interviews</h1>
+<p class="page-sub">Broadcast TV interviews, video conversations, and editorial media appearances.</p>
+
+<div class="card accent-teal">
+  <div class="section-label">TV, Video &amp; News Appearances ({mediaAppearances.length})</div>
+  <hr class="rule" />
+  {mediaAppearances.map((m) => (
+    <div class="entry">
+      <p class="entry-meta">{m.date} &middot; {m.outlet} &middot; {m.type}</p>
+      <p class="entry-title"><a href={m.url} target="_blank" rel="noopener">{m.title} &#8599;</a></p>
+    </div>
+  ))}
+</div>
+
+<div class="card">
+  <div class="section-label">Editorial Quotations &amp; Mentions ({editorialPress.length})</div>
+  <hr class="rule" />
+  {editorialPress.map((p) => (
+    <div class="entry">
+      <p class="entry-meta">{p.date} &middot; {p.outlet} &middot; {p.type}</p>
+      <p class="entry-title"><a href={p.url} target="_blank" rel="noopener">{p.title} &#8599;</a></p>
+    </div>
+  ))}
+</div>
+
+<p class="note">For Forbes &amp; Senior Executive expert panel contributions, see <a href="/contributions/">~/contributions</a>.</p>
+</BaseLayout>

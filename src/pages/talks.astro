@@ -1,80 +1,75 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { upcomingTalks, completedTalks2026 } from '../data/talks';
+
+const categories = [
+  { key: 'all', label: 'All' },
+  { key: 'keynote', label: 'Keynotes' },
+  { key: 'gdg', label: 'DevFest & GDG' },
+  { key: 'conference', label: 'Conferences & Meetups' },
+  { key: 'academic', label: 'Academic / IEEE' },
+];
 ---
 <BaseLayout title="Talks — Hastimal Jangid">
-<p class="page-eyebrow">$ ls ~/talks --2026</p>
-<h1 class="page-title">Talks</h1>
-<p class="page-sub">Where I show up to talk shop — conferences, workshops, and a few recordings worth watching.</p>
+<p class="page-eyebrow">$ ls ~/talks</p>
+<h1 class="page-title">Talks &amp; Keynotes</h1>
+<p class="page-sub">International keynotes, DevFests, GDG workshops, AWS, CNCF, and academic talks. For TV/press interviews, see <a href="/media/">~/media</a>.</p>
 
-<div class="cols">
-  <div>
-    <div class="section-label">Manual Entries</div>
-    <div class="card">
-      <div class="entry">
-        <p class="entry-meta">2026 &middot; Conference talk</p>
-        <p class="entry-title">AWS Day Tulsa</p>
-        <p class="entry-tags">AI search &middot; LLMs &middot; cloud</p>
-        <p style="color:var(--text); font-size:13px; margin: 0 0 8px;">"AI Search: How LLMs Find Answers" — building multi-cloud enterprise search systems.</p>
-        <div class="entry-links">
-          <span class="pending">[ Video — pending ] [ Slides — pending ]</span>
-        </div>
-      </div>
-
-      <div class="entry">
-        <p class="entry-meta">2026 &middot; Technical talk</p>
-        <p class="entry-title">Agentic AI vs. Generative AI Architectures</p>
-        <p class="entry-tags">Agents &middot; Gemini &middot; architecture</p>
-        <div class="entry-links">
-          <span class="pending">[ Event page — pending ] [ Slides — pending ]</span>
-        </div>
-      </div>
-
-      <div class="entry">
-        <p class="entry-meta">2026 &middot; Recorded talk</p>
-        <p class="entry-title">Video &middot; title pending</p>
-        <div class="entry-links">
-          <a href="https://youtu.be/CKbucqOzy_0" target="_blank" rel="noopener">Watch &#8599;</a>
-        </div>
-      </div>
-
-      <div class="entry">
-        <p class="entry-meta">2026 &middot; Recorded talk</p>
-        <p class="entry-title">Video &middot; title pending</p>
-        <div class="entry-links">
-          <a href="https://youtu.be/H5OqtMlefKw" target="_blank" rel="noopener">Watch &#8599;</a>
-        </div>
-      </div>
-
-      <div class="entry">
-        <p class="entry-meta">2026 &middot; Interview</p>
-        <p class="entry-title">Video interview</p>
-        <div class="entry-links">
-          <a href="https://youtu.be/VV7SoQNF0LI" target="_blank" rel="noopener">Watch &#8599;</a>
-        </div>
-      </div>
-
-      <div class="entry">
-        <p class="entry-meta">Ongoing</p>
-        <p class="entry-title">Workshops</p>
-        <ul class="plain">
-          <li>Google Cloud</li>
-          <li>Agentic AI</li>
-          <li>LLMs / RAG</li>
-        </ul>
-      </div>
-
-      <div class="entry">
-        <p class="entry-meta">Coming soon</p>
-        <p class="entry-title">Podcasts &amp; interviews</p>
-      </div>
+<div class="card accent-purple">
+  <div class="section-label">Upcoming 2027 ({upcomingTalks.length})</div>
+  <hr class="rule" />
+  {upcomingTalks.map((t) => (
+    <div class="entry">
+      <p class="entry-meta">{t.date} &middot; {t.organizer} &middot; {t.location} {t.status && <span class="status-pill">{t.status}</span>}</p>
+      <p class="entry-title">{t.title}</p>
+      <p class="entry-tags">{t.role}</p>
+      {t.url && <div class="entry-links"><a href={t.url} target="_blank" rel="noopener">Event link &#8599;</a></div>}
     </div>
+  ))}
+</div>
+
+<div class="card">
+  <div class="section-label">2026 Completed Engagements ({completedTalks2026.length})</div>
+  <hr class="rule" />
+  <div class="tag-filter-bar" id="talk-filters">
+    {categories.map((c, i) => (
+      <button class={`tag-filter-btn ${i === 0 ? 'active' : ''}`} data-cat={c.key}>{c.label}</button>
+    ))}
   </div>
 
-  <div>
-    <div class="section-label">Sessionize Talks</div>
-    <div class="card">
-      <script type="text/javascript" src="https://sessionize.com/api/speaker/sessions/gqsbxcs1qe/0x0x3fb393x"></script>
-    </div>
+  <div id="talks-list">
+    {completedTalks2026.map((t) => (
+      <div class="entry" data-cat={t.category}>
+        <p class="entry-meta">{t.date} &middot; {t.organizer} &middot; {t.location}</p>
+        <p class="entry-title">{t.title}</p>
+        <p class="entry-tags">{t.role}</p>
+        <div class="entry-links">
+          {t.videoUrl && <a href={t.videoUrl} target="_blank" rel="noopener">Watch video &#8599;</a>}
+          {t.url && <a href={t.url} target="_blank" rel="noopener">Event page &#8599;</a>}
+        </div>
+      </div>
+    ))}
   </div>
 </div>
+
+<div class="card accent-teal">
+  <div class="section-label">Live Sessionize Feed</div>
+  <hr class="rule" />
+  <script type="text/javascript" src="https://sessionize.com/api/speaker/sessions/gqsbxcs1qe/0x0x3fb393x"></script>
+</div>
+
+<script is:inline>
+  const tBtns = document.querySelectorAll('#talk-filters .tag-filter-btn');
+  const tItems = document.querySelectorAll('#talks-list .entry');
+  tBtns.forEach((b) => {
+    b.addEventListener('click', () => {
+      tBtns.forEach((x) => x.classList.remove('active'));
+      b.classList.add('active');
+      const cat = b.dataset.cat || 'all';
+      tItems.forEach((el) => {
+        el.style.display = cat === 'all' || el.dataset.cat === cat ? '' : 'none';
+      });
+    });
+  });
+</script>
 </BaseLayout>

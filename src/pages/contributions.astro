@@ -1,53 +1,77 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { editorialPress, expertPanels, executiveProfiles } from '../data/press';
+
+const outlets = ['All', 'Forbes', 'Senior Executive'];
 ---
 <BaseLayout title="Contributions — Hastimal Jangid">
 <p class="page-eyebrow">$ ls ~/contributions</p>
-<h1 class="page-title">Contributions</h1>
-<p class="page-sub">Press features and profiles written by others — where I'm the subject or source, not the author.</p>
+<h1 class="page-title">Expert Contributions &amp; Press</h1>
+<p class="page-sub">Editorial press coverage, expert panels, and executive profiles. For open-source code contributions, see <a href="/projects/">~/projects</a>; for broadcast interviews, see <a href="/media/">~/media</a>.</p>
+
+<div class="card accent-teal">
+  <div class="section-label">Editorial Press &amp; Quotations ({editorialPress.length})</div>
+  <hr class="rule" />
+  {editorialPress.map((p) => (
+    <div class="entry">
+      <p class="entry-meta">{p.date} &middot; {p.outlet} &middot; {p.type}</p>
+      <p class="entry-title"><a href={p.url} target="_blank" rel="noopener">{p.title} &#8599;</a></p>
+    </div>
+  ))}
+</div>
 
 <div class="card">
-  <div class="section-label">Press &amp; features</div>
-  <hr class="rule">
-  <div class="entry">
-    <p class="entry-meta">Aug 2025 &middot; Adgully</p>
-    <p class="entry-title">When AI Gets Your Brand Wrong: Why India's Next Reputation Crisis May Be Algorithmic</p>
-    <div class="entry-links">
-      <a href="https://www.adgully.com/post/18368/when-ai-gets-your-brand-wrong-why-indias-next-reputation-crisis-may-be-algorithmic" target="_blank" rel="noopener">Read &#8599;</a>
-    </div>
+  <div class="section-label">Expert Panels ({expertPanels.length})</div>
+  <hr class="rule" />
+  <input class="search-input" type="search" id="panel-search" placeholder="Search expert panels..." aria-label="Search expert panels" />
+  <div class="tag-filter-bar" id="panel-filters">
+    {outlets.map((o, i) => (
+      <button class={`tag-filter-btn ${i === 0 ? 'active' : ''}`} data-outlet={o}>{o}</button>
+    ))}
   </div>
-  <div class="entry">
-    <p class="entry-meta">2026 &middot; Senior Executive</p>
-    <p class="entry-title">Data Engineering Capabilities Drive AI Business Value</p>
-    <div class="entry-links">
-      <a href="https://seniorexecutive.com/data-engineering-capabilities-drive-ai-business-value/" target="_blank" rel="noopener">Read &#8599;</a>
-    </div>
-  </div>
-  <div class="entry">
-    <p class="entry-meta">2026 &middot; USA Today</p>
-    <p class="entry-title">Coozmoo Digital Solutions Earns Framer Pro Expert Status</p>
-    <div class="entry-links">
-      <a href="https://www.usatoday.com/press-release/story/35542/coozmoo-digital-solutions-earns-framer-pro-expert-status/" target="_blank" rel="noopener">Read &#8599;</a>
-    </div>
-  </div>
-
-  <div class="section-label">Profiles</div>
-  <hr class="rule">
-  <div class="entry">
-    <p class="entry-title">Co-founder, RankRabbit AI</p>
-    <p class="entry-tags">Senior Executive profile</p>
-    <div class="entry-links">
-      <a href="https://seniorexecutive.com/profile/Hastimal-Jangid-Co-founder-RankRabbit-AI/670b0743-5314-4890-a1be-15db87442d6d" target="_blank" rel="noopener">View profile &#8599;</a>
-    </div>
-  </div>
-  <div class="entry">
-    <p class="entry-title">Co-founder, Coozmoo Digital Solutions</p>
-    <p class="entry-tags">Senior Executive profile</p>
-    <div class="entry-links">
-      <a href="https://seniorexecutive.com/profile/Hastimal-Jangid-Co-founder-Coozmoo-Digital-Solutions/a8323891-5664-4290-94e8-8651ab424044" target="_blank" rel="noopener">View profile &#8599;</a>
-    </div>
+  <div id="panel-list">
+    {expertPanels.map((p) => (
+      <div class="entry" data-outlet={p.outlet} data-search={`${p.title} ${p.outlet}`.toLowerCase()}>
+        <p class="entry-meta">{p.date} &middot; {p.outlet}</p>
+        <p class="entry-title"><a href={p.url} target="_blank" rel="noopener">{p.title} &#8599;</a></p>
+      </div>
+    ))}
   </div>
 </div>
 
-<p class="note">Talks, recorded interviews, and video appearances live on <a href="/talks/">~/talks</a> instead — this page is for written press coverage only, to avoid listing the same thing twice.</p>
+<div class="card accent-purple">
+  <div class="section-label">Official Profiles ({executiveProfiles.length})</div>
+  <hr class="rule" />
+  {executiveProfiles.map((p) => (
+    <div class="entry">
+      <p class="entry-meta">{p.outlet}</p>
+      <p class="entry-title"><a href={p.url} target="_blank" rel="noopener">{p.title} &#8599;</a></p>
+    </div>
+  ))}
+</div>
+
+<script is:inline>
+  const pBtns = document.querySelectorAll('#panel-filters .tag-filter-btn');
+  const pSearch = document.getElementById('panel-search');
+  const pItems = document.querySelectorAll('#panel-list .entry');
+  let activeOutlet = 'All';
+
+  function filterPanels() {
+    const q = (pSearch ? pSearch.value : '').trim().toLowerCase();
+    pItems.forEach((el) => {
+      const mO = activeOutlet === 'All' || el.dataset.outlet === activeOutlet;
+      const mQ = !q || (el.dataset.search || '').includes(q);
+      el.style.display = mO && mQ ? '' : 'none';
+    });
+  }
+  pBtns.forEach((b) => {
+    b.addEventListener('click', () => {
+      pBtns.forEach((x) => x.classList.remove('active'));
+      b.classList.add('active');
+      activeOutlet = b.dataset.outlet || 'All';
+      filterPanels();
+    });
+  });
+  if (pSearch) pSearch.addEventListener('input', filterPanels);
+</script>
 </BaseLayout>
