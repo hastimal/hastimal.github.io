@@ -31,7 +31,7 @@ import { upcomingTalks } from '../data/talks';
   </div>
 </div>
 
-<p class="cmd" style="margin: 0 0 10px;"><span class="p">$</span><span class="c">stats --verified</span></p>
+<p class="cmd" style="margin: 0 0 10px;"><span class="p">$</span><span class="c">cat ~/stats</span></p>
 <div class="stat-strip">
   {profile.stats.map((s) => (
     <a class="stat-tile" href={s.href}>
@@ -70,7 +70,7 @@ import { upcomingTalks } from '../data/talks';
   <p style="margin: 10px 0 0;"><a href="/research/patents/">View full IP page &rarr;</a></p>
 </div>
 
-<p class="cmd" style="margin: 0 0 10px;"><span class="p">$</span><span class="c">git log --upstream --limit=2</span></p>
+<p class="cmd" style="margin: 0 0 10px;"><span class="p">$</span><span class="c">git log -n 2 --oneline ~/projects</span></p>
 <div class="card accent-green">
   {upstreamContributions.slice(0, 2).map((c) => (
     <EntryRow
@@ -86,7 +86,7 @@ import { upcomingTalks } from '../data/talks';
   <p style="margin: 10px 0 0;"><a href="/projects/">Explore all open-source work &rarr;</a></p>
 </div>
 
-<p class="cmd" style="margin: 0 0 10px;"><span class="p">$</span><span class="c">ls ~/talks --upcoming --limit=3</span></p>
+<p class="cmd" style="margin: 0 0 10px;"><span class="p">$</span><span class="c">ls ~/talks/upcoming | head -n 3</span></p>
 <div class="card accent-purple">
   {upcomingTalks.slice(-3).reverse().map((t) => (
     <EntryRow
