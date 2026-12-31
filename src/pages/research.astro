@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import EntryRow from '../components/EntryRow.astro';
+import { highlightAuthor } from '../utils/highlightAuthor';
 import {
   patents,
   thesis,
@@ -61,7 +62,7 @@ import {
       icon="paper"
       meta={`${p.date} · ${p.venue}`}
       title={p.title}
-      subtitle={p.authors}
+      subtitleHtml={highlightAuthor(p.authors)}
       tags={p.doi ? `DOI: ${p.doi}` : undefined}
       status="Published"
       statusVariant="published"
@@ -79,7 +80,7 @@ import {
       meta={p.date}
       title={p.title}
       tags={p.doi ? `${p.venue} · DOI: ${p.doi}` : p.venue}
-      subtitle={p.authors}
+      subtitleHtml={highlightAuthor(p.authors)}
       status="Published"
       statusVariant="published"
       links={[{ label: 'IGI Global', href: p.url }]}
@@ -96,7 +97,7 @@ import {
       meta={`${p.date} · ${p.location}`}
       title={p.title}
       tags={p.venue}
-      subtitle={p.authors}
+      subtitleHtml={highlightAuthor(p.authors)}
       status="IEEE Xplore"
       statusVariant="published"
       links={[{ label: 'IEEE Xplore', href: p.url }]}

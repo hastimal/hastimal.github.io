@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import EntryRow from '../../components/EntryRow.astro';
+import { highlightAuthor } from '../../utils/highlightAuthor';
 import { patents } from '../../data/publications';
 ---
 <BaseLayout title="Patents & Intellectual Property — Hastimal Jangid">
@@ -15,7 +16,7 @@ import { patents } from '../../data/publications';
       meta={`${p.jurisdiction} · ${p.number}`}
       title={p.title}
       tags={`Filing date: ${p.filingDate} · Application: ${p.application}`}
-      subtitle={`Inventors: ${p.inventors}`}
+      subtitleHtml={highlightAuthor(`Inventors: ${p.inventors}`)}
       status={p.status}
       statusVariant="published"
       links={[{ label: 'Official record', href: p.url }]}

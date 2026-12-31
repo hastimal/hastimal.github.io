@@ -587,3 +587,4 @@ nav.paths a {
 }
 .expertise-links a { font-size: 12px; text-decoration: none; }
 .expertise-links a:hover { text-decoration: underline; }
+.author-self { color: var(--accent-teal); font-weight: 700; }

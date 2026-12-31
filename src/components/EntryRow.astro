@@ -11,6 +11,7 @@ interface Props {
   href?: string;
   meta?: string;
   subtitle?: string;
+  subtitleHtml?: string;
   tags?: string;
   role?: string;
   status?: string;
@@ -25,6 +26,7 @@ const {
   href,
   meta,
   subtitle,
+  subtitleHtml,
   tags,
   role,
   status,
@@ -62,7 +64,7 @@ const iconSvg = icons[icon] || icons.article;
       {href ? <a href={href} target={href.startsWith('http') ? '_blank' : undefined} rel={href.startsWith('http') ? 'noopener' : undefined}>{title}</a> : title}
     </p>
     {tags && <p class="entry-row-tags">{tags}</p>}
-    {subtitle && <p class="entry-row-sub">{subtitle}</p>}
+    {subtitleHtml ? <p class="entry-row-sub" set:html={subtitleHtml} /> : subtitle && <p class="entry-row-sub">{subtitle}</p>}
   </div>
 
   {(role || status || links.length > 0) && (
