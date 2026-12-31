@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import ChatWidget from '../components/ChatWidget.astro';
 import { profile } from '../data/profile';
+import { siteMeta } from '../utils/siteMeta';
 
 interface Props {
   title?: string;
@@ -70,6 +71,7 @@ const jsonLd = {
       url: canonicalUrl,
       name: title,
       description,
+      dateModified: siteMeta.lastUpdatedDate,
       mainEntity: { '@id': 'https://hastimal.com/#person' },
     },
   ],
@@ -154,16 +156,19 @@ const jsonLd = {
       </main>
 
       <footer class="site-footer">
-        <span>&copy; 2026 Hastimal Jangid</span>
+        <span class="footer-meta">
+          <span>&copy; 2026 Hastimal Jangid</span>
+          <span class="footer-status" title={`Source commit ${siteMeta.lastUpdatedCommit}`}>
+            <span class="status-dot" aria-hidden="true"></span>
+            Last updated: {siteMeta.lastUpdatedLabel}
+          </span>
+        </span>
         <span class="links">
           {profile.socials.map((s) => (
             <a href={s.href} target="_blank" rel="noopener">{s.label} &#8599;</a>
           ))}
-          <a href="/llms.txt">llms.txt</a>
-          <a href="/agents.md">agents.md</a>
-          <a href="/data/knowledge.json">knowledge.json</a>
-          <a href="/openapi.json">openapi.json</a>
           <a href="/agent/">AI / MCP</a>
+          <a href="/llms.txt">llms.txt</a>
         </span>
       </footer>
     </div>
