@@ -304,7 +304,7 @@ ul.plain li.muted { color: var(--muted); }
 .hero-quick-links a:hover { color: var(--accent-blue); text-decoration: underline; text-underline-offset: 3px; }
 .hero-carousel {
   width: 100%;
-  max-width: 310px;
+  max-width: 100%;
   overflow: hidden;
 }
 .hero-carousel:focus-visible {
@@ -325,12 +325,14 @@ ul.plain li.muted { color: var(--muted); }
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transition: opacity 400ms ease, visibility 400ms ease;
+  background: var(--card);
+  transition: opacity 400ms ease;
 }
 .carousel-slide.is-active {
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
+  z-index: 1;
 }
 @media (prefers-reduced-motion: reduce) {
   .carousel-slide { transition: none; }
@@ -340,7 +342,7 @@ ul.plain li.muted { color: var(--muted); }
   align-items: center;
   justify-content: center;
   width: 100%;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 4 / 5;
   border-radius: 8px;
   overflow: hidden;
   border: 1px solid var(--border);
