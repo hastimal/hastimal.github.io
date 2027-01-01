@@ -1,0 +1,147 @@
+---
+export interface CommunityPhoto {
+  src: string;
+  caption: string;
+  alt: string;
+}
+
+interface Props {
+  photos: CommunityPhoto[];
+  title?: string;
+  subtitle?: string;
+}
+
+const {
+  photos,
+  title = 'Community in Action',
+  subtitle = 'Building communities. Empowering people.',
+} = Astro.props;
+
+const total = String(photos.length).padStart(2, '0');
+---
+<aside class="cc-wrap" data-community-carousel aria-label={title} tabindex="0">
+  <div class="cc-header">
+    <p class="cc-title">{title}</p>
+    <p class="cc-subtitle">{subtitle}</p>
+  </div>
+  <div class="cc-stage">
+    {photos.map((photo, index) => (
+      <figure
+        class={`cc-slide${index === 0 ? ' is-active' : ''}`}
+        data-cc-slide={index}
+        aria-hidden={index === 0 ? 'false' : 'true'}
+      >
+        <div class="cc-frame">
+          <img
+            src={photo.src}
+            alt={photo.alt}
+            loading={index === 0 ? 'eager' : 'lazy'}
+            decoding={index === 0 ? 'sync' : 'async'}
+          />
+        </div>
+        <figcaption class="cc-caption">{photo.caption}</figcaption>
+      </figure>
+    ))}
+  </div>
+  <div class="cc-controls">
+    <div class="cc-btn-group">
+      <button type="button" class="cc-btn" data-cc-prev aria-label="Previous community photo">&#8249;</button>
+      <button type="button" class="cc-btn" data-cc-toggle aria-label="Pause auto-rotation" aria-pressed="false">&#10074;&#10074;</button>
+      <button type="button" class="cc-btn" data-cc-next aria-label="Next community photo">&#8250;</button>
+    </div>
+    <span class="cc-counter" data-cc-counter aria-live="polite">01 / {total}</span>
+  </div>
+</aside>
+
+<script is:inline>
+  document.querySelectorAll('[data-community-carousel]').forEach((root) => {
+    const slides = Array.from(root.querySelectorAll('[data-cc-slide]'));
+    const counter = root.querySelector('[data-cc-counter]');
+    const prevBtn = root.querySelector('[data-cc-prev]');
+    const nextBtn = root.querySelector('[data-cc-next]');
+    const toggleBtn = root.querySelector('[data-cc-toggle]');
+    if (slides.length <= 1) return;
+
+    const INTERVAL_MS = 4000;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const totalStr = String(slides.length).padStart(2, '0');
+    let current = 0;
+    let timer = null;
+    let userPaused = reducedMotion;
+    let hoverPaused = false;
+
+    function updateToggleUi() {
+      if (!toggleBtn) return;
+      toggleBtn.textContent = userPaused ? '\u25B6' : '\u275A\u275A';
+      toggleBtn.setAttribute('aria-label', userPaused ? 'Play auto-rotation' : 'Pause auto-rotation');
+      toggleBtn.setAttribute('aria-pressed', String(userPaused));
+    }
+
+    function preloadNext(idx) {
+      const nextImg = slides[(idx + 1) % slides.length]?.querySelector('img');
+      const src = nextImg?.getAttribute('src');
+      if (src) {
+        const pre = new Image();
+        pre.src = src;
+      }
+    }
+
+    function show(index) {
+      current = (index + slides.length) % slides.length;
+      slides.forEach((s, i) => {
+        const active = i === current;
+        s.classList.toggle('is-active', active);
+        s.setAttribute('aria-hidden', active ? 'false' : 'true');
+      });
+      if (counter) counter.textContent = `${String(current + 1).padStart(2, '0')} / ${totalStr}`;
+      preloadNext(current);
+    }
+
+    function stopAuto() {
+      if (timer) {
+        clearInterval(timer);
+        timer = null;
+      }
+    }
+
+    function startAuto() {
+      stopAuto();
+      if (userPaused || hoverPaused) return;
+      timer = setInterval(() => show(current + 1), INTERVAL_MS);
+    }
+
+    prevBtn?.addEventListener('click', () => { show(current - 1); startAuto(); });
+    nextBtn?.addEventListener('click', () => { show(current + 1); startAuto(); });
+    toggleBtn?.addEventListener('click', () => {
+      userPaused = !userPaused;
+      updateToggleUi();
+      if (userPaused) stopAuto();
+      else startAuto();
+    });
+
+    root.addEventListener('mouseenter', () => { hoverPaused = true; stopAuto(); });
+    root.addEventListener('mouseleave', () => { hoverPaused = false; startAuto(); });
+    root.addEventListener('focusin', () => { hoverPaused = true; stopAuto(); });
+    root.addEventListener('focusout', () => { hoverPaused = false; startAuto(); });
+
+    root.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') { show(current - 1); startAuto(); }
+      if (e.key === 'ArrowRight') { show(current + 1); startAuto(); }
+    });
+
+    let touchStartX = 0;
+    root.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0]?.clientX ?? 0;
+      stopAuto();
+    }, { passive: true });
+    root.addEventListener('touchend', (e) => {
+      const dx = (e.changedTouches[0]?.clientX ?? 0) - touchStartX;
+      if (Math.abs(dx) > 40) show(dx < 0 ? current + 1 : current - 1);
+      startAuto();
+    }, { passive: true });
+
+    updateToggleUi();
+    preloadNext(0);
+    startAuto();
+  });
+</script>

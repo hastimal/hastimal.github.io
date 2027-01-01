@@ -1,9 +1,48 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import EntryRow from '../components/EntryRow.astro';
+import CommunityCarousel from '../components/CommunityCarousel.astro';
 import { profile } from '../data/profile';
 import { communityLeadership } from '../data/community';
 import { thesis } from '../data/publications';
+
+const communityPhotos = [
+  {
+    src: '/images/community-photos/01-developer-community-group.webp',
+    caption: 'Developer community group gathering',
+    alt: 'Hastimal Jangid with a developer community group',
+  },
+  {
+    src: '/images/community-photos/06-developer-community-group-gathering.webp',
+    caption: 'Community builders and engineers connecting',
+    alt: 'Developer community group gathering and networking',
+  },
+  {
+    src: '/images/community-photos/10-innovation-community-connections.webp',
+    caption: 'Innovation and technology community connections',
+    alt: 'Technology and innovation community connections',
+  },
+  {
+    src: '/images/community-photos/05-healthcare-ai-forum-connections.webp',
+    caption: 'Healthcare AI forum connections',
+    alt: 'Connecting with peers at a healthcare AI forum',
+  },
+  {
+    src: '/images/community-photos/15-professional-networking-gathering.webp',
+    caption: 'Professional networking gathering',
+    alt: 'Professionals networking at a technology community gathering',
+  },
+  {
+    src: '/images/community-photos/16-community-dinner-connections.webp',
+    caption: 'Community dinner and conversations',
+    alt: 'Community dinner with technology peers and organizers',
+  },
+  {
+    src: '/images/community-photos/17-community-social-gathering.webp',
+    caption: 'Community social gathering',
+    alt: 'Technology community social gathering',
+  },
+];
 
 const pillars = [
   {
@@ -34,65 +73,62 @@ const pillars = [
 ---
 <BaseLayout
   title="About Hastimal Jangid | Technology Leadership & Innovation"
-  description="Background, entrepreneurial ventures, community leadership, and six pillars of work across AI Entrepreneurship, Technology Leadership, Research & Innovation."
+  description="I build AI-powered businesses, advance applied research, and help technology communities grow through knowledge sharing, mentorship, and open-source innovation."
 >
 <p class="page-eyebrow">$ cat ~/about_me.txt</p>
-<h1 class="page-title">About</h1>
-<p class="page-sub">AI entrepreneur, technology leader, researcher, inventor, author, international speaker, and open-source contributor.</p>
+<h1 class="page-title">About Me</h1>
+<p class="page-sub">I build AI-powered businesses, advance applied research, and help technology communities grow through knowledge sharing, mentorship, and open-source innovation.</p>
 
 <div class="card">
   <p class="cmd"><span class="p">$</span><span class="c">whoami</span></p>
   <div class="about-header">
     <p class="about-name">{profile.name}</p>
-    <p class="about-tagline">{profile.tagline}</p>
+    <p class="about-tagline">AI Entrepreneur × Researcher × Inventor × Community Builder</p>
   </div>
 
-  <div class="about-sections">
-    <section class="about-section">
-      <h2 class="about-heading">Professional Background</h2>
-      <p>
-        Hastimal Jangid is an AI entrepreneur, <strong>technology leader</strong>, and researcher with over
-        <strong>15 years of experience</strong> spanning <strong>FinTech</strong>, financial services, enterprise
-        analytics, and multi-cloud architecture. His career includes enterprise technology and architecture roles at
-        <strong>Envestnet</strong> and <strong>WebMason Analytics</strong>, where he evolved from building financial
-        data platforms to designing scalable cloud infrastructure and production-grade AI systems.
-      </p>
-    </section>
+  <div class="about-whoami-grid">
+    <div class="about-sections">
+      <section class="about-section">
+        <h2 class="about-heading">Professional Journey</h2>
+        <p>
+          With over <strong>15 years of experience</strong> spanning academia, financial technology, data engineering
+          and cloud architecture, my journey has evolved from building enterprise systems to developing intelligent AI
+          solutions.
+        </p>
+      </section>
 
-    <section class="about-section">
-      <h2 class="about-heading">Entrepreneurship &amp; Technology Leadership</h2>
-      <p>
-        As co-founder of{' '}
-        <a href={profile.ventures[0].website} target="_blank" rel="noopener">RankRabbit AI</a> and{' '}
-        <a href={profile.ventures[1].website} target="_blank" rel="noopener">Coozmoo Digital Solutions</a>,
-        he builds <strong>intelligent growth agents</strong>, AI-powered discovery platforms, and enterprise AI systems.
-        His work bridges business growth and deep engineering across agentic AI, data engineering, cloud-native
-        observability, and AI governance.
-      </p>
-    </section>
+      <section class="about-section">
+        <h2 class="about-heading">Entrepreneurship &amp; Innovation</h2>
+        <p>
+          As co-founder of{' '}
+          <a href={profile.ventures[0].website} target="_blank" rel="noopener">RankRabbit AI</a> and{' '}
+          <a href={profile.ventures[1].website} target="_blank" rel="noopener">Coozmoo Digital Solutions</a>,
+          I focus on building <strong>intelligent growth agents</strong>, AI-powered discovery platforms and scalable
+          enterprise technologies.
+        </p>
+      </section>
 
-    <section class="about-section">
-      <h2 class="about-heading">Education &amp; Research</h2>
-      <p>
-        He holds a Master's degree from the <strong>University of Missouri–Kansas City (UMKC)</strong>, where his
-        graduate thesis,{' '}
-        <a href={thesis.url} target="_blank" rel="noopener">{thesis.title} &#8599;</a>,
-        laid the foundation for his applied research in distributed systems, semantic data, and scalable computing.
-        He has authored peer-reviewed IEEE conference papers, journal articles, and IGI Global book chapters alongside
-        his forthcoming BPB technical books.
-      </p>
-    </section>
+      <section class="about-section">
+        <h2 class="about-heading">Research &amp; Applied Science</h2>
+        <p>
+          My research spans agentic AI, distributed computing, healthcare AI and responsible AI systems. I contribute
+          through academic publications (including my UMKC thesis,{' '}
+          <a href={thesis.url} target="_blank" rel="noopener">{thesis.title} &#8599;</a>), patent filings, technical
+          books and open-source development.
+        </p>
+      </section>
 
-    <section class="about-section">
-      <h2 class="about-heading">Innovation &amp; Community Leadership</h2>
-      <p>
-        Beyond entrepreneurship and research, he advances the global developer ecosystem through US and German patent
-        filings, upstream open-source contributions (including <code>google/adk-python</code>), international keynotes,
-        academic peer review, and hackathon judging. He holds the <strong>AWS Golden Jacket</strong> (all 12 AWS
-        certifications), is an <strong>IEEE Senior Member</strong>, and serves as a{' '}
-        <strong>Forbes Technology Council Member</strong>.
-      </p>
-    </section>
+      <section class="about-section">
+        <h2 class="about-heading">Community &amp; Knowledge Sharing</h2>
+        <p>
+          I believe technology grows stronger when knowledge is shared. Through developer communities, international
+          speaking engagements, workshops, hackathon judging and mentorship, I support the next generation of
+          technology innovators.
+        </p>
+      </section>
+    </div>
+
+    <CommunityCarousel photos={communityPhotos} />
   </div>
 
   <div class="section-label">Six Pillars</div>
