@@ -13,10 +13,17 @@ export const featuredCredentials = [
   },
   {
     title: 'IEEE Senior Member',
-    subtitle: 'April 2026',
+    subtitle: 'Member since 2025, elevated April 2026',
     provider: 'IEEE',
     url: 'https://ieeexplore.ieee.org/author/847083480198736',
     linkLabel: 'Profile',
+  },
+  {
+    title: 'Forbes Technology Council Member',
+    subtitle: 'Official Council Member · January 2026',
+    provider: 'Forbes Technology Council',
+    url: 'https://councils.forbes.com/profile/Hastimal-Jangid-Head-Cloud-Engineering-Automation-Coozmoo-Digital-Solutions-Inc/a2e359bd-867b-4c57-b530-ec1653847856',
+    linkLabel: 'Forbes Profile',
   },
 ];
 
@@ -88,6 +95,12 @@ export const earnedCertificationGroups: CertificationGroup[] = [
     ],
   },
   {
+    provider: 'Anthropic',
+    items: [
+      { name: 'Claude Certified Architect – Professional' },
+    ],
+  },
+  {
     provider: 'Other Providers',
     items: [
       { name: 'Databricks Certified Data Engineer Professional' },
@@ -99,10 +112,58 @@ export const earnedCertificationGroups: CertificationGroup[] = [
       { name: 'SnowPro® Specialty: Gen AI' },
       { name: 'HashiCorp Certified: Terraform Associate' },
       { name: 'GitHub Certified: Agentic AI Developer' },
-      { name: 'Claude Certified Architect – Professional' },
       { name: 'OGEA-103: TOGAF® Enterprise Architecture Combined Part 1 and Part 2 Exam' },
       { name: 'CPDHTS' },
     ],
+  },
+];
+
+export const credlyUrl = 'https://www.credly.com/users/hastimal-jangid/badges/credly';
+
+export const skillBadgeGroups = [
+  {
+    provider: 'Google Cloud Learning Badges',
+    count: 24,
+    summary: '24 verified Credly skill & learning badges covering Google Cloud architecture, Gemini, Vertex AI, data engineering, and security.',
+  },
+  {
+    provider: 'AWS Training Badges',
+    count: 3,
+    summary: '3 verified Credly AWS training badges plus 1 AWS Early Adopter recognition. (4 expired/renewed AWS records are excluded from active certification counts.)',
+  },
+  {
+    provider: 'MongoDB Learning Badge',
+    count: 1,
+    summary: '1 verified Credly MongoDB learning badge.',
+  },
+];
+
+export const totalSkillBadges = skillBadgeGroups.reduce((sum, g) => sum + g.count, 0);
+
+export const technicalSkillDomains = [
+  {
+    domain: 'Agentic AI & Generative AI',
+    skills: ['Gemini', 'Google ADK', 'Vertex AI', 'Gemma', 'Claude', 'Amazon Bedrock', 'Strands Agents', 'MCP', 'A2A', 'RAG', 'AI Evaluation'],
+  },
+  {
+    domain: 'Multi-Cloud Architecture',
+    skills: ['Google Cloud', 'AWS', 'Microsoft Azure', 'Serverless', 'Distributed Systems', 'TOGAF Enterprise Architecture', 'Cost Optimization'],
+  },
+  {
+    domain: 'Cloud-Native & Kubernetes',
+    skills: ['Kubernetes (CKA / CKAD / CKS)', 'Docker & Sandboxes', 'Cilium', 'Istio', 'Helm', 'Argo CD', 'Backstage', 'GitOps'],
+  },
+  {
+    domain: 'Data Engineering & Databases',
+    skills: ['Apache Spark', 'BigQuery', 'Databricks', 'Snowflake', 'MongoDB', 'Vector Databases', 'AI Search / GEO'],
+  },
+  {
+    domain: 'Security, Governance & Policy',
+    skills: ['Agent Governance', 'Kyverno', 'Cloud Security', 'Security Operations', 'Human-in-the-Loop Controls', 'AI Safety'],
+  },
+  {
+    domain: 'DevOps, IaC & Observability',
+    skills: ['Terraform', 'OpenTelemetry', 'Prometheus', 'Grafana', 'Tempo', 'CI/CD', 'Linux (LFCS)'],
   },
 ];
 
