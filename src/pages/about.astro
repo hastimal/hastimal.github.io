@@ -3,39 +3,107 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import EntryRow from '../components/EntryRow.astro';
 import { profile } from '../data/profile';
 import { communityLeadership } from '../data/community';
+import { thesis } from '../data/publications';
+
+const pillars = [
+  {
+    title: 'AI Entrepreneur',
+    desc: 'Co-Founder of RankRabbit AI & Coozmoo Digital Solutions, building intelligent growth agents and enterprise AI systems.',
+  },
+  {
+    title: 'Researcher',
+    desc: '16 IEEE papers, 3 journal articles, 3 IGI Global book chapters, and UMKC graduate thesis in distributed systems.',
+  },
+  {
+    title: 'Inventor',
+    desc: 'US patent application publication (US20260320633A1) and German DPMA utility model filing (DE 20 2026 102 997.1).',
+  },
+  {
+    title: 'Author',
+    desc: '2 forthcoming BPB technical books, verified eBook, and 39+ external articles across Forbes, AWS, DEV, and Medium.',
+  },
+  {
+    title: 'International Speaker',
+    desc: 'Keynotes and talks across DevFests, GDG chapters, AWS User Groups, CNCF, and international IEEE conferences.',
+  },
+  {
+    title: 'Open-Source Contributor',
+    desc: 'Merged upstream PRs (google/adk-python), active reviews (docker/mcp-gateway), and 12 licensed public AI/cloud labs.',
+  },
+];
 ---
 <BaseLayout
   title="About Hastimal Jangid | Technology Leadership & Innovation"
-  description="Background, entrepreneurial ventures, community leadership, and six pillars of work across AI & Cloud Architecture, Agentic AI, Research & Innovation."
+  description="Background, entrepreneurial ventures, community leadership, and six pillars of work across AI Entrepreneurship, Technology Leadership, Research & Innovation."
 >
 <p class="page-eyebrow">$ cat ~/about_me.txt</p>
 <h1 class="page-title">About</h1>
-<p class="page-sub">AI entrepreneur, cloud &amp; AI architect, researcher, inventor, author, international speaker, and open-source contributor.</p>
+<p class="page-sub">AI entrepreneur, technology leader, researcher, inventor, author, international speaker, and open-source contributor.</p>
 
 <div class="card">
   <p class="cmd"><span class="p">$</span><span class="c">whoami</span></p>
-  <div class="hero-flex">
-    <img class="avatar" src="/avatar.jpg" alt="Portrait of Hastimal Jangid" />
-    <div>
-      <p class="hero-name">{profile.name}</p>
-      <p class="hero-role">{profile.tagline}</p>
-      <p class="prose-muted" style="max-width: 60ch; color: var(--text);">{profile.longBio}</p>
-    </div>
+  <div class="about-header">
+    <p class="about-name">{profile.name}</p>
+    <p class="about-tagline">{profile.tagline}</p>
+  </div>
+
+  <div class="about-sections">
+    <section class="about-section">
+      <h2 class="about-heading">Professional Background</h2>
+      <p>
+        Hastimal Jangid is an AI entrepreneur, <strong>technology leader</strong>, and researcher with over
+        <strong>15 years of experience</strong> spanning <strong>FinTech</strong>, financial services, enterprise
+        analytics, and multi-cloud architecture. His career includes enterprise technology and architecture roles at
+        <strong>Envestnet</strong> and <strong>WebMason Analytics</strong>, where he evolved from building financial
+        data platforms to designing scalable cloud infrastructure and production-grade AI systems.
+      </p>
+    </section>
+
+    <section class="about-section">
+      <h2 class="about-heading">Entrepreneurship &amp; Technology Leadership</h2>
+      <p>
+        As co-founder of{' '}
+        <a href={profile.ventures[0].website} target="_blank" rel="noopener">RankRabbit AI</a> and{' '}
+        <a href={profile.ventures[1].website} target="_blank" rel="noopener">Coozmoo Digital Solutions</a>,
+        he builds <strong>intelligent growth agents</strong>, AI-powered discovery platforms, and enterprise AI systems.
+        His work bridges business growth and deep engineering across agentic AI, data engineering, cloud-native
+        observability, and AI governance.
+      </p>
+    </section>
+
+    <section class="about-section">
+      <h2 class="about-heading">Education &amp; Research</h2>
+      <p>
+        He holds a Master's degree from the <strong>University of Missouri–Kansas City (UMKC)</strong>, where his
+        graduate thesis,{' '}
+        <a href={thesis.url} target="_blank" rel="noopener">{thesis.title} &#8599;</a>,
+        laid the foundation for his applied research in distributed systems, semantic data, and scalable computing.
+        He has authored peer-reviewed IEEE conference papers, journal articles, and IGI Global book chapters alongside
+        his forthcoming BPB technical books.
+      </p>
+    </section>
+
+    <section class="about-section">
+      <h2 class="about-heading">Innovation &amp; Community Leadership</h2>
+      <p>
+        Beyond entrepreneurship and research, he advances the global developer ecosystem through US and German patent
+        filings, upstream open-source contributions (including <code>google/adk-python</code>), international keynotes,
+        academic peer review, and hackathon judging. He holds the <strong>AWS Golden Jacket</strong> (all 12 AWS
+        certifications), is an <strong>IEEE Senior Member</strong>, and serves as a{' '}
+        <strong>Forbes Technology Council Member</strong>.
+      </p>
+    </section>
   </div>
 
   <div class="section-label">Six Pillars</div>
   <hr class="rule" />
-  <div class="cols">
-    <ul class="plain">
-      <li><strong style="color: var(--accent-teal);">AI Entrepreneur</strong> — Co-Founder of RankRabbit AI &amp; Coozmoo Digital Solutions</li>
-      <li><strong style="color: var(--accent-teal);">Researcher</strong> — 16 IEEE papers, 3 journal articles, 3 IGI book chapters, UMKC thesis</li>
-      <li><strong style="color: var(--accent-teal);">Inventor</strong> — US patent application publication &amp; German DPMA filing</li>
-    </ul>
-    <ul class="plain">
-      <li><strong style="color: var(--accent-teal);">Author</strong> — 2 forthcoming BPB books &amp; 39+ technical/council articles</li>
-      <li><strong style="color: var(--accent-teal);">International Speaker</strong> — Keynotes, DevFests, GDG, AWS, CNCF &amp; IEEE events</li>
-      <li><strong style="color: var(--accent-teal);">Open-Source Contributor</strong> — Upstream PRs (google/adk-python, docker/mcp-gateway) &amp; 12 public labs</li>
-    </ul>
+  <div class="pillars-grid">
+    {pillars.map((pillar) => (
+      <div class="pillar-item">
+        <h3 class="pillar-title">{pillar.title}</h3>
+        <p class="pillar-desc">{pillar.desc}</p>
+      </div>
+    ))}
   </div>
 
   <div class="section-label">Professional Journey</div>
@@ -86,7 +154,10 @@ import { communityLeadership } from '../data/community';
       subtitle={v.summary}
       tags={v.tags.join(' · ')}
       role={v.role}
-      links={[{ label: v.linkLabel, href: v.url }]}
+      links={[
+        { label: 'Website', href: v.website },
+        { label: v.linkLabel, href: v.url },
+      ]}
     />
   ))}
 
