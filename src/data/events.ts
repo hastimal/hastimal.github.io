@@ -10,12 +10,28 @@ export interface EventPhoto {
 
 export const eventPhotos: EventPhoto[] = [
   {
+    src: '/images/events/devfest-tampa-2026.webp',
+    title: 'Google DevFest Tampa 2026',
+    meta: 'University of South Florida · November 14, 2026',
+    year: '2026',
+    alt: 'Hastimal Jangid speaking on Beyond RAG: Building Trustworthy Healthcare AI Agents with Gemini and Google ADK at Google DevFest Tampa 2026, University of South Florida',
+    category: 'google',
+  },
+  {
     src: '/images/events/devfest-2026.webp',
     fullSrc: '/images/events/devfest.png',
     title: 'DevFest Brooklyn 2026',
     meta: 'Brooklyn Law School · New York · October 30, 2026',
     year: '2026',
     alt: 'Hastimal Jangid speaking at DevFest Brooklyn 2026 at Brooklyn Law School, New York',
+    category: 'google',
+  },
+  {
+    src: '/images/events/gdg-san-antonio-startup-tech-week-2026.webp',
+    title: 'GDG San Antonio — Startup + Tech Week 2026',
+    meta: 'San Antonio, TX · September 29, 2026',
+    year: '2026',
+    alt: 'Hastimal Jangid speaking on From Search to Decision: Building AI Search Agents with Gemini at GDG San Antonio Startup + Tech Week 2026',
     category: 'google',
   },
   {
