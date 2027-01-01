@@ -13,7 +13,7 @@ export const eventPhotos: EventPhoto[] = [
     src: '/images/events/devfest-2026.webp',
     fullSrc: '/images/events/devfest.png',
     title: 'DevFest Brooklyn 2026',
-    meta: 'Brooklyn Law School · New York · October 30, 2026',
+    meta: 'Brooklyn Law School · New York · Oct2026',
     year: '2026',
     alt: 'Hastimal Jangid speaking at DevFest Brooklyn 2026 at Brooklyn Law School, New York',
     category: 'google',
