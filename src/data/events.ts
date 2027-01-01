@@ -10,20 +10,20 @@ export interface EventPhoto {
 
 export const eventPhotos: EventPhoto[] = [
   {
-    src: '/images/events/devfest-tampa-2026.webp',
-    title: 'Google DevFest Tampa 2026',
-    meta: 'University of South Florida · November 14, 2026',
-    year: '2026',
-    alt: 'Hastimal Jangid speaking on Beyond RAG: Building Trustworthy Healthcare AI Agents with Gemini and Google ADK at Google DevFest Tampa 2026, University of South Florida',
-    category: 'google',
-  },
-  {
     src: '/images/events/devfest-2026.webp',
     fullSrc: '/images/events/devfest.png',
     title: 'DevFest Brooklyn 2026',
     meta: 'Brooklyn Law School · New York · October 30, 2026',
     year: '2026',
     alt: 'Hastimal Jangid speaking at DevFest Brooklyn 2026 at Brooklyn Law School, New York',
+    category: 'google',
+  },
+  {
+    src: '/images/events/devfest-tampa-2026.webp',
+    title: 'DevFest Tampa 2026',
+    meta: 'University of South Florida · Tampa · November 14, 2026',
+    year: '2026',
+    alt: 'Hastimal Jangid speaking on Beyond RAG: Building Trustworthy Healthcare AI Agents with Gemini and Google ADK at DevFest Tampa 2026, University of South Florida',
     category: 'google',
   },
   {
@@ -60,10 +60,10 @@ export const eventPhotos: EventPhoto[] = [
   },
   {
     src: '/images/events/aws-user-group-austin-2026.webp',
-    title: 'AWS User Group Austin 2026',
-    meta: 'AWS Community · Austin · 2026',
+    title: 'AWS User Group Houston 2026',
+    meta: 'AWS Community · 2026',
     year: '2026',
-    alt: 'Hastimal Jangid at AWS User Group Austin community event in 2026',
+    alt: 'Hastimal Jangid at AWS User Group Houston community event in 2026',
     category: 'aws',
   },
   {
@@ -76,7 +76,7 @@ export const eventPhotos: EventPhoto[] = [
   },
   {
     src: '/images/events/global-jnv-organizer-2024.webp',
-    title: 'Global JNV Community Event 2024',
+    title: 'Global JNV 2024',
     meta: 'Community Organizer · 2024',
     year: '2024',
     alt: 'Hastimal Jangid organizing a Global JNV community event in 2024',
@@ -84,10 +84,10 @@ export const eventPhotos: EventPhoto[] = [
   },
   {
     src: '/images/events/tech-event-chicago-2020.webp',
-    title: 'Technology Event · Chicago 2020',
+    title: 'Chicago Technology Event 2020',
     meta: 'Industry Event · Chicago · 2020',
     year: '2020',
-    alt: 'Hastimal Jangid at a technology event in Chicago in 2020',
+    alt: 'Hastimal Jangid at Chicago Technology Event 2020',
     category: 'industry',
   },
 ];
