@@ -33,7 +33,7 @@ export const peerReviewSummary = [
       'IEEE GSCon 2027',
       'IEEE TEMSCON-ASPAC 2026',
       'SciPy 2026 Proceedings (paper & code review)',
-      'ICTTI 2026 · AECE 2026 · ICDAM 2026 · ICCCNet 2026 · ICVTTS 2026 · CIACON 2026 · ICICAI 2026 · PAUL 2026 · NQCOMP 2027',
+      'ICTTI 2026 · AECE 2026 · ICDAM 2026 · ICCCNet 2026 · ICVTTS 2026 · CIACON 2026 · ICICAI 2026 · PAUL 2026 · NQCOMP 2027 · ICSCIS 2027',
     ],
   },
   {
