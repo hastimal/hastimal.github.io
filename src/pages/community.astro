@@ -1,27 +1,93 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import EntryRow from '../components/EntryRow.astro';
+import EventCarousel from '../components/EventCarousel.astro';
+import type { EventPhoto } from '../data/events';
 import { peerReviewSummary, mentoringPrograms, communityLeadership } from '../data/community';
+
+const communityGallery: EventPhoto[] = [
+  {
+    src: '/images/community-photos/14-google-cloud-agent-sandbox-session.webp',
+    title: 'Google Cloud — Technical Learning',
+    meta: 'Community in Action · Google Cloud',
+    year: '',
+    alt: 'Technical learning session on Google Cloud agent sandboxes',
+    category: 'google',
+  },
+  {
+    src: '/images/community-photos/12-devfest-community-connections.webp',
+    title: 'DevFest — Developer Community',
+    meta: 'Community in Action · Google Developer Group',
+    year: '',
+    alt: 'Developer community connections at DevFest',
+    category: 'google',
+  },
+  {
+    src: '/images/community-photos/04-kcd-texas-community-connections.webp',
+    title: 'KCD Texas — Cloud-Native Community',
+    meta: 'Community in Action · Cloud-Native',
+    year: '',
+    alt: 'Connecting with cloud-native community members at KCD Texas',
+    category: 'community',
+  },
+  {
+    src: '/images/community-photos/08-aws-tulsa-community-day.webp',
+    title: 'Tulsa AWS Community Day',
+    meta: 'Community in Action · AWS Community',
+    year: '',
+    alt: 'Community participation at Tulsa AWS Community Day',
+    category: 'aws',
+  },
+  {
+    src: '/images/community-photos/07-cloud-workshop-connections.webp',
+    title: 'Cloud Workshops & Knowledge Sharing',
+    meta: 'Community in Action · Workshops',
+    year: '',
+    alt: 'Cloud workshop and hands-on knowledge sharing session',
+    category: 'community',
+  },
+];
 ---
 <BaseLayout
   title="Technology Community Leadership & Mentorship | Hastimal Jangid"
-  description="Community leadership with Cloud Native Houston, AAIF Houston Chapter, and AWS Houston User Group, plus developer mentoring, speaking, and open-source impact."
+  description="Building developer communities, fostering collaboration, and empowering the next generation of technology innovators through leadership, knowledge sharing, and hands-on engagement."
 >
 <p class="page-eyebrow">$ ls ~/community</p>
 <h1 class="page-title">Community</h1>
-<p class="page-sub">Speaking, open-source engineering, technical writing, peer review, judging, and mentoring.</p>
+<p class="page-sub">Building developer communities, fostering collaboration, and empowering the next generation of technology innovators through leadership, knowledge sharing, and hands-on engagement.</p>
 
 <div class="card accent-teal">
-  <div class="section-label">Community Leadership ({communityLeadership.length})</div>
-  <hr class="rule" />
-  {communityLeadership.map((c) => (
-    <EntryRow
-      icon="community"
-      title={c.name}
-      subtitle={c.summary}
-      role={c.role}
-    />
-  ))}
+  <div class="hero-flex">
+    <div>
+      <div class="section-label">Community Leadership ({communityLeadership.length})</div>
+      <hr class="rule" />
+      {communityLeadership.map((c) => (
+        <EntryRow
+          icon="community"
+          title={c.name}
+          subtitle={c.summary}
+          role={c.role}
+        />
+      ))}
+
+      <div class="section-label" style="margin-top: 18px;">Event Participation (2)</div>
+      <hr class="rule" />
+      <EntryRow
+        icon="community"
+        title="KCD Texas"
+        subtitle="Engaging with Kubernetes and cloud-native builders across Texas."
+        role="Community Involvement"
+      />
+      <EntryRow
+        icon="community"
+        title="Google Developer Groups (GDG)"
+        subtitle="Contributing to global developer communities through DevFests, AI and cloud workshops, technical talks, and knowledge sharing."
+        role="Speaker & Community Contributor"
+      />
+    </div>
+
+    <EventCarousel photos={communityGallery} />
+  </div>
 </div>
 
 <div class="card">
