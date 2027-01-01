@@ -6,14 +6,14 @@ export interface CertificationGroup {
 export const featuredCredentials = [
   {
     title: 'AWS Golden Jacket',
-    subtitle: 'All 12 AWS Certifications Earned',
+    subtitle: 'All 12 AWS Certifications Completed',
     provider: 'Amazon Web Services',
     url: 'https://goldenjacketsus.com/#members',
     linkLabel: 'Golden Jacket Members',
   },
   {
     title: 'IEEE Senior Member',
-    subtitle: 'Elevated April 2026',
+    subtitle: 'April 2026',
     provider: 'IEEE',
     url: 'https://ieeexplore.ieee.org/author/847083480198736',
     linkLabel: 'Profile',
