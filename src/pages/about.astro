@@ -1,46 +1,68 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import EntryRow from '../components/EntryRow.astro';
-import CommunityCarousel from '../components/CommunityCarousel.astro';
+import EventCarousel from '../components/EventCarousel.astro';
+import type { EventPhoto } from '../data/events';
 import { profile } from '../data/profile';
 import { communityLeadership } from '../data/community';
 import { thesis } from '../data/publications';
 
-const communityPhotos = [
+const communityPhotos: EventPhoto[] = [
   {
     src: '/images/community-photos/01-developer-community-group.webp',
-    caption: 'Developer community group gathering',
+    title: 'Developer community group gathering',
+    meta: 'Community in Action · Building communities',
+    year: '',
     alt: 'Hastimal Jangid with a developer community group',
+    category: 'community',
   },
   {
     src: '/images/community-photos/06-developer-community-group-gathering.webp',
-    caption: 'Community builders and engineers connecting',
+    title: 'Community builders and engineers',
+    meta: 'Community in Action · Empowering people',
+    year: '',
     alt: 'Developer community group gathering and networking',
+    category: 'community',
   },
   {
     src: '/images/community-photos/10-innovation-community-connections.webp',
-    caption: 'Innovation and technology community connections',
+    title: 'Innovation community connections',
+    meta: 'Community in Action · Knowledge sharing',
+    year: '',
     alt: 'Technology and innovation community connections',
+    category: 'community',
   },
   {
     src: '/images/community-photos/05-healthcare-ai-forum-connections.webp',
-    caption: 'Healthcare AI forum connections',
+    title: 'Healthcare AI forum connections',
+    meta: 'Community in Action · Applied AI',
+    year: '',
     alt: 'Connecting with peers at a healthcare AI forum',
+    category: 'community',
   },
   {
     src: '/images/community-photos/15-professional-networking-gathering.webp',
-    caption: 'Professional networking gathering',
+    title: 'Professional networking gathering',
+    meta: 'Community in Action · Collaboration',
+    year: '',
     alt: 'Professionals networking at a technology community gathering',
+    category: 'community',
   },
   {
     src: '/images/community-photos/16-community-dinner-connections.webp',
-    caption: 'Community dinner and conversations',
+    title: 'Community dinner and conversations',
+    meta: 'Community in Action · Community building',
+    year: '',
     alt: 'Community dinner with technology peers and organizers',
+    category: 'community',
   },
   {
     src: '/images/community-photos/17-community-social-gathering.webp',
-    caption: 'Community social gathering',
+    title: 'Community social gathering',
+    meta: 'Community in Action · Empowering people',
+    year: '',
     alt: 'Technology community social gathering',
+    category: 'community',
   },
 ];
 
@@ -86,7 +108,7 @@ const pillars = [
     <p class="about-tagline">AI Entrepreneur × Researcher × Inventor × Community Builder</p>
   </div>
 
-  <div class="about-whoami-grid">
+  <div class="hero-flex" style="margin-bottom: 24px;">
     <div class="about-sections">
       <section class="about-section">
         <h2 class="about-heading">Professional Journey</h2>
@@ -128,7 +150,7 @@ const pillars = [
       </section>
     </div>
 
-    <CommunityCarousel photos={communityPhotos} />
+    <EventCarousel photos={communityPhotos} />
   </div>
 
   <div class="section-label">Six Pillars</div>
