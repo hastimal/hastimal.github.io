@@ -1,27 +1,69 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import EntryRow from '../components/EntryRow.astro';
+import EventCarousel from '../components/EventCarousel.astro';
+import type { EventPhoto } from '../data/events';
 import { judgingEvents, upcomingJudging2027, peerReviewSummary } from '../data/community';
+
+const judgingPhotos: EventPhoto[] = [
+  {
+    src: '/images/community-photos/19-gdg-ut-dallas-google-cloud-career-launchpad-2026.webp',
+    title: 'Google Cloud Career Launchpad 2026',
+    meta: 'GDG on Campus · University of Texas at Dallas · Student Engagement',
+    year: '2026',
+    alt: 'Google Cloud Career Launchpad 2026 at GDG on Campus, University of Texas at Dallas',
+    category: 'google',
+  },
+  {
+    src: '/images/community-photos/03-hackathon-developer-team.webp',
+    title: 'Supporting the Next Generation of Builders',
+    meta: 'Hackathon Judging & Mentorship',
+    year: '',
+    alt: 'Supporting developers and builders during a hackathon',
+    category: 'community',
+  },
+  {
+    src: '/images/community-photos/09-hackathon-team-connections.webp',
+    title: 'Connecting with Hackathon Innovators',
+    meta: 'Hackathon Judging & Mentorship',
+    year: '',
+    alt: 'Connecting with hackathon innovators and teams',
+    category: 'community',
+  },
+  {
+    src: '/images/community-photos/13-hackathon-collaboration.webp',
+    title: 'Hackathon Collaboration in Action',
+    meta: 'Hackathon Judging & Mentorship',
+    year: '',
+    alt: 'Hackathon participants collaborating during an event',
+    category: 'community',
+  },
+];
 ---
 <BaseLayout
   title="Academic Peer Review & Professional Judging | Hastimal Jangid"
-  description="Academic peer review across journals, conferences, and technical books (2023–2027), plus Webby Awards, IEEE grant evaluations, and university hackathon judging."
+  description="Supporting the next generation of innovators through hackathon judging, technical mentorship, academic peer review, and expert evaluation."
 >
 <p class="page-eyebrow">$ ls ~/judging</p>
 <h1 class="page-title">Judging &amp; Peer Review</h1>
-<p class="page-sub">Industry awards judging, university hackathons, grant evaluations, and confidential academic peer review.</p>
+<p class="page-sub">Supporting the next generation of innovators through hackathon judging, technical mentorship, academic peer review, and expert evaluation.</p>
 
 <div class="card accent-amber">
-  <div class="section-label">Upcoming Judging ({upcomingJudging2027.length})</div>
-  <hr class="rule" />
-  {upcomingJudging2027.map((e) => (
-    <EntryRow
-      icon="judge"
-      meta={`${e.date} · ${e.org}`}
-      title={e.name}
-      status="Upcoming"
-    />
-  ))}
+  <div class="hero-flex">
+    <div>
+      <div class="section-label">Upcoming Judging ({upcomingJudging2027.length})</div>
+      <hr class="rule" />
+      {upcomingJudging2027.map((e) => (
+        <EntryRow
+          icon="judge"
+          meta={`${e.date} · ${e.org}`}
+          title={e.name}
+          status="Upcoming"
+        />
+      ))}
+    </div>
+    <EventCarousel photos={judgingPhotos} />
+  </div>
 </div>
 
 <div class="card accent-teal">

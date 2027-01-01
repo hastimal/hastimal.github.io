@@ -1,7 +1,92 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import EntryRow from '../components/EntryRow.astro';
+import EventCarousel from '../components/EventCarousel.astro';
+import type { EventPhoto } from '../data/events';
 import { upcomingTalks, completedTalks2026 } from '../data/talks';
+
+const talkPhotos: EventPhoto[] = [
+  {
+    src: '/images/community-photos/18-gdg-san-antonio-startup-tech-week-2026.webp',
+    title: 'San Antonio Startup + Tech Week 2026',
+    meta: 'GDG San Antonio · Speaking',
+    year: '2026',
+    alt: 'Hastimal Jangid speaking at GDG San Antonio Startup + Tech Week 2026',
+    category: 'google',
+  },
+  {
+    src: '/images/community-photos/25-devfest-brooklyn-study-coach-observability-2026.webp',
+    title: 'DevFest Brooklyn · Beyond Chatbots',
+    meta: 'DevFest Brooklyn · Study Coach & Observability',
+    year: '2026',
+    alt: 'Hastimal Jangid presenting Beyond Chatbots at DevFest Brooklyn 2026',
+    category: 'google',
+  },
+  {
+    src: '/images/community-photos/28-devfest-fresno-query-fan-out-2026.webp',
+    title: 'DevFest Fresno · Agriculture Research Agents',
+    meta: 'DevFest Fresno · Gemini & Query Fan-Out',
+    year: '2026',
+    alt: 'Hastimal Jangid speaking on agriculture research agents at DevFest Fresno 2026',
+    category: 'google',
+  },
+  {
+    src: '/images/community-photos/11-healthcare-ai-forum-presentation.webp',
+    title: 'AI in Healthcare Forum',
+    meta: 'Applied AI · Conference Talk',
+    year: '2026',
+    alt: 'Hastimal Jangid presenting at the AI in Healthcare Forum',
+    category: 'community',
+  },
+  {
+    src: '/images/community-photos/23-ai-visibility-live-demonstration.webp',
+    title: 'AI Visibility · Live Demonstration',
+    meta: 'AI Search & GEO · Live Demo',
+    year: '2026',
+    alt: 'Live demonstration on AI visibility and generative search',
+    category: 'community',
+  },
+  {
+    src: '/images/community-photos/27-gdg-city-tech-gemma4-workshop.webp',
+    title: 'Campus City Tech · Gemma 4 Workshop',
+    meta: 'GDG on Campus · Hands-On Workshop',
+    year: '2026',
+    alt: 'Leading a Gemma 4 workshop at GDG on Campus City Tech',
+    category: 'google',
+  },
+  {
+    src: '/images/community-photos/02-aws-community-day-speaking.webp',
+    title: 'AWS Community Day',
+    meta: 'AWS Community · Technical Talk',
+    year: '',
+    alt: 'Hastimal Jangid speaking at an AWS Community Day',
+    category: 'aws',
+  },
+  {
+    src: '/images/community-photos/26-devfest-brooklyn-ai-search-2026.webp',
+    title: 'DevFest NY · From Prompt to Opportunity',
+    meta: 'DevFest Brooklyn · AI Search',
+    year: '2026',
+    alt: 'Hastimal Jangid presenting From Prompt to Opportunity at DevFest Brooklyn 2026',
+    category: 'google',
+  },
+  {
+    src: '/images/community-photos/30-private-career-agent-workshop.webp',
+    title: 'Private Career Agent · Gemma 4, Ollama & Gemini',
+    meta: 'Agentic AI · Workshop',
+    year: '2026',
+    alt: 'Workshop on building a private career agent with Gemma 4, Ollama, and Gemini',
+    category: 'google',
+  },
+  {
+    src: '/images/community-photos/31-healthcare-discovery-research-poster.webp',
+    title: 'Beyond RAG · Evidence-Grounded Agentic AI for Healthcare Discovery',
+    meta: 'Research Poster Presentation · Healthcare AI',
+    year: '2026',
+    alt: 'Research poster presentation on Beyond RAG evidence-grounded agentic AI for healthcare discovery',
+    category: 'community',
+  },
+];
 
 const categories = [
   { key: 'all', label: 'All' },
@@ -20,18 +105,23 @@ const categories = [
 <p class="page-sub">International keynotes, DevFests, GDG workshops, AWS, CNCF, and academic talks. For TV/press interviews, see <a href="/media/">~/media</a>.</p>
 
 <div class="card accent-purple">
-  <div class="section-label">Upcoming Talks &amp; Keynotes ({upcomingTalks.length})</div>
-  <hr class="rule" />
-  {upcomingTalks.map((t) => (
-    <EntryRow
-      icon="talk"
-      meta={`${t.date} · ${t.organizer} · ${t.location}`}
-      title={t.title}
-      role={t.role}
-      status={t.status}
-      links={t.url ? [{ label: 'Event', href: t.url }] : []}
-    />
-  ))}
+  <div class="hero-flex">
+    <div>
+      <div class="section-label">Upcoming Talks &amp; Keynotes ({upcomingTalks.length})</div>
+      <hr class="rule" />
+      {upcomingTalks.map((t) => (
+        <EntryRow
+          icon="talk"
+          meta={`${t.date} · ${t.organizer} · ${t.location}`}
+          title={t.title}
+          role={t.role}
+          status={t.status}
+          links={t.url ? [{ label: 'Event', href: t.url }] : []}
+        />
+      ))}
+    </div>
+    <EventCarousel photos={talkPhotos} />
+  </div>
 </div>
 
 <div class="card">
