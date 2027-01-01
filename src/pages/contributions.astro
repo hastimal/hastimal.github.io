@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import EntryRow from '../components/EntryRow.astro';
+import ExpandableList from '../components/ExpandableList.astro';
 import { editorialPress, expertPanels, executiveProfiles } from '../data/press';
 
 const outlets = ['All', 'Forbes', 'Senior Executive'];
@@ -37,7 +38,7 @@ const outlets = ['All', 'Forbes', 'Senior Executive'];
       <button class={`tag-filter-btn ${i === 0 ? 'active' : ''}`} data-outlet={o}>{o}</button>
     ))}
   </div>
-  <div id="panel-list">
+  <ExpandableList id="panel-list" unit="panels" label="Panels">
     {expertPanels.map((p) => (
       <EntryRow
         icon="article"
@@ -52,7 +53,7 @@ const outlets = ['All', 'Forbes', 'Senior Executive'];
         links={[{ label: 'Read', href: p.url }]}
       />
     ))}
-  </div>
+  </ExpandableList>
 </div>
 
 <div class="card accent-purple">
@@ -81,8 +82,9 @@ const outlets = ['All', 'Forbes', 'Senior Executive'];
     pItems.forEach((el) => {
       const mO = activeOutlet === 'All' || el.dataset.outlet === activeOutlet;
       const mQ = !q || (el.dataset.search || '').includes(q);
-      el.style.display = mO && mQ ? '' : 'none';
+      el.dataset.filterHidden = mO && mQ ? 'false' : 'true';
     });
+    if (window.refreshExpandableLists) window.refreshExpandableLists();
   }
   pBtns.forEach((b) => {
     b.addEventListener('click', () => {

@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import EntryRow from '../components/EntryRow.astro';
+import ExpandableList from '../components/ExpandableList.astro';
 import { siteMeta } from '../utils/siteMeta';
 
 const mcpEndpoint = 'https://hastimal-ai-agent-952420409627.us-central1.run.app/mcp';
@@ -61,14 +61,26 @@ const tools = [
 <div class="card">
   <div class="section-label">Read-Only Portfolio Tools ({tools.length})</div>
   <hr class="rule" />
-  {tools.map((t) => (
-    <EntryRow
-      icon="code"
-      title={t.name}
-      subtitle={t.desc}
-      role="Read-only"
-    />
-  ))}
+  <ExpandableList>
+    <div class="tool-accordion">
+      {tools.map((t) => (
+        <details class="entry-row tool-item">
+          <summary class="tool-summary">
+            <span class="tool-left">
+              <svg class="tool-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="9 18 15 12 9 6" />
+              </svg>
+              <code class="tool-name">{t.name}</code>
+            </span>
+            <span class="tool-badge">Read-only</span>
+          </summary>
+          <div class="tool-body">
+            <p>{t.desc}</p>
+          </div>
+        </details>
+      ))}
+    </div>
+  </ExpandableList>
 </div>
 
 <div class="card accent-purple">

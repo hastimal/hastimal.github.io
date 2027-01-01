@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import EntryRow from '../components/EntryRow.astro';
+import ExpandableList from '../components/ExpandableList.astro';
 import { upstreamContributions, openSourceRepos } from '../data/projects';
 import { profile } from '../data/profile';
 
@@ -42,7 +43,7 @@ const themes = ['All', 'Governance & Security', 'Healthcare AI', 'AI Search & Da
       <button class={`tag-filter-btn ${i === 0 ? 'active' : ''}`} data-theme={t}>{t}</button>
     ))}
   </div>
-  <div id="repo-list">
+  <ExpandableList id="repo-list" unit="repositories" label="Repositories">
     {openSourceRepos.map((r) => (
       <EntryRow
         icon="code"
@@ -57,7 +58,7 @@ const themes = ['All', 'Governance & Security', 'Healthcare AI', 'AI Search & Da
         ]}
       />
     ))}
-  </div>
+  </ExpandableList>
 </div>
 
 <div class="card accent-teal">
@@ -84,8 +85,9 @@ const themes = ['All', 'Governance & Security', 'Healthcare AI', 'AI Search & Da
       b.classList.add('active');
       const theme = b.dataset.theme || 'All';
       rItems.forEach((el) => {
-        el.style.display = theme === 'All' || el.dataset.theme === theme ? '' : 'none';
+        el.dataset.filterHidden = theme === 'All' || el.dataset.theme === theme ? 'false' : 'true';
       });
+      if (window.refreshExpandableLists) window.refreshExpandableLists();
     });
   });
 </script>

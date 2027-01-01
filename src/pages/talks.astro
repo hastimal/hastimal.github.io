@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import EntryRow from '../components/EntryRow.astro';
 import EventCarousel from '../components/EventCarousel.astro';
+import ExpandableList from '../components/ExpandableList.astro';
 import type { EventPhoto } from '../data/events';
 import { upcomingTalks, completedTalks2026 } from '../data/talks';
 
@@ -114,19 +115,23 @@ const categories = [
 
 <div class="card accent-purple">
   <div class="hero-flex">
-    <div>
+    <div class="upcoming-talks-list">
       <div class="section-label">Upcoming Talks &amp; Keynotes ({sortedUpcomingTalks.length})</div>
       <hr class="rule" />
-      {sortedUpcomingTalks.map((t) => (
-        <EntryRow
-          icon="talk"
-          meta={`${t.date} · ${t.organizer} · ${t.location}`}
-          title={t.title}
-          role={t.role}
-          status={t.status}
-          links={t.url ? [{ label: 'Event', href: t.url }] : []}
-        />
-      ))}
+      <ExpandableList>
+      {sortedUpcomingTalks.map((t) => {
+        const isProposed = t.status?.toLowerCase().includes('proposed');
+        return (
+          <EntryRow
+            icon="talk"
+            meta={`${t.date} · ${t.organizer} · ${t.location}${isProposed ? ' · Proposed topic' : ''}`}
+            title={t.title}
+            role={t.role}
+            links={t.url ? [{ label: 'Event', href: t.url }] : []}
+          />
+        );
+      })}
+      </ExpandableList>
     </div>
     <EventCarousel photos={talkPhotos} />
   </div>
@@ -141,7 +146,7 @@ const categories = [
     ))}
   </div>
 
-  <div id="talks-list">
+  <ExpandableList id="talks-list" unit="engagements" label="Engagements">
     {sortedCompletedTalks.map((t) => (
       <EntryRow
         icon="talk"
@@ -155,7 +160,7 @@ const categories = [
         ]}
       />
     ))}
-  </div>
+  </ExpandableList>
 </div>
 
 <div class="card accent-teal">
@@ -173,8 +178,9 @@ const categories = [
       b.classList.add('active');
       const cat = b.dataset.cat || 'all';
       tItems.forEach((el) => {
-        el.style.display = cat === 'all' || el.dataset.cat === cat ? '' : 'none';
+        el.dataset.filterHidden = cat === 'all' || el.dataset.cat === cat ? 'false' : 'true';
       });
+      if (window.refreshExpandableLists) window.refreshExpandableLists();
     });
   });
 </script>

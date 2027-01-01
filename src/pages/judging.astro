@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import EntryRow from '../components/EntryRow.astro';
 import EventCarousel from '../components/EventCarousel.astro';
+import ExpandableList from '../components/ExpandableList.astro';
 import type { EventPhoto } from '../data/events';
 import { judgingEvents, upcomingJudging2027, peerReviewSummary } from '../data/community';
 
@@ -53,6 +54,7 @@ const judgingPhotos: EventPhoto[] = [
     <div>
       <div class="section-label">Upcoming Judging ({upcomingJudging2027.length})</div>
       <hr class="rule" />
+      <ExpandableList>
       {upcomingJudging2027.map((e) => (
         <EntryRow
           icon="judge"
@@ -61,6 +63,7 @@ const judgingPhotos: EventPhoto[] = [
           status="Upcoming"
         />
       ))}
+      </ExpandableList>
     </div>
     <EventCarousel photos={judgingPhotos} />
   </div>
@@ -69,6 +72,7 @@ const judgingPhotos: EventPhoto[] = [
 <div class="card accent-teal">
   <div class="section-label">Past Judging &amp; Evaluations ({judgingEvents.length})</div>
   <hr class="rule" />
+  <ExpandableList unit="judging events" label="Judging Events">
   {judgingEvents.map((e) => (
     <EntryRow
       icon="judge"
@@ -79,6 +83,7 @@ const judgingPhotos: EventPhoto[] = [
       links={[{ label: 'Event', href: e.url }]}
     />
   ))}
+  </ExpandableList>
 </div>
 
 <div class="card">

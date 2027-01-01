@@ -1,0 +1,101 @@
+---
+interface Props {
+  id?: string;
+  limit?: number;
+  step?: number;
+  unit?: string;
+  label?: string;
+}
+
+const {
+  id,
+  limit = 5,
+  step = 5,
+} = Astro.props;
+---
+<div
+  class="expandable-list"
+  data-expandable-list
+  data-limit={limit}
+  data-step={step}
+  data-shown={limit}
+>
+  <div id={id} data-exp-items>
+    <slot />
+  </div>
+  <div class="exp-footer" data-exp-footer hidden>
+    <button type="button" class="exp-toggle-btn" data-exp-toggle aria-expanded="false">Show More &#8595;</button>
+  </div>
+</div>
+
+<script is:inline>
+  (() => {
+    function updateList(root) {
+      const limit = Number(root.dataset.limit || 5);
+      const shown = Number(root.dataset.shown || limit);
+      const itemsWrap = root.querySelector('[data-exp-items]');
+      const footer = root.querySelector('[data-exp-footer]');
+      const btn = root.querySelector('[data-exp-toggle]');
+      if (!itemsWrap || !footer || !btn) return;
+
+      const allRows = Array.from(itemsWrap.querySelectorAll('.entry-row'));
+      const matching = allRows.filter((el) => el.dataset.filterHidden !== 'true');
+      const total = matching.length;
+
+      matching.forEach((el, idx) => {
+        el.style.display = idx < shown ? '' : 'none';
+      });
+      allRows.forEach((el) => {
+        if (el.dataset.filterHidden === 'true') el.style.display = 'none';
+      });
+
+      if (total <= limit) {
+        footer.hidden = true;
+        return;
+      }
+
+      footer.hidden = false;
+      const allVisible = shown >= total;
+      btn.textContent = allVisible ? 'Show Less \u2191' : 'Show More \u2193';
+      btn.setAttribute('aria-expanded', String(allVisible));
+    }
+
+    function initAll() {
+      document.querySelectorAll('[data-expandable-list]').forEach((root) => {
+        if (root.dataset.expReady === 'true') {
+          updateList(root);
+          return;
+        }
+        root.dataset.expReady = 'true';
+        const btn = root.querySelector('[data-exp-toggle]');
+        if (btn) {
+          btn.addEventListener('click', () => {
+            const limit = Number(root.dataset.limit || 5);
+            const step = Number(root.dataset.step || 5);
+            const shown = Number(root.dataset.shown || limit);
+            const itemsWrap = root.querySelector('[data-exp-items]');
+            const total = itemsWrap
+              ? Array.from(itemsWrap.querySelectorAll('.entry-row')).filter((el) => el.dataset.filterHidden !== 'true').length
+              : 0;
+            root.dataset.shown = shown >= total ? String(limit) : String(Math.min(shown + step, total));
+            updateList(root);
+          });
+        }
+        updateList(root);
+      });
+    }
+
+    window.refreshExpandableLists = () => {
+      document.querySelectorAll('[data-expandable-list]').forEach((root) => {
+        root.dataset.shown = root.dataset.limit || '5';
+        updateList(root);
+      });
+    };
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initAll, { once: true });
+    } else {
+      initAll();
+    }
+  })();
+</script>
