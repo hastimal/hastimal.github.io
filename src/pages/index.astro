@@ -1,10 +1,22 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import EntryRow from '../components/EntryRow.astro';
+import EventCarousel from '../components/EventCarousel.astro';
 import { profile } from '../data/profile';
+import { eventPhotos } from '../data/events';
 import { patents, thesis } from '../data/publications';
-import { upstreamContributions } from '../data/projects';
+import { openSourceRepos, upstreamContributions } from '../data/projects';
 import { upcomingTalks } from '../data/talks';
+
+const gdeRepoNames = [
+  'google-agent-governance-lab',
+  'gemini-adk-study-coach-lab',
+  'agentic-career-lab',
+  'gemini-healthcare-agentic-platform',
+  'open-healthcare-agentic-platform',
+];
+const gdeRepos = openSourceRepos.filter((r) => gdeRepoNames.includes(r.name));
+const adkPr = upstreamContributions.find((c) => c.url.includes('google/adk-python/pull/8535'));
 ---
 <BaseLayout
   title="Hastimal Jangid | AI Entrepreneur, Growth Agents & Agentic AI"
@@ -85,22 +97,7 @@ import { upcomingTalks } from '../data/talks';
         </div>
       </div>
     </div>
-    <figure class="hero-figure">
-      <a href="/devfest.png" target="_blank" rel="noopener" title="View full-resolution photo">
-        <img
-          class="hero-photo"
-          src="/devfest.webp"
-          alt="Hastimal Jangid speaking at DevFest Brooklyn 2026"
-          width="1070"
-          height="1394"
-          loading="eager"
-        />
-      </a>
-      <figcaption class="hero-caption">
-        <strong>DevFest Brooklyn 2026</strong>
-        <span>Brooklyn Law School · New York · October 30, 2026</span>
-      </figcaption>
-    </figure>
+    <EventCarousel photos={eventPhotos} />
   </div>
   <nav class="hero-quick-links" aria-label="Quick navigation">
     {[
@@ -163,6 +160,37 @@ import { upcomingTalks } from '../data/talks';
     />
   ))}
   <p style="margin: 10px 0 0;"><a href="/research/patents/">View full IP page &rarr;</a></p>
+</div>
+
+<p class="cmd" style="margin: 0 0 10px;"><span class="p">$</span><span class="c">ls ~/google-ai-contributions</span></p>
+<div class="card accent-teal">
+  {adkPr && (
+    <EntryRow
+      icon="code"
+      meta={`${adkPr.org} · ${adkPr.date}`}
+      title={adkPr.title}
+      subtitle={adkPr.summary}
+      status={adkPr.status}
+      statusVariant="published"
+      links={[{ label: 'View PR', href: adkPr.url }]}
+    />
+  )}
+  {gdeRepos.map((repo) => (
+    <EntryRow
+      icon="code"
+      meta={`Open-Source Lab · ${repo.theme}`}
+      title={`hastimal/${repo.name}`}
+      subtitle={repo.summary}
+      links={[{ label: 'GitHub', href: repo.url }]}
+    />
+  ))}
+  <p style="margin: 10px 0 0;">
+    <a href="/projects/">All open-source labs &rarr;</a>
+    {' · '}
+    <a href="/talks/">GDG &amp; speaking &rarr;</a>
+    {' · '}
+    <a href="/writing/">Google AI articles &rarr;</a>
+  </p>
 </div>
 
 <p class="cmd" style="margin: 0 0 10px;"><span class="p">$</span><span class="c">git log -n 2 --oneline ~/projects</span></p>
