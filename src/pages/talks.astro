@@ -88,6 +88,14 @@ const talkPhotos: EventPhoto[] = [
   },
 ];
 
+function parseTalkDate(dateStr: string): number {
+  const ts = Date.parse(dateStr);
+  return Number.isNaN(ts) ? 0 : ts;
+}
+
+const sortedUpcomingTalks = [...upcomingTalks].sort((a, b) => parseTalkDate(a.date) - parseTalkDate(b.date));
+const sortedCompletedTalks = [...completedTalks2026].sort((a, b) => parseTalkDate(b.date) - parseTalkDate(a.date));
+
 const categories = [
   { key: 'all', label: 'All' },
   { key: 'keynote', label: 'Keynotes' },
@@ -107,9 +115,9 @@ const categories = [
 <div class="card accent-purple">
   <div class="hero-flex">
     <div>
-      <div class="section-label">Upcoming Talks &amp; Keynotes ({upcomingTalks.length})</div>
+      <div class="section-label">Upcoming Talks &amp; Keynotes ({sortedUpcomingTalks.length})</div>
       <hr class="rule" />
-      {upcomingTalks.map((t) => (
+      {sortedUpcomingTalks.map((t) => (
         <EntryRow
           icon="talk"
           meta={`${t.date} · ${t.organizer} · ${t.location}`}
@@ -125,7 +133,7 @@ const categories = [
 </div>
 
 <div class="card">
-  <div class="section-label">Past Speaking Engagements ({completedTalks2026.length})</div>
+  <div class="section-label">Past Speaking Engagements ({sortedCompletedTalks.length})</div>
   <hr class="rule" />
   <div class="tag-filter-bar" id="talk-filters">
     {categories.map((c, i) => (
@@ -134,7 +142,7 @@ const categories = [
   </div>
 
   <div id="talks-list">
-    {completedTalks2026.map((t) => (
+    {sortedCompletedTalks.map((t) => (
       <EntryRow
         icon="talk"
         meta={`${t.date} · ${t.organizer} · ${t.location}`}
