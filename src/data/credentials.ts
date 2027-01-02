@@ -79,21 +79,10 @@ export const earnedCertificationGroups: CertificationGroup[] = [
     items: [
       { name: 'KCNA — Kubernetes and Cloud Native Associate' },
       { name: 'KCSA — Kubernetes and Cloud Native Security Associate' },
-      { name: 'CKAD — Certified Kubernetes Application Developer' },
-      { name: 'CKA — Certified Kubernetes Administrator' },
-      { name: 'CKS — Certified Kubernetes Security Specialist' },
-      { name: 'MCP — Model Context Protocol' },
-      { name: 'PCA – Prometheus Certified Associate' },
-      { name: 'CGOA – Certified GitOps Associate' },
       { name: 'CAPA – Certified Argo Project Associate' },
       { name: 'OTCA – OpenTelemetry Certified Associate' },
-      { name: 'CBA – Certified Backstage Associate' },
-      { name: 'KCA – Kyverno Certified Associate' },
-      { name: 'CNPA – Cloud Native Platform Engineering Associate' },
-      { name: 'CCA – Cilium Certified Associate' },
-      { name: 'ICA – Istio Certified Associate' },
-      { name: 'LFCS — Linux Foundation Certified System Administrator' },
-      { name: 'CNPE — Certified Cloud Native Platform Engineer' },
+      { name: 'PCA – Prometheus Certified Associate' },
+      { name: 'MCPA-BETA — Model Context Protocol Associate (Beta)' },
     ],
   },
   {
@@ -170,8 +159,26 @@ export const technicalSkillDomains = [
 ];
 
 export const certificationRoadmap = [
-  { name: 'Kubestronaut', status: 'In progress', target: 'April 2027' },
-  { name: 'Golden Kubestronaut', status: 'In progress', target: 'April 2027' },
+  {
+    name: 'Kubestronaut',
+    provider: 'CNCF',
+    status: 'Planned',
+    target: 'April 2027',
+    pending: 'CKA, CKAD, CKS, CKNE',
+    completed: 2,
+    total: 6,
+    variant: 'blue',
+  },
+  {
+    name: 'Golden Kubestronaut',
+    provider: 'CNCF / Linux Foundation',
+    status: 'Planned',
+    target: 'April 2027',
+    pending: 'CKA, CKAD, CKS, CKNE, ICA, CCA, CGOA, CBA, KCA, CNPA, CNPE, LFCS',
+    completed: 5,
+    total: 17,
+    variant: 'amber',
+  },
 ];
 
 export const memberships = [
