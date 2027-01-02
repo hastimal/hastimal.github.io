@@ -49,6 +49,7 @@ export const earnedCertificationGroups: CertificationGroup[] = [
   {
     provider: 'AWS',
     items: [
+      { name: 'AWS Certified AI Business Strategist (AIB)' },
       { name: 'AWS Certified Solutions Architect - Professional' },
       { name: 'AWS Certified Solutions Architect - Associate' },
       { name: 'AWS Certified Generative AI Developer - Professional' },
@@ -61,6 +62,7 @@ export const earnedCertificationGroups: CertificationGroup[] = [
       { name: 'AWS Certified Security – Specialty' },
       { name: 'AWS Certified AI Practitioner' },
       { name: 'AWS Certified Cloud Practitioner' },
+      { name: 'AWS Certified Big Data – Specialty (BDS) — Previously Earned / Expired (Nov 15, 2019)' },
     ],
   },
   {
