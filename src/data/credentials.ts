@@ -6,7 +6,7 @@ export interface CertificationGroup {
 export const featuredCredentials = [
   {
     title: 'AWS Golden Jacket',
-    subtitle: 'All 12 AWS Certifications Completed',
+    subtitle: 'All 15 AWS Certifications Completed',
     provider: 'Amazon Web Services',
     url: 'https://goldenjacketsus.com/#members',
     linkLabel: 'Golden Jacket Members',

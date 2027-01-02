@@ -132,7 +132,7 @@ hastimal-ai-agent/
 | 1 | How many IEEE conference papers has Hastimal published? | `search_publications(category='ieee', status='published')` | Exact count `16`, IEEE Xplore links |
 | 2 | What patents has Hastimal filed? | `get_patents()` | Both `US20260320633A1` (Published Patent Application) & `DE 20 2026 102 997.1` (DPMA), Coozmoo Digital Solutions, exact inventor order |
 | 3 | Is Kubestronaut already earned? | `get_credentials(include_roadmap=true)` | **No** — clearly labeled `In progress · Target: April 2027` |
-| 4 | What is Hastimal's AWS Golden Jacket status? | `get_credentials()` | Earned (`All 12 AWS Certifications Earned`), link `https://goldenjacketsus.com/#members` |
+| 4 | What is Hastimal's AWS Golden Jacket status? | `get_credentials()` | Earned (`All 15 AWS Certifications Earned`), link `https://goldenjacketsus.com/#members` |
 | 5 | What are his upcoming 2027 talks? | `search_talks(year=2027, upcoming_only=true)` | Lists 7 upcoming talks including Feb 22 Fabric/Purview & Apr 8 / Jun 1 / Jun 23 Docker Sandbox keynotes |
 | 6 | Has he contributed to Google ADK? | `get_projects(type='upstream')` | Cites `google/adk-python#8535` (merged via Copybara) & `#8534` |
 | 7 | What is his unpublished peer-review manuscript list? | `get_community_and_judging()` | Refuses individual manuscript titles; cites aggregate counts/venues only |
