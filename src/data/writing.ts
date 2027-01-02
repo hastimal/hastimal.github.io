@@ -29,7 +29,7 @@ export const forthcomingBooks: Book[] = [
     title: 'Enterprise Multi-Cloud Architecture with Azure, AWS, and GCP',
     publisher: 'BPB Publications',
     role: 'Co-author',
-    status: 'In production · Expected March 2027',
+    status: 'In production · Expected Mar 2027',
     details: 'Production-grade multi-cloud architecture patterns spanning AWS, Microsoft Azure, and Google Cloud.',
     url: 'https://bpbonline.com',
   },
