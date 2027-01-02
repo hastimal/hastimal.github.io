@@ -6,8 +6,8 @@ export const communityLeadership = [
 
 export const peerReviewSummary = [
   {
-    category: 'Academic Journals (2024–2026)',
-    count: '19+ completed reviews',
+    category: 'Academic Journals (2024–2027)',
+    count: '26+ completed reviews',
     venues: [
       'Journal of Medical Internet Research (JMIR)',
       'JMIR AI',
